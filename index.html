@@ -16,7 +16,30 @@ header .brand{font-size:clamp(17px,5.1vw,21px);gap:7px;letter-spacing:.2px}heade
 .hero #mailbox{padding:16px 19px;gap:7px;min-height:155px}.hero #mailbox .art{width:35%;right:0;max-height:170px}.byline{font-size:13px;letter-spacing:1px;font-weight:550;color:#c2efdb}#dailyLine{display:block;max-width:65%;font-size:18px;line-height:1.58;font-weight:650;text-wrap:pretty;overflow-wrap:anywhere}.letterlink{font-size:13px;padding:6px 12px}#postcard .signed{font-size:15px;text-align:right;margin:10px 0 14px;color:#915138}#postcard p#letterText{line-height:1.85}footer.made{margin:15px auto 0;text-align:center;color:#42645b;font-size:15px;line-height:1.9}footer.made span{color:#ac5945}footer.made small{display:block;font-size:12px;color:var(--m)}#readCount:empty{display:none}.quick .row small{white-space:nowrap}
 @media(max-width:360px){.hero #mailbox{padding:14px;gap:6px}.hero #mailbox .art{width:31%}#dailyLine{font-size:16px;max-width:71%}.byline{letter-spacing:.3px}.quick .row small{font-size:13px}}
 @media(min-width:560px){#dailyLine{font-size:20px;max-width:69%}.hero #mailbox{padding:20px 26px;min-height:170px}.hero #mailbox .art{width:30%;right:14px}}
-#readCount:not(:empty)+.starter{display:none}</style>
+#readCount:not(:empty)+.starter{display:none}.noteWrap{position:relative}
+#photoBtn{position:absolute;right:2%;width:min(31%,135px);top:50%;transform:translateY(-50%);height:134px;display:grid;place-items:center;padding-bottom:18px}
+#photoBtn img{width:min(94%,106px);aspect-ratio:1;object-fit:cover;border:3px solid #fff6df;border-radius:50%;box-shadow:0 2px 8px #002b2130}
+#photoBtn svg.art{position:static;width:100%;max-height:108px}
+#photoBtn span{position:absolute;bottom:0;background:#084d40;color:#fff7de;border:1px solid #ffffff50;padding:3px 9px;font-size:12px;border-radius:16px;white-space:nowrap}
+#photoBtn span svg{width:16px;height:16px;margin-right:4px}
+#photoDlg{border:0;border-radius:22px;color:inherit;background:#fffdf7;margin:auto;width:min(92%,410px);max-height:92dvh;padding:18px;overscroll-behavior:contain;text-align:center}
+#photoDlg::backdrop{background:#102f2a99}
+#photoDlg h2{margin:0}
+#photoDlg p{font-size:14px;margin:6px 0 12px}
+#photoDlg canvas{display:block;width:min(96%,32dvh,290px);border-radius:50%;margin:auto;touch-action:none;cursor:grab}
+#photoDlg input[type=range]{accent-color:#096351;flex:1;min-width:0;height:42px}
+#photoDlg .minor{min-width:50px}
+#photoDlg [role=alert]{color:#943825}
+#photoDlg [role=alert]:empty{margin:6px}
+body:has(dialog[open]){overflow:hidden}
+.shortcuts .shortcut{padding:11px 12px}
+.shortcuts .shortcut:first-child{background:#fff8e7;border-color:#efdfb7}
+.starCard{width:100%;padding:14px;margin-bottom:10px;border:1px solid var(--b);background:white;border-radius:16px;text-align:left;overflow-wrap:anywhere}
+.starCard small{display:block;color:#825820;margin-bottom:6px}
+.starCard span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#starSearch{width:100%}
+@media(max-width:360px){.shortcuts .shortcut{padding:10px 7px}#photoBtn{right:1%;height:120px}.hero #mailbox #dailyLine{max-width:66%}}
+</style>
 <header></header><main>正在打開瑜瑜的郵局練習簿…</main><nav></nav>
 <script src="data.js"></script><script src="lessons.js"></script><script src="study.js"></script><script src="past.js?v=7"></script>
 <script>
@@ -29,7 +52,7 @@ async function boot(){
  let qs,old,map,add
  ;[[qs,groups,refs,laws,old,sources,shortNames],[decks,map,add,handbook]]=await Promise.all([unpack(packed),unpack(pastData)])
  Object.assign(papers,old);Q.push(...qs);Object.assign(refs,map);laws.push(...add);shortNames.push("郵件處理規則","郵務營業規章")
- let s=document.createElement('script');s.src="learn.js?v=10";s.onerror=retryLoad;document.body.appendChild(s)
+ let s=document.createElement('script');s.src="learn.js?v=11";s.onerror=retryLoad;document.body.appendChild(s)
 }
 function retryLoad(){document.querySelector('main').innerHTML='<h2>尚未載入題庫</h2><p>請使用新版 Safari 或 Chrome，確認連線後再試。</p><button onclick="location.reload()">重新載入</button>'}
 boot().catch(retryLoad)

@@ -538,8 +538,97 @@ function waitForMorning(){
 waitForMorning()
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshGreeting()})
 window.addEventListener('pageshow',refreshGreeting)
+paths.camera='M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0'
+function starredIds(){return D.stars.filter(j=>Q[j]).reverse()}
+let starFilter='',starScroll=0
+function collection(restore=false){
+ if(!restore){starFilter='';starScroll=0}
+ const count=starredIds().length
+ show(`<div class="row"><h1>我的收藏</h1><span class="tag">共 ${count} 題</span></div>${count?'<input id="starSearch" type="search" placeholder="搜尋科目、題目或選項" aria-label="搜尋收藏" oninput="starFilter=this.value;listStars()"><div id="starList"></div>':'<section class="card"><h2>把想再看的題目放在這裡</h2><p>作答時點右上角的「☆ 收藏」，下次就能從這裡找到它。</p>'+btn('去選題目','bank()')+'</section>'}`,3)
+ if(count){$('#starSearch').value=starFilter;listStars();scrollTo(0,starScroll)}
+}
+function matchingStars(){return starredIds().filter(j=>Q[j].slice(0,3).join(' ').toLowerCase().includes(starFilter.trim().toLowerCase()))}
+function listStars(){
+ const ids=matchingStars(),n=Math.min(ids.length,20)
+ $('#starList').innerHTML=ids.length?`<div class="row"><small>最近收藏優先</small>${btn('練習 '+n+' 題 →',"start(matchingStars().slice(0,20),"+n+",0,'我的收藏',true)",'minor')}</div>`+ids.map(j=>btn('<small>★ '+esc(source(Q[j]))+'</small><span>'+esc(Q[j][1])+'</span>','starView('+j+')','starCard')).join(''):'<p class="card">沒有符合的收藏，換個關鍵字試試。</p>'
+}
+let starId
+function starView(j,v){
+ if(!v){starScroll=scrollY;starId=j}
+ drawQuestion({j,v,i:0,n:1,label:'我的收藏',back:'collection(true)',onPick:'starChoice',sample:true,after:btn('回收藏清單','collection(true)')})
+}
+function starChoice(v){starView(starId,v);readWhy()}
+
+const photoKey='postal.photo.v1'
+function readPhoto(){
+ try{
+ const obj=JSON.parse(localStorage.getItem(photoKey))
+ if(/^data:image\/jpeg;base64,[a-zA-Z0-9+\/=]+$/.test(obj?.thumb)&&obj?.src?.startsWith('data:image/jpeg;base64,'))return obj
+ }catch{}
+ return null
+}
+function photoButton(){
+ const obj=readPhoto()
+ return `<button id="photoBtn" onclick="editPhoto()" aria-label="設定小紙條照片">${obj&&!obj.off?'<img alt="" src="'+obj.thumb+'">':art}<span>${icon('camera')}${obj&&!obj.off?'調整':'照片'}</span></button>`
+}
+function editPhoto(){
+ const dlg=document.createElement('dialog')
+ dlg.id='photoDlg'
+ dlg.innerHTML=`<div class="row"><h2>小紙條的照片</h2>${btn('取消','this.closest("dialog").close()'.replaceAll('"',"'"),'minor')}</div>
+ <p class="muted">選一張喜歡的照片，只留在這個瀏覽器，不會上傳。</p>
+ <input hidden type="file" accept="image/*"><button class="outline" id="choosePic">選擇照片</button>
+ <p role="alert"></p><div id="crop" hidden><canvas width="480" height="480"></canvas>
+ <p>拖曳移動照片，滑動下方調整大小</p>
+ <div class="row"><input type="range" min="1" max="4" step="0.01" aria-label="照片縮放"><button class="minor" id="resetPic">置中</button></div>
+ <button class="primary" id="keepPic">儲存照片</button></div>
+ <button class="minor" id="useArt" hidden>改用信封插圖</button>`
+ document.body.appendChild(dlg)
+ const get=s=>dlg.querySelector(s),file=get('[type=file]'),zoom=get('[type=range]'),canvas=get('canvas'),ctx=canvas.getContext('2d'),msg=get('[role=alert]'),old=readPhoto()
+ let img,x,y,drag,seq=0
+ dlg.addEventListener('close',()=>dlg.remove())
+ dlg.showModal()
+ function render(){
+ const scale=480*Math.max(1/img.width,1/img.height)*Number(zoom.value)
+ const w=img.width*scale,h=img.height*scale
+ x=Math.max(480-w,Math.min(0,x??(480-w)/2));y=Math.max(480-h,Math.min(0,y??(480-h)/2))
+ ctx.drawImage(img,x,y,w,h)
+ }
+ async function loadPic(src,prev){
+ const id=++seq
+ msg.textContent='讀取中…';get('#crop').hidden=true
+ try{
+ const original=new Image();original.src=src;await original.decode()
+ if(id!==seq)return
+ const buf=document.createElement('canvas'),ratio=Math.min(1,1080/Math.max(original.width,original.height))
+ buf.width=Math.max(1,Math.round(original.width*ratio));buf.height=Math.max(1,Math.round(original.height*ratio))
+ const g=buf.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,buf.width,buf.height);g.drawImage(original,0,0,buf.width,buf.height)
+ img=buf;img.original=prev?.src||buf.toDataURL('image/jpeg',.84)
+ x=prev?.x;y=prev?.y;zoom.value=z=prev?.z||1;render()
+ get('#crop').hidden=false;msg.textContent='';get('#choosePic').textContent='換一張照片'
+ }catch{if(id===seq)msg.textContent='這張照片無法讀取，請試試 JPG 或 PNG。'}
+ finally{if(!prev)URL.revokeObjectURL(src)}
+ }
+ get('#choosePic').onclick=()=>file.click()
+ file.onchange=()=>{if(file.files[0])loadPic(URL.createObjectURL(file.files[0]));file.value=''}
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y,e.pointerId]}
+ canvas.onpointermove=e=>{if(drag&&drag[4]===e.pointerId){const k=480/canvas.clientWidth;x=drag[2]+(e.clientX-drag[0])*k;y=drag[3]+(e.clientY-drag[1])*k;render()}}
+ canvas.onlostpointercapture=()=>drag=null
+ let z
+ zoom.oninput=()=>{let k=zoom.value/z;x=240+(x-240)*k;y=240+(y-240)*k;z=+zoom.value;render()}
+ get('#resetPic').onclick=()=>{x=y=null;zoom.value=z=1;render()}
+ function persist(obj){
+ try{localStorage.setItem(photoKey,JSON.stringify(obj))}
+ catch{msg.textContent='空間不足，照片未儲存。原本的設定已保留。';return}
+ dlg.close();$('#photoBtn').outerHTML=photoButton();$('#photoBtn').focus({preventScroll:true})
+ }
+ get('#keepPic').onclick=()=>persist({src:img.original,thumb:canvas.toDataURL('image/jpeg',.86),x,y,z:+zoom.value})
+ if(old){
+ get('#useArt').hidden=!!old.off;get('#useArt').onclick=()=>persist({...old,off:true})
+ loadPic(old.src,old)
+ }
+}
 function mailbox(n){
- return `<button id="mailbox" aria-controls="postcard" aria-expanded="false" onclick="letter()">${art}<span class="byline">憲憲給瑜瑜的小紙條</span><span id="dailyLine">${greeting()}</span><span class="letterlink">${icon('mail')} 拆一封小信</span></button>
+ return `<div class="noteWrap"><button id="mailbox" aria-controls="postcard" aria-expanded="false" onclick="letter()"><span class="byline">憲憲給瑜瑜的小紙條</span><span id="dailyLine">${greeting()}</span><span class="letterlink">${icon('mail')} 拆一封小信</span></button>${photoButton()}</div>
  <section id="postcard" hidden><div class="row"><strong>親愛的瑜瑜，</strong><span class="postmark">給妳 ♡</span></div><p id="letterText" aria-live="polite"></p><p class="signed">一直惦記妳的憲憲</p><div class="row">${btn('再讀一封','letter(true)','minor')}${btn('收好小信','letter()','minor')}</div></section>`
 }
 function kindWord(j,correct){
@@ -577,14 +666,14 @@ function home(){
  ${title?'<div class="resume">'+title+'<small>第 '+at+' / '+total+' 題'+(r?.end?' · 計時中':'')+'</small></div>'+mainAction:''}
  </section>${other}
  <div class="quick"><div class="row"><h2>快速刷題</h2><small><span id="readCount">${n?"今天已練 "+n+" 題":""}</span><span class="starter">選題數就開始</span></small></div><div class="sizes">${[5,10,20].map(v=>btn(v+' 題','quickRound('+v+')',v===10?'primary':'outline')).join('')}</div></div>
- <div class="grid shortcuts">${[['paper','歷屆試題','選年份、科目','historyPage()'],['book','分科練習','依考點選題','bank()'],['redo','錯題複習',wrong().length?wrong().length+' 題可回顧':'收藏與複習','review()'],['time','模擬考試','限時交卷','exam()']].map(([ic,t,u,f],i)=>btn('<span class="tile c'+[0,2,3,1][i]+'">'+icon(ic)+'</span><span>'+t+'<small>'+u+'</small></span>',f,'shortcut')).join('')}</div>
- <h2>也可以試試</h2>${coach()}<div class="row footlinks">${btn('法條速查','lawPage()','minor')}${btn('短文練習','essay(0)','minor')}${btn('操作教學','tutorial()','minor')}</div><footer class="made">憲憲為瑜瑜做的練習平台 <span>♡</span><small>非官方 · 練習進度只存在這個瀏覽器</small></footer>`,0)
+ <div class="grid shortcuts">${[['star','我的收藏',starredIds().length+' 題','collection()'],['redo','錯題複習',wrong().length+' 題','review()'],['paper','歷屆試題','依年份選題','historyPage()'],['book','分科練習','依科目選題','bank()'],['time','模擬考試','限時作答','exam()'],['pen','短文練習','動筆寫一篇','essay(0)']].map(([ic,t,u,f],i)=>btn('<span class="tile c'+[1,3,0,2,2,0][i]+'">'+icon(ic)+'</span><span>'+t+'<small>'+u+'</small></span>',f,'shortcut')).join('')}</div>
+ <div class="row footlinks">${btn('法條速查','lawPage()','minor')}${btn('操作教學','tutorial()','minor')}</div><footer class="made">憲憲為瑜瑜做的練習平台 <span>♡</span><small>照片與進度只存在這個瀏覽器</small></footer>`,0)
 }
 function quickRound(n){start(quizIds.filter(j=>[0,1,2,4,6].includes(Q[j][6])),n,0,'快速刷題')}
 function review(){
  let {missed,queue,weak}=recommendations(),later=queue.filter(i=>!log(i).wrong)
  let row=(ic,name,arr,i)=>item(ic,name,arr.length?arr.length+' 題 · 每輪最多 20 題':'尚無題目',arr.length?'start(['+arr.slice(0,20)+'],'+Math.min(arr.length,20)+',0,\''+name+'\',true)':'void 0',i).replace('<button ',arr.length?'<button ':'<button disabled ')
- show('<h1>我的複習</h1>'+row('redo','錯題重練',missed,3)+row('time','間隔複習',later,2)+row('star','我的收藏',D.stars,1)+(weak&&weak.score<1?'<h2>可以再看看的科目</h2>'+item('target',weak.s+' · 練 5 題','已答 '+weak.n+' 次，正確率 '+Math.round(weak.score*100)+'%','trainWeak()'):weak?'<p class="muted">目前已練滿 5 次的科目都全對，可以挑戰歷屆題。</p>':'<p class="muted">同一科累計作答 5 次後，這裡會推薦加強科目。</p>')+'<details class="card"><summary>怎麼安排複習？</summary>答錯的題目會先放進錯題，累計錯得越多越優先。答對後，依連續答對次數，間隔 1、3、7、14、30 天再複習。</details>',3)
+ show('<h1>我的複習</h1>'+row('redo','錯題重練',missed,3)+row('time','間隔複習',later,2)+item('star','我的收藏',starredIds().length+' 題 · 查看清單','collection()',1)+(weak&&weak.score<1?'<h2>可以再看看的科目</h2>'+item('target',weak.s+' · 練 5 題','已答 '+weak.n+' 次，正確率 '+Math.round(weak.score*100)+'%','trainWeak()'):weak?'<p class="muted">目前已練滿 5 次的科目都全對，可以挑戰歷屆題。</p>':'<p class="muted">同一科累計作答 5 次後，這裡會推薦加強科目。</p>')+(queue.length?coach():'')+'<details class="card"><summary>怎麼安排複習？</summary>答錯的題目會先放進錯題，累計錯得越多越優先。答對後，依連續答對次數，間隔 1、3、7、14、30 天再複習。</details>',3)
 }
 
 function bank(){
@@ -674,7 +763,7 @@ function tryChoice(v){if(!preview||preview.v)return;preview.v=v;renderPreview();
 function drawQuestion({j,i,n,label,v,end,back,onPick,after,sheet='',sample=false,demo=false}){
  const q=Q[j],[s,t,o,a]=q,done=v&&!end,starred=D.stars.includes(j)
  let src=source(q),warning=/不正確|錯誤|不符合|何者非|何者為非|不包括|不包含|不屬|不是|有誤|\bNOT\b|\bEXCEPT\b/g
- const directions=sample?'<p class="tip">'+(demo?(done?'看完解析，試著說出判斷關鍵。':'先看提示，再選一個答案。答完可以收藏，方便日後複習。'):'遮住解析，憑記憶再選一次。')+' 這次不計分。</p>':''
+ const directions=label==='我的收藏'&&sample?'<p class="tip">自由試答 · 不計分</p>':sample?'<p class="tip">'+(demo?(done?'看完解析，試著說出判斷關鍵。':'先看提示，再選一個答案。答完可以收藏，方便日後複習。'):'遮住解析，憑記憶再選一次。')+' 這次不計分。</p>':''
  let order=[0,1,2,3]
  let choices=order.map(k=>'<button class="choice '+(done?a.includes(k+1)?'good':v==k+1?'bad':'':v==k+1?'pick':'')+'" onclick="'+onPick+'('+(k+1)+')" '+(done?'disabled':'')+(end?' aria-pressed="'+(v==k+1)+'"':'')+'><b>'+abc[k]+'</b><span>'+esc(o[k])+'</span></button>').join('')
  let lesson=done?teach(j,v):''
