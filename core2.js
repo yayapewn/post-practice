@@ -1,3 +1,5 @@
+Q.push(...businessCases())
+papers[1102]=["https://resources.3people.com.tw/RES/Files/938c7e06-6366-4adb-bbc7-56894376d707.pdf", "b0e65dc131d7a0ba9a5052cbd25529202041dc0b97cdcc16c58901443b7783e8", {"1": ["4"], "2": ["4"], "3": ["3"], "4": ["4"], "5": ["3"], "6": ["2"], "7": ["1"], "8": ["4"], "9": ["4"], "10": ["4"], "11": ["2"], "12": ["4"], "13": ["3"], "14": ["3"], "15": ["2"], "16": ["3"], "17": ["3"], "18": ["1"], "19": ["3"], "20": ["3"], "21": ["4"], "22": ["1"], "23": ["3"], "24": ["1"], "25": ["1"], "26": ["2"], "27": ["1"], "28": ["4"], "29": ["4"], "30": ["2"], "31": ["4"], "32": ["1"], "33": ["4"], "34": ["4"], "35": ["4"], "36": ["3"], "37": ["1"], "38": ["2"], "39": ["2"], "40": ["4"], "41": ["2"], "42": ["3"], "43": ["2"], "44": ["3"], "45": ["2"], "46": ["4"], "47": ["2"], "48": ["3"], "49": ["2"], "50": ["1"], "51": ["3"], "52": ["1"], "53": ["3"], "54": ["1"], "55": ["2"], "56": ["1"], "57": ["3"], "58": ["2"], "59": ["2"], "60": ["2"]}];Object.assign(refs,{"1102-1": "0:1", "1102-2": "0:4", "1102-3": "0:4", "1102-4": "0:14", "1102-5": "0:5-1", "1102-6": "0:4", "1102-7": "0:14", "1102-8": "1:2", "1102-9": "1:3", "1102-10": "1:18", "1102-11": "1:1", "1102-12": "1:29", "1102-13": "1:5", "1102-14": "1:11", "1102-15": "2:40", "1102-16": "2:1", "1102-17": "2:8", "1102-18": "2:13", "1102-19": "2:22", "1102-20": "2:4", "1102-41": "0:17", "1102-42": "0:16", "1102-43": "0:7", "1102-44": "1:19", "1102-45": "1:21", "1102-46": "1:26", "1102-47": "2:24", "1102-48": "2:27", "1102-49": "2:29", "1102-50": "2:42"})
 
 const $=s=>document.querySelector(s),main=$('main'),nav=$('nav'),key='postal.quiz27.v1',subs=[...new Set(Q.map(q=>q[0]))],abc='ABCD',all=Q.map((_,i)=>i)
 let D={log:{},stars:[],days:{},essay:{},runs:[],goal:30},storeOk=true
@@ -27,7 +29,7 @@ function home(){
 ${crossLink()}${item('book','法條速查','查條號、修法沿革與條文填空','lawPage()')}<h2>考前加強</h2>${item('bolt','間隔複習',due().length+' 題到期，優先練習錯題','go(3)',1)}${item('pen','短文寫作','限時練筆、架構與自評','essay(0)',2)}<p class="muted">專業職（二）內勤・櫃台業務｜非官方練習平台<br>進度只存在此瀏覽器，可在「紀錄」備份。</p>`,0)
 }
 function bank(){
- show(`<h1>分科刷題</h1><p class="muted">自編與改編 ${practice.length} 題 · 真題與法條填空另計</p>${crossLink()}${item("book","法條速查與填空","九部法規 · 依條號查詢","lawPage()")}<div class="wrap">${['混合','情境及單題','觀念'].map((x,i)=>btn(x,'mode='+i+';bank()','pill '+(mode==i?'active':''))).join('')}</div><h2>選擇科目</h2><div class="cols">${subs.map((s,i)=>item(['chart','paper','mail','book','paper','bolt','pen','book'][i],s,scope(i).length+' 題　正確率 '+rate(scope(i)),'subject('+i+')',i)).join('')}</div>${item('pen','短文寫作','練習組織與表達','essay(0)')}<h2>考點速查</h2><input placeholder="搜尋題目或關鍵字" oninput="findQ(this.value)" aria-label="搜尋考點"><div id="hits"></div>`,1)
+ show(`<h1>分科刷題</h1><p class="muted">自編與改編 ${practice.length} 題，含 100 題計算變式。真題與條文填空另計。</p>${crossLink()}${item("book","法條速查與填空","九部法規 · 依條號查詢","lawPage()")}<div class="wrap">${['混合','情境及單題','觀念'].map((x,i)=>btn(x,'mode='+i+';bank()','pill '+(mode==i?'active':''))).join('')}</div>${item('chart','企管計算特訓','10 種公式 · 每次各練一題',"start(all.filter(i=>Q[i][8]==='calc'),10)",2)}<h2>選擇科目</h2><div class="cols">${subs.map((s,i)=>item(['chart','paper','mail','book','paper','bolt','pen','book'][i],s,scope(i).length+' 題　正確率 '+rate(scope(i)),'subject('+i+')',i)).join('')}</div>${item('pen','短文寫作','練習組織與表達','essay(0)')}<h2>考點速查</h2><input placeholder="搜尋題目或關鍵字" oninput="findQ(this.value)" aria-label="搜尋考點"><div id="hits"></div>`,1)
 }
 function findQ(t){$('#hits').innerHTML=t.trim()?all.filter(i=>Q[i].slice(0,3).join().toLowerCase().includes(t.trim().toLowerCase())).map(i=>item('book',esc(Q[i][1]),Q[i][0],'start(['+i+'],1,0)')).join('')||'找不到符合的題目。':''}
 const scope=i=>ids(subs[i]).filter(j=>!mode||(mode==1?Q[j][6]!=1:Q[j][6]==1))
@@ -119,7 +121,7 @@ function historyPage(){
  let [u,h,q]=papers[k],p=D['p'+k]||{},n=Object.keys(q).length,ready=readDeck(k)||pk==k&&deck
  return '<section class="card"><div class="row"><b>'+pname(k)+'</b><small>已答 '+Object.keys(p).length+'/'+n+'</small></div>'+(ready?btn('開始文字作答 →','openDeck('+k+')'):'<div class="bar">'+ext(u,rar?'下載年度壓縮檔':'下載原卷')+btn('匯入轉文字','document.getElementById(\'f'+k+'\').click()','pill active')+'</div>')+'<input hidden type="file" id="f'+k+'" onchange="loadPdf(this.files[0],'+k+')">'+(Object.keys(p).length?btn('查看訂正紀錄','paperReport('+k+')','minor'):'')+'</section>'
  }).join('')
- show('<h1>歷屆試題</h1>'+crossLink()+'<h2>中華郵政 · 文字作答</h2><select aria-label="考試年度" onchange="year=+this.value;historyPage()">'+[115,114,112,111,110,109,108,107,105,1042,104,102,101,1002,100,99,95].map(y=>'<option value="'+y+'" '+(year==y?'selected':'')+'>'+yearName(y)+(!papers[y*10]?' · 外部資料':'')+'</option>').join('')+'</select><p id="msg" role="status"></p>'+(keys.length?'<p>首次下載'+(rar?'年度 RAR，再匯入一次即可轉換三科。也可選單科 PDF。':'原始 PDF，再點「匯入轉文字」。')+'試題只在這台裝置處理及儲存，之後可直接點選答案。清除瀏覽器資料後需重新匯入。</p>'+html+(year==110?'<p>110 年郵政法規卷尚未收錄。</p>':''):ext(year==115?'https://www.public.com.tw/exampoint/2026-post':'https://www.tkbgo.com.tw/govArchaeology/toDownloadDetail?exam_type_id=3075&seqno=77&yy='+year,'外部試卷（尚未支援文字化）'))+'<div class="note">支援 38 份試卷、1,990 題選擇題。以當年答案計分，較早年份尚缺逐題詳解。部分字型、標點或底線可能有辨識誤差，請以來源為準。</div>'+links,2)
+ show('<h1>歷屆試題</h1>'+crossLink()+'<h2>中華郵政 · 文字作答</h2><select aria-label="考試年度" onchange="year=+this.value;historyPage()">'+[115,114,112,111,110,109,108,107,105,1042,104,102,101,1002,100,99,95].map(y=>'<option value="'+y+'" '+(year==y?'selected':'')+'>'+yearName(y)+(!papers[y*10]?' · 外部資料':'')+'</option>').join('')+'</select><p id="msg" role="status"></p>'+(keys.length?'<p>首次下載'+(rar?'年度 RAR，再匯入一次即可轉換三科。也可選單科 PDF。':'原始 PDF，再點「匯入轉文字」。')+'試題只在這台裝置處理及儲存，之後可直接點選答案。清除瀏覽器資料後需重新匯入。</p>'+html:ext(year==115?'https://www.public.com.tw/exampoint/2026-post':'https://www.tkbgo.com.tw/govArchaeology/toDownloadDetail?exam_type_id=3075&seqno=77&yy='+year,'外部試卷（尚未支援文字化）'))+'<div class="note">支援 39 份試卷、2,050 題選擇題。以當年答案計分，較早年份尚缺逐題詳解。部分字型、標點或底線可能有辨識誤差，請以來源為準。</div>'+links,2)
 }
 const digest=async d=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',d)),x=>x.toString(16).padStart(2,'0')).join('')
 async function loadPdf(f,k){
@@ -142,7 +144,7 @@ async function loadPdf(f,k){
  msg.textContent='轉換中 · '+pname(id)
  let pdf=await lib.getDocument({data:buf,isEvalSupported:false,cMapUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/',cMapPacked:true}).promise
  let pages=[]
- for(let n=1;n<=pdf.numPages;n++)pages.push((await(await pdf.getPage(n)).getTextContent()).items.map(x=>x.str).join(''))
+ for(let n=1;n<=pdf.numPages;n++)pages.push((await(await pdf.getPage(n)).getTextContent()).items.map(x=>x.str+(x.hasEOL&&/[A-Za-z.,!?]$/.test(x.str)?' ':'')).join(''))
  let rows=toCards(pages.join(' '),id)
  if(id==k)picked=rows
  try{localStorage.setItem(cached(id),JSON.stringify(rows))}catch{alert('瀏覽器儲存空間不足，本次仍可作答。')}
@@ -156,7 +158,7 @@ function toCards(t,k){
  if(a.length!=2*n+1)throw Error('題數不符 '+k)
  if(lang&&n==35)pass=a[0].slice(a[0].indexOf('第一篇'))
  for(let j=1;j<=n;j++){
- let s=a[j*2].split(/[\x01-\x04\uf081-\uf084①-④ÅÇÉÑ]|\([1-4]\)/).map(x=>x.trim())
+ let s=a[j*2].replace("被保險人依\uf082所為","被保險人依選項 B 所為").split(/[\x01-\x04\uf081-\uf084①-④ÅÇÉÑ]|\([1-4]\)/).map(x=>x.trim())
  if(+a[j*2-1]!=j||s.length!=5)throw Error('題號不符 '+j)
  let context=pass
  if(lang){
@@ -168,8 +170,8 @@ function toCards(t,k){
  }
  if(j==n-25||j==n-10||j==n-5)context=context||''
  if(j==n-25)pass=''
- if(!s[0])s[0]='依上文選出第 '+j+' 格最合適的用字。'
- if(k==1080&&j==31)s.splice(1,4,'側身站立的人物，下方印有 Miranda','空心圓形頭部輪廓加蝴蝶結，名字在圓內','實心黑色頭部剪影配圓點蝴蝶結，下方印有 Miranda','正面五官清楚，名字印在圖案上方')
+ if(j===n-25)s[4]=s[4].split(/【英文|貳+、|【第 ?26/)[0].trim();if(!s[0])s[0]='依上文選出第 '+j+' 格最合適的用字。'
+ if(k==1080&&j==31)s[0]+='（圖片改為文字描述）';if(k==1080&&j==31)s.splice(1,4,'側身站立的人物，下方印有 Miranda','空心圓形頭部輪廓加蝴蝶結，名字在圓內','實心黑色頭部剪影配圓點蝴蝶結，下方印有 Miranda','正面五官清楚，名字印在圖案上方')
  }else{
  s[4]=s[4].split(/【請接續背面】|第+二+部+分/)[0].trim()
  if(k==1111&&j==23)s[4]='採購'
@@ -187,26 +189,28 @@ function openDeck(k,rows){
 }
 function hint(k,i){
  let id=k+'-'+i
- return ({'1122-16':'以實收資本總額為基數，乘上 15%，勿使用保費收入。','1122-43':'郵政法第 38 條所列拘役或罰金屬刑罰。注意罰金和行政罰鍰不同。','1142-6':'此處核對郵政法第 4 條的定義，儲金和匯兌列入，勿自行加上壽險。','1141-50':'注意交易種類及索取資料的請求。第 5 條只供對照，跨境情形須一併查相關規定。','1011-1':specialControl,'1021-1':specialControl})[id]||lessons[k]?.[i-1]||'這題目前只有當年答案，詳細解析待補。'
+ return ({'1102-17':'第三人訂立契約須注意書面同意與約定保額。撤銷也要以書面通知保險人及要保人，電話通知不符法定形式。','1102-43':'先看第 7 條是否包含外文，再查第 41 條的罰鍰。應取得中華郵政公司同意，違反者的罰鍰範圍是新臺幣 2 萬至 10 萬元。','1102-13':'這題問的是存入款項的效力。第 5 條針對儲金、匯款行為有特別規定，不能把未成年人的其他契約規則直接套用。','1122-16':'以實收資本總額為基數，乘上 15%，勿使用保費收入。','1122-43':'郵政法第 38 條所列拘役或罰金屬刑罰。注意罰金和行政罰鍰不同。','1142-6':'此處核對郵政法第 4 條的定義，儲金和匯兌列入，勿自行加上壽險。','1141-50':'注意交易種類及索取資料的請求。第 5 條只供對照，跨境情形須一併查相關規定。','1011-1':specialControl,'1021-1':specialControl})[id]||lessons[k]?.[i-1]||'這題目前只有當年答案，詳細解析待補。'
 }
 const specialControl='題幹已經形成計畫，接著檢驗成果並修正，屬控制。例：目標 5 分鐘、實際 8 分鐘，超標 3 分鐘，調整排班再驗證。規劃是事前訂目標，組織是分配職責，領導則是激勵團隊。'
 function paper(i){
  idx=+i;let q=papers[pk][2],n=Object.keys(q).length,[a]=q[i],v=P[i],[pass,t,...o]=deck[i-1],ref=refs[pk+'-'+i]
+ let suggestions=(!ref&&v)?relatedLaw(pk,t):''
  let top=btn('‹ 歷屆','historyPage()','minor')+'<b>'+i+' / '+n+'</b>'+btn('成績','paperReport(pk)','minor')
  let body='<div class="row">'+top+'</div><p class="tag">'+yearName(Math.floor(pk/10))+' · '+pname(pk)+'</p>'+meter(i,n)+(pass?'<details class="law" open><summary>題組資料</summary><p>'+esc(pass)+'</p></details>':'')+'<p class="stem">'+esc(t)+'</p>'
  body+=o.map((x,z)=>'<button class="choice '+(v?a.includes(z+1)?'good':v==z+1?'bad':'':'')+'" onclick="choose('+(z+1)+')" '+(v?'disabled':'')+'><b>'+abc[z]+'</b>'+esc(x)+'</button>').join('')
- if(v)body+='<div id="why" class="card '+(a.includes(v)?'good':'bad')+'"><b>'+(a.includes(v)?'✓ 答對了':'你選 '+abc[v-1])+'　原卷答案 '+[...a].map(x=>abc[x-1]).join(' 或 ')+'</b><p>'+esc(hint(pk,i))+'</p>'+(ref?'<small>以下提供現行條文對照，當年題目可能適用舊法。</small>'+lawCard(ref,true):'')+btn('重作','again()','minor')+'</div>'
+ if(v)body+='<div id="why" class="card '+(a.includes(v)?'good':'bad')+'"><b>'+(a.includes(v)?'✓ 答對了':'你選 '+abc[v-1])+'　原卷答案 '+[...a].map(x=>abc[x-1]).join(' 或 ')+'</b><p>'+esc(hint(pk,i))+'</p>'+(ref?'<small>以下提供現行條文對照，當年題目可能適用舊法。</small>'+lawCard(ref,true)+(pk==1102&&i==43?lawCard('0:41'):''):suggestions?'<small>以下為題幹文字比對到的相近條文，供查閱，尚未核對適用性。</small>'+lawCard(suggestions):'')+btn('重作','again()','minor')+'</div>'
  show(body+'<div class="bar">'+(i>1?btn('上一題','paper(idx-1)','outline'):'')+(i<n?btn('下一題 →','paper(idx+1)'):btn('查看成績','paperReport(pk)'))+'</div><details class="law"><summary>跳至指定題號</summary><div class="wrap">'+numbers(pk)+'</div></details>'+ext(papers[pk][0],'試題來源'))
 }
 function choose(j){if(!P[idx]){P[idx]=j;save();paper(idx);$('#why')?.scrollIntoView({block:'nearest'})}}
 function again(){if(confirm('清除此題的選擇，重新作答？')){delete P[idx];save();paper(idx)}}
-function numbers(k){let p=D['p'+k]||{};return Object.entries(papers[k][2]).map(([j,[a]])=>btn(j,'openDeck('+k+');paper('+j+')','num '+(p[j]?a.includes(p[j])?'good':'bad':'')+(pk==k&&idx==j?' now':''))).join('')}
+function numbers(k){let p=D['p'+k]||{};return Object.entries(papers[k][2]).map(([j,[a]])=>btn(j,'openDeck('+k+');if(pk=='+k+')paper('+j+')','num '+(p[j]?a.includes(p[j])?'good':'bad':'')+(pk==k&&idx==j?' now':''))).join('')}
 function paperReport(k){
  let p=D['p'+k]||{},q=papers[k][2],l=Object.keys(p),b=l.filter(j=>!q[j][0].includes(p[j]))
  show(btn('‹ 歷屆試題','historyPage()','minor')+'<h1>'+yearName(Math.floor(k/10))+' · '+pname(k)+'</h1>'+stats([[l.length,'已作答'],[l.length-b.length,'答對'],[b.length,'答錯']])+'<p>綠色為正確，紅色為錯誤。可按題號回看並重作。</p><div class="wrap">'+numbers(k)+'</div><h2>錯題訂正</h2>'+b.map(j=>'<p>第 '+j+' 題　作答 '+abc[p[j]-1]+'　正解 '+[...q[j][0]].map(x=>abc[x-1]).join(' 或 ')+'<br>解題重點　'+esc(hint(k,j))+'。</p>').join(''),2)
 }
 const names={'台':'台電 114','聯':'國營聯招 113'}
 function source(q){
+ if(q[8]==='calc')return '企業管理 · 計算變式'
  if(q[6]===5)return '鐵路佐級 '+q[8][0]+' 年 · 原題 '+q[8][1]
  if(q[6]===4)return names[q[8][0]]+' · 改編自第 '+q[8].slice(1)+' 題'
  return q[0]+' · '+['情境','觀念','應用','條文填空'][q[6]]
@@ -224,11 +228,11 @@ function lawCard(ref,open=false){
  if(!ref)return ''
  let [i,n]=ref.split(':'),[code,name,date,art]=laws[i],u='https://law.moj.gov.tw/LawClass/'
  if(!art[n])return ''
- return '<details class="law" '+(open?'open':'')+'><summary>'+esc(shortNames[i])+' 第 '+n.replace('-',' 條之 ') +(n.includes('-')?'':' 條')+'<small>全法最近'+([6,8].includes(+i)?'公布／發布':'修正')+'　'+date+'</small></summary><p>'+esc(name)+'</p>'+art[n].map(t=>'<p>'+esc(t)+'</p>').join('')+'<p>'+ext(u+'LawSingle.aspx?pcode='+code+'&flno='+n,'核對法條')+'　'+ext(u+'LawHistory.aspx?pcode='+code,'查修法沿革')+'</p></details>'
+ return '<details class="law" '+(open?'open':'')+'><summary>'+esc(shortNames[i])+' 第 '+n.replace('-',' 條之 ') +(n.includes('-')?'':' 條')+'<small>'+articleDate(i,n)+'<br>全法最近'+([6,8].includes(+i)?'公布／發布':'修正')+'　'+date+'</small></summary><p>'+esc(name)+'</p>'+art[n].map(t=>'<p>'+esc(t)+'</p>').join('')+'<p>'+ext(u+'LawSingle.aspx?pcode='+code+'&flno='+n,'核對法條')+'　'+ext(u+'LawHistory.aspx?pcode='+code,'查修法沿革')+'</p></details>'
 }
 function lawPage(i=0){
  let l=all.filter(j=>Q[j][6]==3&&Q[j][7].split(':')[0]==i)
- show(btn('‹ 題庫','bank()','minor')+'<h1>法條速查</h1><select aria-label="選法規" onchange="lawPage(+this.value)">'+shortNames.map((v,j)=>'<option value="'+j+'" '+(i==j?'selected':'')+'>'+v+'</option>').join('')+'</select><p>'+laws[i][1]+'</p><p class="muted">日期指整部法規最近修正或首次公布／發布，並非個別條文的異動日。可展開各條查看原文及修法沿革。應試請再核對生效日與最新簡章。</p>'+btn('練這部法規 · 5 題','start(['+l+'],5,0,\'條文填空\')')+'<p><input id="lookup" type="search" placeholder="輸入條號或關鍵字，如 13、催告" oninput="filterLaw('+i+',this.value)"></p><div id="articles"></div>',1);filterLaw(i,'')
+ show(btn('‹ 題庫','bank()','minor')+'<h1>法條速查</h1><select aria-label="選法規" onchange="lawPage(+this.value)">'+shortNames.map((v,j)=>'<option value="'+j+'" '+(i==j?'selected':'')+'>'+v+'</option>').join('')+'</select><p>'+laws[i][1]+'</p><p class="muted">本條日期按全國法規資料庫沿革逐條整理，含全文修正、增訂及刪除。公布或發布日與生效日可能不同。資料整編截止民國 115/12/24。應試請再核對生效日與最新簡章。</p>'+btn('練這部法規 · 5 題','start(['+l+'],5,0,\'條文填空\')')+'<p><input id="lookup" type="search" placeholder="輸入條號或關鍵字，如 13、催告" oninput="filterLaw('+i+',this.value)"></p><div id="articles"></div>',1);filterLaw(i,'')
 }
 function filterLaw(i,t){$('#articles').innerHTML=Object.entries(laws[i][3]).sort((a,b)=>parseFloat(a[0].replace('-','.'))-parseFloat(b[0].replace('-','.'))).filter(([n,v])=>!t.trim()||n===t.trim()||v.join('').includes(t.trim())).map(([n])=>lawCard(i+':'+n,!!t.trim())).join('')||'<p>沒有相符條文，請改用簡短關鍵字。</p>'}
 const related={}
@@ -259,7 +263,7 @@ function teach(j,v){
  if(r&&type!==2)why=r[0]+'的判斷重點是「'+r[1]+'」。\n'+(s==='英文'?'完整例句':'實際例子')+'　'+r[2].replace('___',r[0])
  if(['控制','規劃','組織','領導'].includes(k))why='先看主管正在做哪一步。設定「平均等候不超過 5 分鐘」是規劃。量到 8 分鐘，發現超標 3 分鐘，調整尖峰人力後再量一次，這一連串比對與修正才是控制。\n只看到「目標」還不能作答，要確認有沒有實績和落差。'
  if(['導入期','成長期','成熟期','衰退期'].includes(k))why='分清「銷量」和「成長率」。銷量從 100 → 130 → 135，增幅由 30% 降至約 3.8%，但仍多賣了 5 件。搭配市場飽和，較符合成熟期。\n若替代品普及，銷量從 135 → 108 → 82，總量連續下滑才指向衰退。單月淡季不足以下結論。'
- ref=related[k]
+ ref=({持續審查:'4:5',辨識實質受益人:'4:3'})[k]||related[k]
  let ordered=type==2?rows:o.map(x=>rows.find(y=>y.includes(x)))
  if(ordered.every(Boolean))more='<h3>'+(type===2?'四個考點一起記':'逐項辨析')+'</h3>'+ordered.map(([w,d,c],i)=>'<p><b>'+(type===2?'':abc[i]+(a==i+1?' ✓ ':v==i+1?'（你選的）':'　'))+esc(w)+'</b>　'+esc(d)+'<br>'+esc(c.replace('___',w))+'</p>').join('')
  }else if(j>=232&&j<249){why+='\n'+special[j-232];ref=basics[j-232]}
@@ -269,3 +273,65 @@ function teach(j,v){
 }
 
 if(D.r?.end&&D.r.end<=Date.now())finish(false);else home()
+function articleDate(i,n){
+ let latest=[
+ [['091/07/10','092/01/01'],['100/04/27','', '10 20 49'],['107/12/05','108/11/01','4 6 14 19 29 31 40 5-1 6-1 30 46'],['112/06/28','112/08/01','4 35-1 35-2']],
+ [['091/07/10','092/01/01'],['103/01/29','103/03/20','2 10 11 12 13 17 18 19 27 29 30']],
+ [['091/07/10','092/01/01'],['095/05/17','','2 5 7 31 32 34 36 38 40 41 42 43'],['099/12/29','','7 8 43 30'],['104/07/01','','2 5 7 31 34 36 38 40 42'],['107/11/28','','7 20 37 7-1'],['112/11/29','','7 7-1 20 21 27 29 37 39 42']],
+ [['113/07/31',['6','11'].includes(n)?'113/11/30':'']],
+ [['107/11/14',''],['110/12/14','','2 3 4 5 6']],
+ [['107/11/09',''],['110/12/14','','2 3 5 9']],
+ [['107/11/09','']],
+ [['110/01/27','110/07/01'],['112/01/19','112/03/01','11 38']],
+ [['107/01/31','107/04/30']]
+ ][i].reverse().find(x=>!x[2]||x[2].split(' ').includes(n))
+ return '本條最近'+(laws[i][3][n][0].includes('刪除')?'刪除':i>=4&&i<=6?'發布':'公布')+'　民國 '+latest[0]+(latest[1]?' · 指定施行 '+latest[1]:'')
+}
+function relatedLaw(k,t){
+ if(k%10===0||k%10===1&&k<1100||k%10===1&&k>9999)return ''
+ let clean=s=>s.replace(/[^一-鿿]/g,'').replace(/中華郵政股份有限公司|中華郵政公司|郵政儲金匯兌法|簡易人壽保險法|下列何者|依據|郵政法|依規定|依下列規定|洗錢防制法|金融機構防制洗錢辦法/g,' ')
+ let p=clean(t),max=0,id=''
+ for(let [i,l] of laws.entries()){
+ if(k%10===2&&i>2||k%10===1&&(i<3||i>6))continue
+ for(let [n,r] of Object.entries(l[3])){
+ let line=clean(r.join(' ')),score=0
+ for(let j=0;j+6<=p.length;j++){let seg=p.slice(j,j+6);if(!seg.includes(' ')&&line.includes(seg))score++}
+ if(score>max){max=score;id=i+':'+n}
+ }}
+ return max>=5?id:''
+}
+
+function businessCases(){
+ const list=[]
+ const firms=['包材商','物流中心','網路商店','配送公司','倉儲業者','印刷廠','批發商','寄件平台','文具商','運輸公司']
+ for(let i=0;i<10;i++){
+ let f='某'+firms[i],p=80+i*10,c=30+i*5,m=p-c,b=120+i*20,x=b*m,q=b+30+i*10
+ function addCase(topic,t,unit,a,why){
+ let choices=[...new Set(a)].slice(0,4)
+ if(choices.length!=4||!choices.every(Number.isFinite))throw Error(topic)
+ let ans=choices.shift(),pos=(list.length*3+Math.floor(list.length/4)+i)%4
+ choices.splice(pos,0,ans)
+ list.push(['企業管理',f+t,choices.map(n=>n.toLocaleString('en-US')+unit),String(pos+1),why,'計算'+topic,2,'','calc'])
+ }
+ let cost='每件售價 '+p+' 元，單位變動成本 '+c+' 元，當月固定成本 '+x+' 元。'
+ addCase('損益兩平',cost+'至少要賣幾件才不虧損？',' 件',[b,b+10,b-10,q],'每件貢獻 '+p+' − '+c+' ＝ '+m+' 元。固定成本除以每件貢獻，即 '+x+' ÷ '+m+' ＝ '+b+' 件。\n再少賣一件就會虧 '+m+' 元。若直接拿固定成本除以售價，會漏掉每多賣一件也要付出的變動成本。')
+ addCase('目標利潤',cost+'若要賺取 '+m*(q-b)+' 元營業利益，需銷售多少件？',' 件',[q,b,q+10,q+20],'先把固定成本和目標利益相加，合計要產生 '+m*q+' 元貢獻。每件貢獻 '+m+' 元，因此銷量為 '+m*q+' ÷ '+m+' ＝ '+q+' 件。\n只賣 '+b+' 件剛好不虧損，還沒有達成獲利目標。')
+ let days=4+i,r=25+3*i,safety=30+5*i
+ addCase('再訂購點','每天平均耗用 '+r+' 個紙箱，補貨需 '+days+' 天，另留安全庫存 '+safety+' 個。連續盤存制下，再訂購點是多少？',' 個',[r*days+safety,r*days,r*days-safety,(days+1)*r+safety],'等待補貨期間預計用掉 '+r+' × '+days+' ＝ '+r*days+' 個。啟動訂購時還要保留安全庫存，所以再加 '+safety+' 個。\n再訂購點回答何時下單，和每次要訂多少的經濟訂購量不同。')
+ let batch=100+20*i,h=12+i*2,y=batch*batch*h/200
+ addCase('經濟訂購量','每年用掉 '+y+' 件材料，每次下單成本 100 元，每件年持有成本 '+h+' 元。假設需求穩定、無數量折扣且不缺貨，經濟訂購量為何？',' 件',[batch,batch/2,batch*2,batch*batch],'基本 EOQ 模型將年訂購成本與持有成本相加後求最低點。代入 √(2 × '+y+' × 100 ÷ '+h+') ＝ √'+batch*batch+' ＝ '+batch+' 件。\n根號內是數量的平方，不能直接當答案。每次訂更多雖能減少下單次數，平均庫存也會上升。')
+ let debt=100+i*20,stock=debt*(30+5*i)/100
+ addCase('速動比率','流動資產 '+debt*2+' 萬元，其中存貨 '+stock+' 萬元、預付款 '+debt/10+' 萬元，其餘均為速動資產。流動負債 '+debt+' 萬元，速動比率為何？','%',[160-5*i,170-5*i,200,190],'先扣存貨與預付款，速動資產為 '+debt*2+' − '+stock+' − '+debt/10+' ＝ '+debt*(160-5*i)/100+' 萬元。再除以流動負債 '+debt+' 萬元並乘 100%。\n200% 是流動比率，' + (170-5*i) + '% 則只扣了存貨。')
+ let base=50+i*5,times=4+i,rev=base*times
+ addCase('存貨週轉','期初存貨 '+(base-10)+' 萬元，期末 '+(base+10)+' 萬元。全年銷貨成本 '+rev+' 萬元，銷貨收入 '+(rev+base*2)+' 萬元。以成本為基礎的存貨週轉率為何？',' 次',[times,times+2,times/2,times*2+1],'平均存貨＝（期初＋期末）÷ 2 ＝ '+base+' 萬元。用銷貨成本 '+rev+' 萬元除以平均存貨，得到 '+times+' 次。\n若得到 '+(times+2)+' 次，表示誤用了含毛利的銷貨收入。')
+ let staff=5+i,hrs=6+i%3,rate=12+i,total=staff*hrs*rate
+ addCase('勞動生產力','有 '+staff+' 人各工作 '+hrs+' 小時，完成 '+total+' 件。每人每小時平均產出幾件？',' 件',[rate,rate*hrs,rate*staff+1,rate+3],'總投入是 '+staff+' × '+hrs+' ＝ '+staff*hrs+' 人時。產出除以總人時，'+total+' ÷ '+staff*hrs+' ＝ '+rate+'。\n若只除以人數會算成每人整班產出。題幹的「每小時」還要再除一次工時。')
+ let a=20+i*2,d=a+3+i,high=a+18
+ addCase('三點估計','估計專案某工作最樂觀需 '+a+' 日、最可能 '+d+' 日、最悲觀 '+high+' 日。依 PERT 加權法，期望工期（四捨五入至小數第一位）是多少？',' 日',[+((a+4*d+high)/6).toFixed(1),a+2,a+13,a+15],'PERT 把最可能時間給四倍權重。計算為（'+a+' ＋ 4 × '+d+' ＋ '+high+'）÷ 6。\n三個估計值的權重合計為 6。不能只用兩個端點平均，也不能把加權總和直接除以 3。')
+ let rate2=10+5*i,original=200+i*100
+ addCase('成長率','去年營收 '+original+' 萬元，今年 '+original*(100+rate2)/100+' 萬元。今年相較去年的營收成長率為何？','%',[rate2,rate2+100,rate2+5,rate2/2],'先用今年減去年，增量為 '+original*rate2/100+' 萬元。再以去年為比較基期，增量 ÷ '+original+' × 100% ＝ '+rate2+'%。\n直接以今年除去年會得到 '+(100+rate2)+'%，那是今年相對去年的水準，還要扣除原有的 100%。')
+ let margin=20+i*2
+ addCase('毛利率','銷貨淨額 1,000 萬元、銷貨成本 '+(1000-10*margin)+' 萬元、營業費用 100 萬元。銷貨毛利率是多少？','%',[margin,margin-10,100-margin,margin+10],'毛利是銷貨淨額減去銷貨成本，得到 '+margin*10+' 萬元。以毛利除以淨額 1,000 萬元，得 '+margin+'%。\n若再扣 100 萬元營業費用，會得到營業利益率 '+(margin-10)+'%，這是不同的獲利層次。')
+ }
+ return list
+}
