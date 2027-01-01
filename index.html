@@ -39,6 +39,65 @@ body:has(dialog[open]){overflow:hidden}
 .starCard span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #starSearch{width:100%}
 @media(max-width:360px){.shortcuts .shortcut{padding:10px 7px}#photoBtn{right:1%;height:120px}.hero #mailbox #dailyLine{max-width:66%}}
+:root,[data-look=rose]{--page:#fff9f5;--ink:#482f39;--tone:#a34663;--soft:#fbe4e7;--glow:#fff0dd;--surface:#fffefd;--muted:#775b63;--corner:21px}
+[data-look=tea]{--page:#f8f2e8;--ink:#463326;--tone:#80522f;--soft:#efdec7;--glow:#fff3dc;--surface:#fffdf7;--muted:#735e4c;--corner:10px}
+[data-look=leaf]{--page:#f5f8f0;--ink:#264335;--tone:#396749;--soft:#dcebd8;--glow:#f2f3cb;--surface:#fffffc;--muted:#506954;--corner:24px}
+[data-look=sea]{--page:#f3f9ff;--ink:#203954;--tone:#256095;--soft:#d9eaff;--glow:#d3f6ef;--surface:#fff;--muted:#50677e;--corner:13px}
+[data-look=iris]{--page:#f9f7ff;--ink:#392f54;--tone:#6a50a1;--soft:#e8e0ff;--glow:#ffe6f0;--surface:#fff;--muted:#665b7c;--corner:26px}
+[data-look=night]{--page:#151e31;--ink:#f3f4fc;--tone:#f2cd8d;--soft:#303d5a;--glow:#453b56;--surface:#212d45;--muted:#bcc7dc;--corner:16px;--on:#282238}
+:root{color-scheme:light}
+body{--g:var(--tone);--m:var(--muted);--b:color-mix(in srgb,var(--ink) 15%,var(--surface));background:var(--page);color:var(--ink)}
+header .brand svg,.primary,.hero .yellow,.wrap .active{background:var(--tone);color:var(--on,white)}
+header .lookBtn{display:flex;align-items:center;gap:5px;color:var(--tone);font-size:14px;padding:0 10px}
+header .lookBtn svg{background:none;color:inherit;padding:0;width:22px;height:22px}
+.hero{background:linear-gradient(115deg,var(--glow),var(--soft) 80%);color:var(--ink);border-radius:calc(var(--corner) + 4px)}
+.hero .resume{border-color:var(--b);max-width:none}
+.hero small,.hero .byline,footer.made,.hero .signed,footer.made span,#postcard .signed{color:var(--tone)}
+.hero #mailbox{padding:15px 0 15px clamp(13px,4vw,24px);min-height:clamp(148px,42vw,202px);width:57%;gap:8px}
+.hero #mailbox #dailyLine,.hero #mailbox .byline{max-width:100%;letter-spacing:0}
+.hero #mailbox #dailyLine{font-size:clamp(16px,4.6vw,21px);line-height:1.52}
+.letterlink,#photoBtn span{color:var(--tone);background:var(--surface);border:1px solid var(--b)}
+#photoBtn{color:var(--tone);right:3%;width:min(37%,150px)}
+#photoBtn.withPic{height:auto;width:min(40%,184px);right:2.5%;padding:0;aspect-ratio:1}
+#photoBtn.withPic img{width:100%;height:auto;border:3px solid var(--surface);box-shadow:0 4px 16px #3423351a}
+#photoBtn span{bottom:1px;font-size:13px}
+.hero #postcard,#photoDlg,#looks,nav,.taking .dock,.shortcut,.shortcuts .shortcut:first-child,.outline,.wrap .pill:not(.active),.card,.item,.choice:not(.good,.bad,.pick),textarea,select,input,.stats,.wide,.pass,.pickYear select,.starCard, .card.good,.card.bad{color:var(--ink);background:var(--surface);border-color:var(--b)}
+.shortcuts .shortcut,.item,.starCard,.taking .choice,.primary,.outline,.yellow,.card{border-radius:var(--corner)}
+.shortcut,.hero{box-shadow:0 3px 14px #422b3106}
+nav .on,.tag,.tile,.choice:not(.bad,.good,.pick) b,.taking .meter,.shortcuts .shortcut:active,.choice:not(:disabled):active,.active,.meter,.law,.num:not(.bad,.good,.pick){background:var(--soft);color:var(--tone)}
+.meter div{background:var(--tone)}
+.shortcut .tile{border-radius:calc(var(--corner)*.65)}
+.card.good p,.card.bad p,#why h3,.feedback h3,.law,.pass summary,.rightAnswer,.starCard small,.item>svg,#why>p.answerText,.feedback .row small{color:var(--ink)}
+#photoDlg input[type=range]{accent-color:var(--tone)}
+#looks{width:min(92%,410px);padding:18px;border:none;border-radius:24px}
+#looks::backdrop{background:#17162680}
+#looks h2{margin:0}
+#looks #cancelLook{min-width:46px}
+.lookGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.lookGrid button{background:var(--page);color:var(--ink);border:1px solid #87818750;border-radius:var(--corner);position:relative;padding:10px 4px;font-size:15px}
+.lookGrid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--tone)}
+.lookGrid button[aria-pressed=true]:after{content:'✓';position:absolute;top:4px;right:7px;color:var(--tone)}
+.sampleLook{display:flex;justify-content:center;padding:8px 0}
+.sampleLook i{background:var(--tone);width:26px;height:26px;border-radius:50%;margin:0 -2px;border:1px solid #64646419}
+.sampleLook i+i{background:var(--soft)}.sampleLook i:last-child{background:var(--glow)}
+[data-look=tea] .hero,[data-look=tea] .brand{font-family:Georgia,'Songti TC',serif}
+[data-look=sea] .hero{background:linear-gradient(155deg,var(--soft) 60%,var(--glow) 60%)}
+[data-look=night] .hero{background:radial-gradient(1px 1px at 83% 16%,#ffedbd,transparent),radial-gradient(2px 2px at 60% 9%,#fff,transparent),linear-gradient(125deg,var(--soft),var(--glow))}
+[data-look=night] :is(.rightAnswer b,.miniopts .outline.good,mark,.choice.good b,.choice.bad b){color:#283047}
+[data-look=night] :is(.guide summary,.postmark,#photoDlg [role=alert]){color:#f1ce91}
+[data-look=night] .guide[open] summary{color:#694812}
+[data-look=night] .card.good{border-left-color:#6dd1a6}
+[data-look=night] .card.bad{border-left-color:#ff9684}
+[data-look=night] .card.good .answerText{color:#87e4bd}
+[data-look=night] .card.bad .answerText{color:#ffad9f}
+@media(max-width:360px){.hero #mailbox .byline{font-size:12px}.hero #mailbox{padding-left:11px}header .lookBtn{padding:0 3px}}
+.card.good{border-left-color:#178360}.card.bad{border-left-color:#cd5946}
+.card.good>.row>b{color:#09573e}.card.bad>.row>b{color:#a73529}
+[data-look=night] .card.good>.row>b{color:#87e4bd}
+[data-look=night] .card.bad>.row>b{color:#ffad9f}
+[data-look=night] .feedback .contrast{background:#473541;color:#ffe0d7}
+[data-look=night] .choice.pick b{background:#fff}
+[data-look=night] .tip small,[data-look=night] .note small{color:#674c1b}
 </style>
 <header></header><main>正在打開瑜瑜的郵局練習簿…</main><nav></nav>
 <script src="data.js"></script><script src="lessons.js"></script><script src="study.js"></script><script src="past.js?v=7"></script>
@@ -52,7 +111,7 @@ async function boot(){
  let qs,old,map,add
  ;[[qs,groups,refs,laws,old,sources,shortNames],[decks,map,add,handbook]]=await Promise.all([unpack(packed),unpack(pastData)])
  Object.assign(papers,old);Q.push(...qs);Object.assign(refs,map);laws.push(...add);shortNames.push("郵件處理規則","郵務營業規章")
- let s=document.createElement('script');s.src="learn.js?v=11";s.onerror=retryLoad;document.body.appendChild(s)
+ let s=document.createElement('script');s.src="learn.js?v=12";s.onerror=retryLoad;document.body.appendChild(s)
 }
 function retryLoad(){document.querySelector('main').innerHTML='<h2>尚未載入題庫</h2><p>請使用新版 Safari 或 Chrome，確認連線後再試。</p><button onclick="location.reload()">重新載入</button>'}
 boot().catch(retryLoad)

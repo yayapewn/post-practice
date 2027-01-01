@@ -8,7 +8,37 @@ function save(){try{localStorage.setItem(key,JSON.stringify(D))}catch{if(storeOk
 const day=()=>new Date(Date.now()+28800000).toISOString().slice(0,10),esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const paths={mail:'M2 5h20v14H2z M2 5l10 8L22 5',home:'M3 10l9-8 9 8v11h-6v-7H9v7H3z',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',time:'M9 2h6m-3 0v3m7 2 2-2M12 10v4l3 2M21 14a9 9 0 1 1-18 0 9 9 0 0 1 18 0',star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',chart:'M4 20v-7m8 7V4m8 16V9',arrow:'M9 6l6 6-6 6',redo:'M3 4v6h6 M3 10a9 9 0 1 1 1 7',paper:'M5 2h10l4 4v16H5zM9 10h6m-6 4h6m-6 4h4',pen:'M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4',bolt:'M14 2L4 14h7l-1 8 10-13h-7z'}
 const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[n]}"/></svg>`
-const art=`<svg class="art" viewBox="0 0 235 242" aria-hidden="true"><circle cx="163" cy="116" r="90" fill="#16735b"/><circle cx="177" cy="77" r="40" fill="#ffdc79"/><path fill="#449977" d="M0 242Q77 114 149 166T250 138V242"/><path fill="#8bbf83" d="M74 242Q185 138 249 170V242"/><path d="M17 227Q210 206 191 164C178 137 138 179 182 189Q229 199 236 179" stroke="#fff5ce" stroke-width="2" stroke-dasharray="5 5" fill="none"/><g fill="#f9f8df"><path d="M23 58q0-9 11-10 6-19 22-6 12-1 15 16zM175 115q1-10 10-10 11-20 24-4 13 0 16 14z"/></g><g transform="rotate(-15 108 121)"><path d="M11 98h52M2 110h60M21 122h40" stroke="#ffdc79" stroke-width="4" stroke-linecap="round"/><rect x="48" y="79" width="123" height="85" rx="8" fill="#063e35"/><rect x="48" y="73" width="123" height="85" rx="7" fill="#fce5b7"/><path d="M49 153l59-46 61 46q-1 5-6 5H55q-5 0-6-5" fill="#fff5d9"/><path d="M49 78l56 47q5 4 10 0l55-47" fill="#fffdf0" stroke="#d6a965" stroke-width="2"/><circle cx="110" cy="122" r="13" fill="#e96745"/><path d="M104 122l4 4 8-9" fill="none" stroke="#fff" stroke-width="3"/></g><path d="M93 20v19m-9-10h18m102 111h14m-7-7v14" stroke="#ffe395" stroke-width="3" stroke-linecap="round"/></svg>`
+const looks={rose:'奶油櫻花',tea:'奶茶日記',leaf:'森林晨光',sea:'晴空海洋',iris:'薰衣草',night:'靜謐星夜'}
+const lookKey='postal.look.v1'
+function setLook(k){
+ document.documentElement.dataset.look=Object.hasOwn(looks,k)?k:'rose'
+ document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--page').trim()
+}
+try{setLook(localStorage.getItem(lookKey))}catch{setLook('rose')}
+function stylePicker(){
+ const dlg=document.createElement('dialog')
+ dlg.id='looks'
+ dlg.innerHTML=`<div class="row"><h2>選個喜歡的風格</h2><button class="minor" id="cancelLook">取消</button></div>
+ <div class="lookGrid">${Object.entries(looks).map(([k,title])=>`<button data-look="${k}" aria-pressed="${k===document.documentElement.dataset.look}"><span class="sampleLook"><i></i><i></i><i></i></span>${title}</button>`).join('')}</div>`
+ document.body.appendChild(dlg)
+ dlg.querySelector('#cancelLook').onclick=()=>dlg.close()
+ dlg.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>{
+ const k=b.dataset.look
+ setLook(k)
+ try{localStorage.setItem(lookKey,k)}catch{alert('已套用風格，但瀏覽器無法記住這次選擇。')}
+ dlg.close()
+ })
+ dlg.onclose=()=>dlg.remove()
+ dlg.showModal()
+}
+paths.palette='M12 3a9 9 0 1 0 0 18c3 0 0-4 2-5s7 1 7-5c0-4-4-8-9-8ZM7 12h.4M9 8h.4M14 7.5h.4M17 11h.4'
+paths.journal='M12 7Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 2v13M16 4V2m-4 1-1-2m9 2 1-1'
+const art=`<svg class="art" viewBox="0 0 128 116" aria-hidden="true">
+<circle cx="64" cy="60" r="53" fill="var(--surface)" opacity=".74"/>
+<g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M63 102Q70 74 54 46M63 96Q69 69 94 56M64 93Q54 74 31 75"/></g>
+<g fill="currentColor"><path d="M63 92Q81 69 104 80Q89 99 63 92M61 84Q33 96 25 70Q46 66 61 84" opacity=".8"/><path d="M64 75Q39 75 39 56Q57 56 64 75M67 82Q60 61 76 56Q82 70 67 82" opacity=".48"/>
+<g transform="translate(50 36)"><ellipse cy="-11" rx="8" ry="13"/><ellipse cy="-11" rx="8" ry="13" transform="rotate(72)"/><ellipse cy="-11" rx="8" ry="13" transform="rotate(144)"/><ellipse cy="-11" rx="8" ry="13" transform="rotate(216)"/><ellipse cy="-11" rx="8" ry="13" transform="rotate(288)"/><circle r="7" fill="#ffda89"/></g>
+<path d="M86 60Q75 52 87 36L94 44L107 40Q108 65 86 60" opacity=".78"/><path fill="#dea64b" d="M84 9l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM18 45l2 6 5 1-5 2-2 5-1-5-6-2 6-1z"/></g></svg>`
 const btn=(s,f,c='primary')=>`<button class="${c}" onclick="${f}">${s}</button>`,item=(n,t,u,f,i=0)=>btn(`<span class="tile c${i%4}">${icon(n)}</span><span>${t}<small>${u}</small></span>${icon('arrow')}`,f,'item'),meter=(n,m)=>`<div class="meter"><div style="width:${Math.min(100,n*100/(m||1))}%"></div></div>`,stats=a=>'<div class="stats">'+a.map(([n,t])=>`<div><b>${n}</b><small>${t}</small></div>`).join('')+'</div>'
 const railNotes=handbook.pop()
 for(const q of Q)if(q[6]===5){
@@ -32,7 +62,7 @@ let page=0,T,mode=0
 const tabs=['首頁','題庫','歷屆','複習','紀錄'],paperNames=['國文與英文','企管與洗錢防制','郵政三法與金融科技']
 function show(h,p=-1,top=true){
  clearInterval(T);page=p;main.innerHTML=h;document.body.classList.toggle('taking',!!main.querySelector('.choice'))
- $('header').innerHTML=btn(icon('mail')+' 瑜瑜的郵局練習簿','go(0)','brand')+'<span class="tag">2027 內勤</span>'
+ $('header').innerHTML=btn(icon('journal')+' 瑜瑜的練習簿','go(0)','brand')+btn(icon('palette')+'風格','stylePicker()','lookBtn')
  nav.hidden=p<0;nav.style.display=p<0?'none':'flex';nav.innerHTML=tabs.map((t,i)=>btn(icon(['home','book','paper','redo','chart'][i])+t,'go('+i+')',i==p?'on':'')).join('')
  if(top)scrollTo(0,0)
 }
@@ -569,7 +599,8 @@ function readPhoto(){
 }
 function photoButton(){
  const obj=readPhoto()
- return `<button id="photoBtn" onclick="editPhoto()" aria-label="設定小紙條照片">${obj&&!obj.off?'<img alt="" src="'+obj.thumb+'">':art}<span>${icon('camera')}${obj&&!obj.off?'調整':'照片'}</span></button>`
+ const has=obj&&!obj.off
+ return `<button id="photoBtn" class="${has?'withPic':''}" onclick="editPhoto()" aria-label="${has?'調整小紙條照片':'設定小紙條照片'}">${has?'<img alt="" src="'+obj.thumb+'">':art+'<span>'+icon('camera')+' 加照片</span>'}</button>`
 }
 function editPhoto(){
  const dlg=document.createElement('dialog')
@@ -581,7 +612,7 @@ function editPhoto(){
  <p>拖曳移動照片，滑動下方調整大小</p>
  <div class="row"><input type="range" min="1" max="4" step="0.01" aria-label="照片縮放"><button class="minor" id="resetPic">置中</button></div>
  <button class="primary" id="keepPic">儲存照片</button></div>
- <button class="minor" id="useArt" hidden>改用信封插圖</button>`
+ <button class="minor" id="useArt" hidden>改用花朵插圖</button>`
  document.body.appendChild(dlg)
  const get=s=>dlg.querySelector(s),file=get('[type=file]'),zoom=get('[type=range]'),canvas=get('canvas'),ctx=canvas.getContext('2d'),msg=get('[role=alert]'),old=readPhoto()
  let img,x,y,drag,seq=0
@@ -667,7 +698,7 @@ function home(){
  </section>${other}
  <div class="quick"><div class="row"><h2>快速刷題</h2><small><span id="readCount">${n?"今天已練 "+n+" 題":""}</span><span class="starter">選題數就開始</span></small></div><div class="sizes">${[5,10,20].map(v=>btn(v+' 題','quickRound('+v+')',v===10?'primary':'outline')).join('')}</div></div>
  <div class="grid shortcuts">${[['star','我的收藏',starredIds().length+' 題','collection()'],['redo','錯題複習',wrong().length+' 題','review()'],['paper','歷屆試題','依年份選題','historyPage()'],['book','分科練習','依科目選題','bank()'],['time','模擬考試','限時作答','exam()'],['pen','短文練習','動筆寫一篇','essay(0)']].map(([ic,t,u,f],i)=>btn('<span class="tile c'+[1,3,0,2,2,0][i]+'">'+icon(ic)+'</span><span>'+t+'<small>'+u+'</small></span>',f,'shortcut')).join('')}</div>
- <div class="row footlinks">${btn('法條速查','lawPage()','minor')}${btn('操作教學','tutorial()','minor')}</div><footer class="made">憲憲為瑜瑜做的練習平台 <span>♡</span><small>照片與進度只存在這個瀏覽器</small></footer>`,0)
+ <div class="row footlinks">${btn('法條速查','lawPage()','minor')}${btn('操作教學','tutorial()','minor')}</div><footer class="made">憲憲為瑜瑜做的練習平台 <span>♡</span><small>2027 郵局內勤 · 照片與進度保存在此瀏覽器</small></footer>`,0)
 }
 function quickRound(n){start(quizIds.filter(j=>[0,1,2,4,6].includes(Q[j][6])),n,0,'快速刷題')}
 function review(){
