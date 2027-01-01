@@ -32,7 +32,7 @@ let page=0,T,mode=0
 const tabs=['首頁','題庫','歷屆','複習','紀錄'],paperNames=['國文與英文','企管與洗錢防制','郵政三法與金融科技']
 function show(h,p=-1,top=true){
  clearInterval(T);page=p;main.innerHTML=h;document.body.classList.toggle('taking',!!main.querySelector('.choice'))
- $('header').innerHTML=btn(icon('mail')+' 郵局練習所','go(0)','brand')+'<span class="tag">2027 內勤</span>'
+ $('header').innerHTML=btn(icon('mail')+' 瑜瑜的郵局練習簿','go(0)','brand')+'<span class="tag">2027 內勤</span>'
  nav.hidden=p<0;nav.style.display=p<0?'none':'flex';nav.innerHTML=tabs.map((t,i)=>btn(icon(['home','book','paper','redo','chart'][i])+t,'go('+i+')',i==p?'on':'')).join('')
  if(top)scrollTo(0,0)
 }
@@ -49,14 +49,14 @@ function coach(){
  let {missed,queue,weak}=recommendations()
  if(queue.length){
  let n=Math.min(queue.length,5)
- return item('redo',missed.length?'先訂正 '+Math.min(n,missed.length)+' 題':'回想一下上次學的',missed.length?Q[missed[0]][0]+' · 常錯題優先':n+' 題到了複習時間','targetRound()',3)}
- if(weak&&weak.score<1)return item('target',weak.s+'加強練習','累計 '+weak.n+' 次 · 正確率 '+Math.round(weak.score*100)+'%','trainWeak()',1)
+ return item('redo',missed.length?'一起回顧 '+Math.min(n,missed.length)+' 題':'回想一下上次學的',missed.length?Q[missed[0]][0]+' · 再熟悉一下':n+' 題可以溫習','targetRound()',3)}
+ if(weak&&weak.score<1)return item('target',weak.s+' · 練 5 題','換個角度，再看一次','trainWeak()',1)
  if(Object.keys(D.log).length)return item('paper','練一組歷屆題','優先選沒做過的題目',"start(quizIds.filter(j=>Q[j][6]===6),5,0,'歷屆精選')",0)
  return item('lamp','試做一題','練習看提示、找關鍵、辨別選項','tutorial()',1)
 }
 function targetRound(){
  let {queue,missed}=recommendations(),l=(missed.length?missed:queue).slice(0,5)
- if(l.length)start(l,l.length,0,missed.length?'錯題加強':'到期複習',true)
+ if(l.length)start(l,l.length,0,missed.length?'錯題加強':'間隔複習',true)
  else home()
 }
 function trainWeak(){let {weak}=recommendations();if(weak)start(quizIds.filter(j=>Q[j][0]===weak.s&&Q[j][6]!==3),5,0,weak.s+'加強')}
@@ -64,6 +64,53 @@ function tutorial(){
  let j=quizIds.find(i=>Q[i][5]==='企業管理控制'&&Q[i][6]===1)??0
  openPreview(j,true)
 }
+const letters=[
+ '如果今天只剩一點點力氣，\n我們就讀一題，慢慢讀。\n讀到懂的那一刻，就可以收書了。',
+ '有些題目要遇見好幾次，才會變成老朋友。\n下次再見到它，說不定妳會笑著想：\n「啊，這題我記得。」',
+ '好喜歡妳願意停下來問「為什麼」的樣子。\n那一小段想通的時間，很值得。',
+ '今天的空白，留給散步、喝茶，\n或是好好睡一覺。\n書籤幫妳夾好了，想讀的時候再回來。',
+ '想像未來的某一天，妳在郵局窗口，\n把一件複雜的事說得又清楚又溫柔。\n今天的妳，也值得被這樣對待。',
+ '偶爾忘記，也很正常。\n這次再讀，試著用自己的話說一遍。\n說得出來的那一句，就是今天的收穫。',
+ '寄給忙了一天的妳。\n肩膀放鬆一點，喝口水。\n這一刻，妳可以照自己的步調來。',
+ '有一天，收到一直期待的那封信時，\n希望妳也會想起今天，\n想起自己是怎麼一點一點走過來的。'
+]
+let lastLetter=-1
+function letter(next=false){
+ let box=$('#postcard'),toggle=$('#mailbox')
+ if(!next&&!box.hidden){box.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus({preventScroll:true});return}
+ lastLetter=lastLetter<0?Math.floor(Math.random()*letters.length):(lastLetter+1+Math.floor(Math.random()*(letters.length-1)))%letters.length
+ box.hidden=false;toggle.setAttribute('aria-expanded','true')
+ $('#letterText').textContent=letters[lastLetter]
+}
+function mailbox(n){
+ let hello=n>=D.goal?'今天的小心願達成了':n?'歡迎回來，瑜瑜':'嗨，瑜瑜'
+ let word=n>=D.goal?'辛苦了，安心休息吧。':n?'今天已經讀了 '+n+' 題。':'今天，照妳的步調。'
+ return `<button id="mailbox" aria-controls="postcard" aria-expanded="false" onclick="letter()">${art}<span class="salute">${hello}</span><span class="soft">${word}</span><span class="letterlink">${icon('mail')} 拆一封小信</span></button>
+ <section id="postcard" hidden><div class="row"><strong>親愛的瑜瑜，</strong><span class="postmark">給妳 ♡</span></div><p id="letterText" aria-live="polite"></p><div class="row">${btn('再讀一封','letter(true)','minor')}${btn('收好小信','letter()','minor')}</div></section>`
+}
+function kindWord(j,correct){
+ const r=D.r,fromPaper=document.body.dataset.from==='paper'
+ let n=D.days[day()]||0,ids=fromPaper?sets[pk]:r.l,at=fromPaper?idx-1:r.i
+ let pick=k=>fromPaper?P[k+1]:r.a[k]
+ if(correct&&previousMiss)return '上次卡住的這一題，這次妳答對了。'
+ if(n===D.goal)return '今天的小心願達成了。放鬆一下吧，瑜瑜。'
+ if(correct&&at>=4&&ids.slice(at-4,at+1).every((id,t)=>Q[id][3].includes(pick(at-4+t)))) {
+  let count=5
+  while(count<=at&&Q[ids[at-count]][3].includes(pick(at-count)))count++
+  if(count%5===0)return ['這幾題很順呢，給妳蓋一枚小郵戳。','越來越熟悉了，替妳開心。'][count/5%2===1?0:1]
+ }
+ if(!correct&&n%3===1)return ['這一題，陪妳慢慢看。','選項很像時，先找出不同的那幾個字。','先看懂一個重點就好。'][Math.floor(n/3)%3]
+ return ''
+}
+let previousMiss=false
+function showNote(j,v){
+ let note=kindWord(j,Q[j][3].includes(v))
+ if(note){let el=document.createElement('aside');el.className='softNote';el.innerHTML=(note.includes('郵戳')?'<span class="seal" aria-hidden="true">瑜 ♡</span>':icon('mail'))+'<span>'+note+'</span>';$('#why .rightAnswer')?.after(el)}
+}
+function signoff(total,right){
+ return '<div class="signoff">'+icon('mail')+'<span>'+(right===total?'全答對了！瑜瑜，這一刻值得開心一下。':right===0?'先挑一題，陪妳一起看懂它。':'這一輪辛苦了。想晚點再看解析，也可以。')+'</span></div>'
+}
+
 function home(){
  if(D.r?.end&&D.r.end<=Date.now())return finish(false)
  let n=D.days[day()]||0,r=D.r,k=Number(D.lastDeck),l=sets[k],p=D['p'+k]||{},resume=l&&l.length>Object.keys(p).length&&(!r||D.resumePaper&&!r.end)
@@ -72,18 +119,18 @@ function home(){
  let at=resume?pos:r?.i+1,total=resume?l.length:r?.l.length
  let mainAction=title?btn((r?.end?'繼續考試':'繼續作答')+icon('next'),act,'yellow'):''
  let other=resume&&r?item('book','繼續'+esc(r.title),'第 '+(r.i+1)+' 題','play()'):'' 
- show(`<section class="hero">${art}<small>${n>=D.goal?'今日目標達成':'今日進度'}</small><div class="count"><b>${n}</b> / ${D.goal} 題</div>${meter(n,D.goal)}
- ${title?'<div class="resume">'+title+'<small>第 '+at+' / '+total+' 題'+(r?.end?' · 計時中':'')+'</small></div>'+mainAction:'<div class="welcome">每天一小組，穩穩累積。</div>'}
+ show(`<section class="hero">${mailbox(n)}
+ ${title?'<div class="resume">'+title+'<small>第 '+at+' / '+total+' 題'+(r?.end?' · 計時中':'')+'</small></div>'+mainAction:''}
  </section>${other}
  <div class="quick"><div class="row"><h2>快速刷題</h2><small>選題數就開始</small></div><div class="sizes">${[5,10,20].map(v=>btn(v+' 題','quickRound('+v+')',v===10?'primary':'outline')).join('')}</div></div>
- <div class="grid shortcuts">${[['paper','歷屆試題','選年份、科目','historyPage()'],['book','分科練習','依考點選題','bank()'],['redo','錯題複習',wrong().length?wrong().length+' 題待訂正':'收藏與複習','review()'],['time','模擬考試','限時交卷','exam()']].map(([ic,t,u,f],i)=>btn('<span class="tile c'+[0,2,3,1][i]+'">'+icon(ic)+'</span><span>'+t+'<small>'+u+'</small></span>',f,'shortcut')).join('')}</div>
- <h2>建議練習</h2>${coach()}<div class="row footlinks">${btn('法條速查','lawPage()','minor')}${btn('短文練習','essay(0)','minor')}${btn('操作教學','tutorial()','minor')}</div><p class="muted center">非官方練習平台 · 進度儲存在此瀏覽器</p>`,0)
+ <div class="grid shortcuts">${[['paper','歷屆試題','選年份、科目','historyPage()'],['book','分科練習','依考點選題','bank()'],['redo','錯題複習',wrong().length?wrong().length+' 題可回顧':'收藏與複習','review()'],['time','模擬考試','限時交卷','exam()']].map(([ic,t,u,f],i)=>btn('<span class="tile c'+[0,2,3,1][i]+'">'+icon(ic)+'</span><span>'+t+'<small>'+u+'</small></span>',f,'shortcut')).join('')}</div>
+ <h2>也可以試試</h2>${coach()}<div class="row footlinks">${btn('法條速查','lawPage()','minor')}${btn('短文練習','essay(0)','minor')}${btn('操作教學','tutorial()','minor')}</div><p class="muted center">非官方練習平台 · 進度儲存在此瀏覽器</p>`,0)
 }
 function quickRound(n){start(quizIds.filter(j=>[0,1,2,4,6].includes(Q[j][6])),n,0,'快速刷題')}
 function review(){
  let {missed,queue,weak}=recommendations(),later=queue.filter(i=>!log(i).wrong)
  let row=(ic,name,arr,i)=>item(ic,name,arr.length?arr.length+' 題 · 每輪最多 20 題':'尚無題目',arr.length?'start(['+arr.slice(0,20)+'],'+Math.min(arr.length,20)+',0,\''+name+'\',true)':'void 0',i).replace('<button ',arr.length?'<button ':'<button disabled ')
- show('<h1>我的複習</h1>'+row('redo','錯題重練',missed,3)+row('time','到期複習',later,2)+row('star','我的收藏',D.stars,1)+(weak&&weak.score<1?'<h2>建議加強</h2>'+item('target',weak.s+' · 練 5 題','已答 '+weak.n+' 次，正確率 '+Math.round(weak.score*100)+'%','trainWeak()'):weak?'<p class="muted">目前已練滿 5 次的科目都全對，可以挑戰歷屆題。</p>':'<p class="muted">同一科累計作答 5 次後，這裡會推薦加強科目。</p>')+'<details class="card"><summary>怎麼安排複習？</summary>答錯的題目會先放進錯題，累計錯得越多越優先。答對後，依連續答對次數，間隔 1、3、7、14、30 天再複習。</details>',3)
+ show('<h1>我的複習</h1>'+row('redo','錯題重練',missed,3)+row('time','間隔複習',later,2)+row('star','我的收藏',D.stars,1)+(weak&&weak.score<1?'<h2>可以再看看的科目</h2>'+item('target',weak.s+' · 練 5 題','已答 '+weak.n+' 次，正確率 '+Math.round(weak.score*100)+'%','trainWeak()'):weak?'<p class="muted">目前已練滿 5 次的科目都全對，可以挑戰歷屆題。</p>':'<p class="muted">同一科累計作答 5 次後，這裡會推薦加強科目。</p>')+'<details class="card"><summary>怎麼安排複習？</summary>答錯的題目會先放進錯題，累計錯得越多越優先。答對後，依連續答對次數，間隔 1、3、7、14、30 天再複習。</details>',3)
 }
 
 function bank(){
@@ -101,7 +148,7 @@ function start(l,n,min=0,title='隨機練習',ordered=false){
  if(D.r&&!confirm('另開練習會結束未完成的一輪。已計分的紀錄會保留，是否繼續？'))return
  D.r={l:ordered?[...l]:pick(l,n),title,i:0,a:{},end:min?Date.now()+min*60000:0};save();play()
 }
-function mark(i,ok){let v=log(i);v.n=(v.n||0)+1;v.ok=(v.ok||0)+Number(ok);v.wrong=!ok;v.step=ok?Math.min(5,(v.step||0)+1):0;v.due=Date.now()+[0,1,3,7,14,30][v.step]*86400000;D.log[i]=v;D.days[day()]=(D.days[day()]||0)+1}
+function mark(i,ok){let v=log(i);previousMiss=!!v.wrong;v.n=(v.n||0)+1;v.ok=(v.ok||0)+Number(ok);v.wrong=!ok;v.step=ok?Math.min(5,(v.step||0)+1):0;v.due=Date.now()+[0,1,3,7,14,30][v.step]*86400000;D.log[i]=v;D.days[day()]=(D.days[day()]||0)+1}
 function exam(){
  show('<h1>限時模擬考</h1><p>自編選擇題，交卷後看解析。倒數包含離開頁面的時間，時間到自動交卷。每題等分，成績以答對率計。</p>'+[['綜合小考',20,20],['國文與英文',35,40],['企管與洗錢防制',50,60],['郵政三法與金融科技',60,60]].map(([s,n,m],i)=>item('time',s,n+' 題 · '+m+' 分鐘','mock('+i+')',i)).join('')+'<p class="muted">練習時間與配題為本站設定。短文另練，成績不等於正式加權分數。</p>',1)
 }
@@ -233,7 +280,7 @@ function jump(i){D.r.i=i;save();play()}
 function answer(v){
  let r=D.r;if(!r||r.end&&Date.now()>=r.end)return finish(false)
  if(!r.end&&r.a[r.i])return
- r.a[r.i]=v;let j=r.l[r.i];if(!r.end)mark(j,Q[j][3].includes(v));save();play();readWhy()
+ r.a[r.i]=v;let j=r.l[r.i];if(!r.end)mark(j,Q[j][3].includes(v));save();play();if(!r.end)showNote(j,v);readWhy()
 }
 function finish(ask){
  let r=D.r;if(!r)return
@@ -243,12 +290,12 @@ function finish(ask){
 }
 function result(k){
  let r=D.runs[k],l=r.l,bad=l.filter((j,i)=>!Q[j][3].includes(r.a[i]))
- show('<h1>'+esc(r.title)+' · 結果</h1>'+stats([[l.length,'總題數'],[r.good,'答對'],[Math.round(r.good*100/l.length)+'%','正確率']])+(bad.length?btn('重練錯題 '+bad.length+' 題','retry('+k+')'):'<p class="good card">本輪全對！</p>')+'<div class="row"><h2>逐題回顧</h2>'+btn('下一組建議','home()','minor')+'</div>'+l.map((j,i)=>{let [s,t,o,a,e]=Q[j],v=r.a[i];return `<details class="card" ${!a.includes(v)?'open':''}><summary>${i+1}. ${a.includes(v)?'✓':'✗'}　${s}　${esc(t)}</summary><p>你的答案　${v?abc[v-1]+' '+esc(o[v-1]):'未作答'}</p>${teach(j,v).replace('id="why"','')}</details>`}).join(''),4)
+ show('<h1>'+esc(r.title)+' · 結果</h1>'+stats([[l.length,'總題數'],[r.good,'答對'],[Math.round(r.good*100/l.length)+'%','正確率']])+signoff(l.length,r.good)+(bad.length?btn('重練錯題 '+bad.length+' 題','retry('+k+')'):'')+'<div class="row"><h2>逐題回顧</h2>'+btn('下一組建議','home()','minor')+'</div>'+l.map((j,i)=>{let [s,t,o,a,e]=Q[j],v=r.a[i];return `<details class="card" ${!a.includes(v)?'open':''}><summary>${i+1}. ${a.includes(v)?'✓':'✗'}　${s}　${esc(t)}</summary><p>你的答案　${v?abc[v-1]+' '+esc(o[v-1]):'未作答'}</p>${teach(j,v).replace('id="why"','')}</details>`}).join(''),4)
 }
 function retry(k){let r=D.runs[k];start(r.l.filter((j,i)=>!Q[j][3].includes(r.a[i])),999,0,'訂正練習')}
 
 function record(){
- show('<h1>練習紀錄</h1>'+stats([[Object.keys(D.days).length,'練習天數'],[Object.values(D.days).reduce((a,b)=>a+b,0),'累計作答'],[rate(quizIds),'正確率']])+'<h2>各科表現</h2><div class="card">'+subs.map(s=>{let l=quizIds.filter(j=>Q[j][0]===s),n=l.filter(i=>log(i).n).length;return `<div class="bar"><b>${s}</b><small>已練 ${n}/${l.length}　${rate(l)}</small></div>${meter(n,l.length)}`}).join('')+'</div><details class="card"><summary>最近 30 輪</summary>'+D.runs.map((r,i)=>item('chart',esc(r.title),esc(r.day)+' · 答對 '+r.good+'/'+r.l.length,'result('+i+')')).join('')+'</details><h2>每日目標</h2><div class="wrap">'+[5,10,20,30,50].map(n=>btn(n+' 題','D.goal='+n+';save();record()','pill '+(D.goal==n?'active':''))).join('')+'</div><details class="card"><summary>備份與還原</summary><p class="muted">使用同一瀏覽器會共用紀錄。清除資料前請備份。備份含作文和作答紀錄，不含試卷 PDF。</p>'+btn('匯出備份','backup()','outline')+'<p>還原本站備份</p><input type="file" accept=".json" onchange="restore(this.files[0])"></details><div class="note">自編題依一般考點設計，非命中保證。正式考科、配分與修法請以當期簡章和現行法規為準。</div>'+links,4)
+ show('<h1>練習紀錄</h1>'+stats([[Object.keys(D.days).length,'練習天數'],[Object.values(D.days).reduce((a,b)=>a+b,0),'累計作答'],[rate(quizIds),'正確率']])+'<h2>各科表現</h2><div class="card">'+subs.map(s=>{let l=quizIds.filter(j=>Q[j][0]===s),n=l.filter(i=>log(i).n).length;return `<div class="bar"><b>${s}</b><small>已練 ${n}/${l.length}　${rate(l)}</small></div>${meter(n,l.length)}`}).join('')+'</div><details class="card"><summary>最近 30 輪</summary>'+D.runs.map((r,i)=>item('chart',esc(r.title),esc(r.day)+' · 答對 '+r.good+'/'+r.l.length,'result('+i+')')).join('')+'</details><h2>每日小心願</h2><p class="muted">今天已練 '+(D.days[day()]||0)+' 題。這裡可以調整自己喜歡的步調。</p><div class="wrap">'+[5,10,20,30,50].map(n=>btn(n+' 題','D.goal='+n+';save();record()','pill '+(D.goal==n?'active':''))).join('')+'</div><details class="card"><summary>備份與還原</summary><p class="muted">使用同一瀏覽器會共用紀錄。清除資料前請備份。備份含作文和作答紀錄，不含試卷 PDF。</p>'+btn('匯出備份','backup()','outline')+'<p>還原本站備份</p><input type="file" accept=".json" onchange="restore(this.files[0])"></details><div class="note">自編題依一般考點設計，非命中保證。正式考科、配分與修法請以當期簡章和現行法規為準。</div>'+links,4)
 }
 const links='<p><a href="https://www.post.gov.tw/" target="_blank" rel="noopener">中華郵政</a>　<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a></p>'
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({postal:1,D})],{type:'application/json'}));a.download='postal-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
@@ -298,14 +345,14 @@ function contextHtml(q){
 }
 function choose(j){
  if(P[idx])return
- P[idx]=j;mark(sets[pk][idx-1],papers[pk][2][idx][0].includes(j));save();paper(idx);readWhy()
+ P[idx]=j;mark(sets[pk][idx-1],papers[pk][2][idx][0].includes(j));save();paper(idx);showNote(sets[pk][idx-1],j);readWhy()
 }
 
 function readWhy(){let w=$('#why');if(w)w.scrollIntoView({block:'start'})}
 
 function paperReport(k){
  let l=sets[k],p=D['p'+k]||{},m=l.filter((j,i)=>p[i+1]),b=l.filter((j,i)=>p[i+1]&&!Q[j][3].includes(p[i+1]))
- show(btn('‹ 歷屆試題','historyPage()','minor')+'<h1>'+yearName(Math.floor(k/10))+' · '+pname(k)+'</h1>'+stats([[l.length-m.length,'未作答'],[m.length-b.length,'答對'],[b.length,'答錯']])+(m.length<l.length?btn('繼續作答','openDeck('+k+')'):btn('整份重練','start(sets['+k+'],'+l.length+',0,\'歷屆重練\',true)'))+(b.length?btn('重練錯題 '+b.length+' 題','start(['+b+'],'+b.length+',0,\'歷屆訂正\')','outline'):'')+'<h2>原卷作答紀錄</h2><p class="muted">點題號看題目與解析。重練成績另存於紀錄。</p><div class="wrap">'+l.map((j,i)=>btn((i+1),'openDeck('+k+','+(i+1)+')','num '+(p[i+1]?Q[j][3].includes(p[i+1])?'good':'bad':''))).join('')+'</div>',2)
+ show(btn('‹ 歷屆試題','historyPage()','minor')+'<h1>'+yearName(Math.floor(k/10))+' · '+pname(k)+'</h1>'+stats([[l.length-m.length,'未作答'],[m.length-b.length,'答對'],[b.length,'答錯']])+(m.length===l.length?signoff(l.length,l.length-b.length):'')+(m.length<l.length?btn('繼續作答','openDeck('+k+')'):btn('整份重練','start(sets['+k+'],'+l.length+',0,\'歷屆重練\',true)'))+(b.length?btn('重練錯題 '+b.length+' 題','start(['+b+'],'+b.length+',0,\'歷屆訂正\')','outline'):'')+'<h2>原卷作答紀錄</h2><p class="muted">點題號看題目與解析。重練成績另存於紀錄。</p><div class="wrap">'+l.map((j,i)=>btn((i+1),'openDeck('+k+','+(i+1)+')','num '+(p[i+1]?Q[j][3].includes(p[i+1])?'good':'bad':''))).join('')+'</div>',2)
 }
 function hint(k,i){
  let id=k+'-'+i
