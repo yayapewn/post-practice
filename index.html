@@ -6,7 +6,7 @@
 main,header,nav{max-width:760px}.pickYear{display:flex;align-items:center;gap:12px;margin:18px 0}.pickYear label{flex:1;font-size:18px;font-weight:700}.pickYear select{width:auto;min-width:48%;font-weight:700;min-height:48px;background:white}.taking header{display:none}.taking main{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:calc(108px + env(safe-area-inset-bottom));max-width:680px}.taking .meter{margin:10px 0 4px;height:5px}.taking .stem{margin:12px 0 18px;line-height:1.62}.taking .choice{padding:13px;border-radius:15px;gap:10px}.taking .choice b{font-size:16px}.dock{position:fixed;bottom:0;left:0;right:0;margin:0 auto;width:100%;max-width:680px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#f6f7f1;border-top:1px solid #dce5de;z-index:5}.dock:empty{display:none}.pass{border-left:3px solid #71b096;padding:4px 14px;background:white;border-radius:0 12px 12px 0;margin:10px 0;line-height:1.8}.pass summary{color:#086751;font-weight:700;cursor:pointer}.pass p{overflow-wrap:anywhere}.pass mark{background:#fff0af;padding:0 4px;font-weight:750}#why{scroll-margin:12px;border-left-width:1px;padding:16px}#why>small{display:block;margin-top:12px}#why>p.answerText{margin:2px 0 10px;font-weight:700;color:#086751}.law p{line-height:1.8}.taking .bar .tag{letter-spacing:0}.taking .card{margin:12px 0}summary{overflow-wrap:anywhere}.taking button:disabled{opacity:1}.taking .choice:before{flex:none}#why>h3{padding-top:10px;margin-top:10px}#why .law:last-child{margin-bottom:0}.taking .row b{font-size:16px}.taking .row{gap:6px}.taking .row button{flex:none}.outline+.primary{flex:1.6}.dock .outline{flex:1}button:focus-visible,summary:focus-visible{outline:3px solid #008665}.item small{letter-spacing:0}
 </style>
 <header></header><main>正在載入郵局練習所…</main><nav></nav>
-<script src="data.js"></script><script src="lessons.js"></script><script src="study.js"></script><script src="past.js"></script>
+<script src="data.js"></script><script src="lessons.js"></script><script src="study.js"></script><script src="past.js?v=7"></script>
 <script>
 let groups,refs,laws,sources,shortNames,decks,handbook;
 async function unpack(str){
@@ -17,7 +17,7 @@ async function boot(){
  let qs,old,map,add
  ;[[qs,groups,refs,laws,old,sources,shortNames],[decks,map,add,handbook]]=await Promise.all([unpack(packed),unpack(pastData)])
  Object.assign(papers,old);Q.push(...qs);Object.assign(refs,map);laws.push(...add);shortNames.push("郵件處理規則","郵務營業規章")
- let s=document.createElement('script');s.src="quiz.js";s.onerror=retryLoad;document.body.appendChild(s)
+ let s=document.createElement('script');s.src="quiz.js?v=7";s.onerror=retryLoad;document.body.appendChild(s)
 }
 function retryLoad(){document.querySelector('main').innerHTML='<h2>尚未載入題庫</h2><p>請使用新版 Safari 或 Chrome，確認連線後再試。</p><button onclick="location.reload()">重新載入</button>'}
 boot().catch(retryLoad)

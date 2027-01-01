@@ -10,6 +10,14 @@ const paths={mail:'M2 5h20v14H2z M2 5l10 8L22 5',home:'M3 10l9-8 9 8v11h-6v-7H9v
 const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[n]}"/></svg>`
 const art=`<svg class="art" viewBox="0 0 235 242" aria-hidden="true"><circle cx="163" cy="116" r="90" fill="#16735b"/><circle cx="177" cy="77" r="40" fill="#ffdc79"/><path fill="#449977" d="M0 242Q77 114 149 166T250 138V242"/><path fill="#8bbf83" d="M74 242Q185 138 249 170V242"/><path d="M17 227Q210 206 191 164C178 137 138 179 182 189Q229 199 236 179" stroke="#fff5ce" stroke-width="2" stroke-dasharray="5 5" fill="none"/><g fill="#f9f8df"><path d="M23 58q0-9 11-10 6-19 22-6 12-1 15 16zM175 115q1-10 10-10 11-20 24-4 13 0 16 14z"/></g><g transform="rotate(-15 108 121)"><path d="M11 98h52M2 110h60M21 122h40" stroke="#ffdc79" stroke-width="4" stroke-linecap="round"/><rect x="48" y="79" width="123" height="85" rx="8" fill="#063e35"/><rect x="48" y="73" width="123" height="85" rx="7" fill="#fce5b7"/><path d="M49 153l59-46 61 46q-1 5-6 5H55q-5 0-6-5" fill="#fff5d9"/><path d="M49 78l56 47q5 4 10 0l55-47" fill="#fffdf0" stroke="#d6a965" stroke-width="2"/><circle cx="110" cy="122" r="13" fill="#e96745"/><path d="M104 122l4 4 8-9" fill="none" stroke="#fff" stroke-width="3"/></g><path d="M93 20v19m-9-10h18m102 111h14m-7-7v14" stroke="#ffe395" stroke-width="3" stroke-linecap="round"/></svg>`
 const btn=(s,f,c='primary')=>`<button class="${c}" onclick="${f}">${s}</button>`,item=(n,t,u,f,i=0)=>btn(`<span class="tile c${i%4}">${icon(n)}</span><span>${t}<small>${u}</small></span>${icon('arrow')}`,f,'item'),meter=(n,m)=>`<div class="meter"><div style="width:${Math.min(100,n*100/(m||1))}%"></div></div>`,stats=a=>'<div class="stats">'+a.map(([n,t])=>`<div><b>${n}</b><small>${t}</small></div>`).join('')+'</div>'
+const railNotes=handbook.pop()
+for(const q of Q)if(q[6]===5){
+ if(railNotes[q[5]])q[4]=railNotes[q[5]]
+ if(q[5]==='106-40'&&q[1].startsWith('元賣出')){
+ q[1]='假設你／妳年初以 30 元買進 X 股票一張，到了年中獲得配發 2 元現金股利與 2 元股票股利，隨後年底以 40 元賣出該張股票和所配發的 200 股零股，請問報酬率為何？'
+ q[8][1]=50;q[5]='106-50'
+ }
+}
 const sets={}
 for(let [k,l] of Object.entries(decks)){
  sets[k]=l.map(([p,t,a,b,c,d,e,edited],z)=>{
@@ -182,11 +190,11 @@ const ext=(u,t)=>'<a target="_blank" rel="noopener" href="'+u+'">'+t+' ↗</a>'
 function crossPage(){
  const section=k=>{
  let l=quizIds.filter(i=>(Q[i][6]===4||Q[i][6]===5)&&Q[i][8][0]==k), paper=sources[k]
- return '<section class="card"><b>'+(names[k]||k+' 年 · 鐵路佐級')+'</b><p>'+l.length+' 題 · '+(k=='台'?'填充題改編為單選':k=='聯'?'企業概論考點改編':k==112?'原題附詳解':'原題 · 部分附考點')+'<br>已練 '+l.filter(i=>log(i).n).length+' 題　正確率 '+rate(l)+'</p><div class="wrap">'+btn('依序練習','crossStart(\''+k+'\',false)','pill active')+btn('隨機 5 題','crossStart(\''+k+'\',true)','pill')+'</div><p>'+ext(paper[0],'看原卷')+(paper[1]?'　'+ext(paper[1],'考選部答案'):'')+'</p></section>'
+ return '<section class="card"><b>'+(names[k]||k+' 年 · 鐵路佐級')+'</b><p>'+l.length+' 題 · '+(k=='台'?'填充題改編為單選':k=='聯'?'企業概論考點改編':k==112?'原題附詳解':'原題附考點')+'<br>已練 '+l.filter(i=>log(i).n).length+' 題　正確率 '+rate(l)+'</p><div class="wrap">'+btn('依序練習','crossStart(\''+k+'\',false)','pill active')+btn('隨機 5 題','crossStart(\''+k+'\',true)','pill')+'</div><p>'+ext(paper[0],'看原卷')+(paper[1]?'　'+ext(paper[1],'考選部答案'):'')+'</p></section>'
  }
- show(btn('‹ 歷屆','historyPage()','minor')+'<h1>跨考試練企管</h1><p>先練有詳解的考點，再用整年選題驗收。各年度保留原題號，未收錄的題目請看原卷。</p>'+btn('混合詳解 10 題',"start(quizIds.filter(i=>(Q[i][6]===4||Q[i][6]===5)&&Q[i][4]),10,0,\'企管詳解\')")+'<h2>國營事業 · 改編</h2>'+section('台')+section('聯')+'<h2>考選部 · 企業管理大意</h2><p>鐵路人員佐級運輸營業類科。排除部分圖表、答案更正及辨識不全題，文字或排版疑義以考選部試卷為準。</p>'+Array.from({length:13},(_,i)=>section(112-i)).join(''),2)
+ show(btn('‹ 歷屆','historyPage()','minor')+'<h1>跨考試練企管</h1><p>先練有詳解的考點，再用整年選題驗收。各年度保留原題號，未收錄的題目請看原卷。</p>'+btn('混合詳解 10 題',"start(quizIds.filter(i=>(Q[i][6]===4||Q[i][6]===5)&&(Q[i][4]||notesFor(Q[i]))),10,0,\'企管詳解\')")+'<h2>國營事業 · 改編</h2>'+section('台')+section('聯')+'<h2>考選部 · 企業管理大意</h2><p>鐵路人員佐級運輸營業類科。排除部分圖表、答案更正及辨識不全題，文字或排版疑義以考選部試卷為準。</p>'+Array.from({length:13},(_,i)=>section(112-i)).join(''),2)
 }
-function crossStart(k,r){const l=quizIds.filter(i=>(Q[i][6]===4||Q[i][6]===5)&&Q[i][8][0]==k);start(l,r?5:l.length,0,'同科練習',!r)}
+function crossStart(k,r){const l=quizIds.filter(i=>(Q[i][6]===4||Q[i][6]===5)&&Q[i][8][0]==k).sort((a,b)=>Q[a][8][1]-Q[b][8][1]);start(l,r?5:l.length,0,'同科練習',!r)}
 function lawCard(ref,open=false){
  if(!ref)return ''
  let [i,n]=ref.split(':'),[code,name,date,art]=laws[i],u='https://law.moj.gov.tw/LawClass/'
@@ -242,7 +250,7 @@ function course(q,v){
  let [s,t,o,a,e,g,kind,ref,[k,i]]=q,row=decks[k][i-1],ok=a.includes(String(v)),ans=[...a].map(d=>abc[d-1]+'　'+esc(o[d-1])).join('<br>'),old=hint(k,i),key=k+'-'+i
  let heading=ok?'✓ 答對了':v?'你選了 '+abc[v-1]:'尚未作答',reason=[],append=''
  if(a.length>1)reason.push('本題原卷接受 '+[...a].map(d=>abc[d-1]).join('、')+'，選中其中一項就給分。')
- if(old&&!e&&!row[7])reason.push(old)
+ if(old&&!e)reason.push(old)
  if(e)reason.push(e)
  if(ref){
   let r=resolveArticle(ref,t,o,a)
@@ -256,7 +264,7 @@ function course(q,v){
   else f=f.replace(/_+/g,()=>o[+a[0]-1])
   append='<h3>完整句意對照</h3><p>'+esc(f)+'</p>'
  }else{
-  let m=notesFor(q)
+  let m=e||old?'':notesFor(q)
   if(m)reason.push(m)
   if(row[0])append='<details open class="pass"><summary>回看題組'+(row[7]?' · 改寫':'')+'</summary><p>'+esc(row[0])+'</p></details>'
  }
