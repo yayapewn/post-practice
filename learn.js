@@ -110,6 +110,48 @@ for(const [k,book] of Object.entries(supplement15)){
   return j
  })
 }
+const notes16={"1051-3": ["看產品｜手機部、電腦部各自做產銷。同樣做行銷的人，會分在不同產品部門。", "看專業｜把手機和電腦的行銷人員放在同一個行銷部。「基本功能與活動」就是在問大家做什麼工作。", "看不同單位怎麼分｜總部按人資、財務分工，旗下事業部按手機、電腦劃分。題目只提到功能這一種分法。", "看向誰報告｜同一位設計師同時向設計主管和手機專案經理負責。題幹沒有兩條指揮線。"], "1141-2": ["矩陣要看雙重管理，例如同時向鞋材主管和專案經理報告。", "功能別把設計、生產和行銷各分一部，同類工作放一起。", "每類鞋各有部門。判斷時問自己，分組名稱是不是公司賣的東西？", "程序別按製作步驟分，例如裁剪、車縫、成型。"], "1101-10": ["矩陣把職能與專案兩條管理線交叉起來，專業人力可以跨專案運用。", "同事因共同興趣自發組成讀書會，關係來自互動。", "虛擬組織靠合作夥伴與資訊系統協作，例如品牌把製造委外。", "學習型重視分享與實踐，例如把客訴經驗轉成服務教材。"], "1001-31": ["網路式串起外部夥伴，例如品牌委託物流商配送。", "跨功能團隊強調不同部門一起工作。只提到跨部門，還不能推定有兩個主管。", "矩陣把原部門與專案指揮線交叉，注意原卷採用的組織模式。", "官僚式靠正式層級、職權和規則協調，例如逐級簽核。"], "1011-54": ["同一人要對兩條指揮線負責，例如產品主管和工程主管。", "網路式靠各合作夥伴分工，例如外包生產。", "團隊式以成員共同負責成果為主，不一定有兩條指揮線。", "產品式依商品分部，各部有自己的產品任務。"], "1151-1": ["做事的方法正確，能減少重工，符合效率。", "做對的事重在目標選對，屬於效能。本題要找錯項。", "相同資源能服務更多人，投入產出比提高。", "省下時間、材料和人力，都是提高資源使用效率。"], "1151-2": ["規劃先訂目標再排路線，例如訂出縮短候客時間的方案。", "指揮人員偏向領導。組織的重點是分工與權責。", "監控達成狀況是控制。領導看溝通、激勵和帶人。", "決定由誰負責偏向組織。控制要有標準、實績與修正。"], "1151-3": ["SWOT 同時查內外部。先畫內外兩欄，再分有利與不利。", "優勢看自己擁有的能力，例如遍布各地的服務據點。", "機會與威脅來自外部。錯在把機會放進公司內部。", "缺少關鍵資源屬內部劣勢，例如人手或技術不足。"], "1151-4": ["只由主管指定難度，少了主管與部屬共同訂目標的過程。", "有明確成果可追求，讓員工知道努力方向。", "「縮短等候」還不夠明確，改成平均五分鐘內就能衡量。", "每週看數據再討論改善方法，符合定期回饋。"], "1151-5": ["一份工作能否用到多種能力，例如核對帳務也需要溝通。", "工作對別人的影響有多大，例如正確匯款關係到收款人的生活。", "安全很重要，但五構面是技能多樣性、任務完整性、重要性、自主性、回饋性。", "做完能知道成效，例如當日結帳後可核對差額。"], "1151-6": ["先看他屬於哪個群體，再套用對這群人的印象。", "成功歸功自己，失敗怪環境，重點是怎麼解釋成敗。", "只注意符合期待的資訊，例如只讀支持自己看法的評論。", "從單一特質推論整個人，例如因口才好就認定他做帳也細心。"], "1151-7": ["廣大市場加低成本，是成本領導的競爭方向。", "用較少資源做出相同產量，能壓低單位成本。", "降低日常開銷是維持成本優勢的一種方式。", "用顧客感受到的獨特性取勝偏向差異化。成本領導也要顧品質，但重點在成本優勢。"], "1151-8": ["成就感來自工作本身，例如獨力解決客訴帶來滿足。", "監督方式屬工作環境，管理失當容易引起不滿。", "缺少激勵時，可能沒有成就感。原卷把它和積極的不滿區分開。", "保健不足容易引發不滿，例如長期處在不合理的監督下。"], "1151-9": ["增加規劃和評估權，工作深度增加，叫工作豐富化。", "設計組織結構時，要決定分工細到什麼程度。", "把完整流程拆成核件、登錄與覆核，是專業化的起點。", "重複處理特定任務可提升熟練度，但過度細分也可能造成單調。"], "1151-10": ["一人出資，資金多靠自己，業主負無限責任。", "一般合夥由多人出資，仍有合夥人負擔的債務風險。", "名稱中的無限是責任範圍，和題目的有限責任相反。", "發行股份可集合資金，股東變動時公司仍能存續。"], "1151-11": ["企業服務消費者，例如郵局用 App 服務個人客戶。", "企業服務企業，例如物流公司替電商配送。", "個人對個人，例如兩位使用者在二手平台交易。", "個人向企業提供價值，例如攝影師授權照片給公司。"], "1151-12": ["關注人與團體行為，例如激勵和士氣。", "研究工時和動作，尋找標準化作業方式。", "用模型與統計做決策，例如算尖峰時段要開幾個窗口。", "重視分工、層級與管理原則，範圍比計量模型廣。"], "1151-13": ["看生產需要的資源，例如技術人員與交通設施。", "買方愈挑剔，廠商愈需要改進，從顧客端判斷。", "看供應商和周邊產業是否強，例如零件產業協助研發。", "看企業如何組織、經營，以及同業競爭強度。"], "1151-14": ["一名員工向職能及專案兩邊負責，重點是指揮關係。", "不同專長的人共同解決問題，例如資訊與櫃台合作改版。", "減少主管層級，讓第一線更接近決策者。", "把個人經驗分享、整理，再用於改善工作，形成持續循環。"], "1151-15": ["財務看成本、收入和利潤，例如每件郵件的處理成本。", "顧客看使用者感受，例如滿意度或抱怨率。", "內部流程看怎麼把事做好，例如整理現場、減少等待。", "學習成長看未來能力，例如員工培訓和資訊系統。"], "1151-16": ["還不會做且需要明確方向，主管逐步指示。", "有能力也有意願，交由成員自行執行。", "願意學但技巧不足，主管既示範也解釋原因。", "會做但信心或意願不足，讓他參與決策並給予支持。"], "1151-17": ["先依需求把顧客分群，例如學生與上班族。", "從分好的群體選出要服務的對象，看規模與可觸及性。", "想讓顧客如何記得品牌，例如最便利的寄件服務。", "決定收費多少，屬行銷組合的價格決策。"], "1151-18": ["對外代表組織，例如出席典禮剪綵。", "處理危機和突發衝突，例如協調罷工。", "決定哪個事業部取得多少預算，關鍵動作是分配。", "主動推動新機會，例如發起一種新服務。"], "1151-19": ["先鬆動舊習慣，例如說明手寫流程造成的困擾。", "實際學習和試用數位工具，是開始改變。", "培訓後持續獎勵新行為，讓它成為日常習慣。", "回到舊做法與穩定新習慣方向相反，也不在三階段內。"], "1151-20": ["看法定要求，例如最低工資。", "看職位本身的工作環境與責任，例如外派津貼。", "看做出多少成果，例如依達標率發獎金。", "看個人擁有的能力，例如具備特定專業技能。"], "1151-21": ["180 件貢獻 18,000 元，還差 72,000 元。", "300 件營收有 90,000 元，扣掉變動成本後只貢獻 30,000 元。", "450 件貢獻 45,000 元，只補回一半固定成本。", "900 件乘每件貢獻 100 元，剛好補回 90,000 元固定成本。"], "1151-22": ["依加工先後排成生產線，每件產品走相近的路線。", "產品留在原地，人和設備移過去，例如造船。", "同類服務集中，顧客依需求前往郵務或儲匯窗口。", "把處理相似產品所需的多種設備集中成一個工作單元。"], "1151-23": ["差異化決定如何競爭，層級高於單一部門。投資上游也超出原事業。", "買下或經營上游農場改變經營範圍，單靠行銷策略無法涵蓋。", "先問如何贏，再問做哪些事業。這組順序顛倒。", "用特色餐盒競爭屬事業策略，向上游整合屬總體策略。"], "1151-24": ["高市占、低成長，地位穩定，可供應其他事業資金。", "低市占、高成長，市場有機會，但自己還不夠強。", "低市占、低成長，市場和相對地位都弱。", "高市占、高成長，地位強也可能需要繼續投資。"], "1151-25": ["高度正式化靠規章約束，比較偏機械式。", "一位主管只帶少數人，常形成較多管理層級。", "把決策權交給接近問題的人，能快速因應變化。", "指揮鏈清楚強調上下層級，有機式更強調橫向協作。"], "1151-26": ["成員可依專業分擔領導責任，例如由最熟系統的人帶領改版。", "團隊也要共同承擔成果，光顧個人績效不夠。", "團隊有具體任務，應支援組織方向，但兩者目標不必完全相同。", "由一人決定與分派所有工作，更接近主管主導的工作群體。"], "1151-27": ["熟人網絡容易接觸背景相近的人，過度依賴可能縮小來源。", "公開網路職缺可接觸現有人脈以外的求職者。", "公司公開招募頁讓外部人士也有機會主動投遞。", "專業機構能從外部人才庫尋找不同背景的候選人。"], "1151-28": ["主動處理社會需求，關注範圍已超過利潤。", "古典觀點把追求企業利益視為管理者主要責任，題眼是「唯一」。", "兼顧員工、社區和環境等利害關係人。", "重點在企業如何回應社會期待，例如調整減塑措施。"], "1151-29": ["同一人換到別種情境，還會不會這樣？", "換成其他人在相同情境，會不會也這樣？", "同一人在相同情境，隔一段時間還會不會這樣？", "是否合法不在這三個歸因線索中。"], "1151-30": ["取得品牌與整套經營方式，例如使用連鎖店名並依標準營運。", "企業合作共享資源，不一定沿用對方的品牌與經營模式。", "雙方共同投資經營新事業，重點是出資與共同控制。", "到世界各地找供應商，重點是採購來源。"], "1150-11": ["作曲家，指創作音樂的人。", "視野。broaden one’s horizons 合起來記，就是開拓眼界。", "設施，例如學校的運動場館。", "先驅者，指率先開拓某領域的人。"], "1150-12": ["決心或決議，例如新年新希望。", "評論、意見，例如文章底下的留言。", "提案，例如改善校園安全的計畫。", "緊急情況。地震演習練的是緊急時如何保護自己。"], "1150-13": ["appeal to 可指吸引或訴諸，和適應新環境不同。", "adapt to 是適應。have trouble 後面接動名詞，所以用 adapting。", "undergo 是經歷，通常直接接事情，例如 undergoing changes。", "involve 表示涉及，例如 a job involving travel。"], "1150-14": ["誘發或促使，例如 induce sleep，誘人入睡。", "修復，例如 repair a machine。", "出口，例如 export goods。", "取代。從機器與人類工作的關係，判斷人們擔心的是被替代。"], "1150-15": ["折價券，例如 discount coupon。", "驚奇或奇觀，例如 a natural wonder。", "財富或運氣，例如 good fortune。", "福祉。animal welfare 指動物福利，能解釋選擇素食的動機。"], "1150-16": ["時間表，例如 a train schedule。", "衝突，常見搭配是 conflict between A and B。", "預算，例如 a limited budget。", "影響。把 negative impact on 記成「對……的負面影響」。"], "1150-17": ["永續的。捐贈舊衣能延長使用時間，減少浪費。", "傳統的。題意沒有強調沿用習俗。", "時髦的。題意沒有談流行趨勢。", "暫時的。題意重點是減少丟棄，與時間長短無關。"], "1150-18": ["sounded 在這裡像「聽起來」，後面兩個形容詞都描述 John 的心情。", "sadly 是副詞，和後面的形容詞 depressed 不平行。", "depress 是動詞，描述人的低落情緒應用 depressed。", "sadly 是副詞，depressing 則指令人沮喪，無法表達 John 本人心情低落。"], "1150-19": ["Cindy 主動拿地圖，分詞片語描寫她當時的動作。", "不定詞常表示目的。讀不懂方向並非為了把地圖拿反。", "過去分詞會把主詞理解為被拿著的東西，與 Cindy 的角色不合。", "原形開頭像命令句，無法這樣用逗號接另一完整句。"], "1150-20": ["who 通常指人，這裡修飾的是圖書館。", "what 本身含「所……的事物」，前面已有 library。", "that 代替 library 作 owns 的受詞，還原成 our city owns the library 就看得出來。", "whose 表所有關係，後面通常要接被擁有的名詞。"], "1150-21": ["多虧、由於，後面通常接名詞或動名詞。", "雖然。前半談時尚，後半補充實用性，形成讓步。", "一……就……，用來連接兩個有先後的事件。", "除非，表示條件。文中沒有設定條件。"], "1150-22": ["過去式需要主詞，不能直接當句首分詞。", "不定詞表示目的時會變成「為了長大」，文意不通。", "Tom 自己在海邊長大，用主動分詞片語交代背景。", "grown 可形容已長大的狀態，此處要表達成長過程，用 growing up。"], "1150-23": ["wide open 指大大張開的狀態。with 加名詞再加狀態，描述眼睛睜得很大。", "to open 表待做的動作，此處需要眼睛當下的狀態。", "widely 常指範圍廣。眼睛睜大慣用 wide。", "表達眼睛睜大的自然搭配是 eyes wide open，這裡不強調被打開的動作。"], "1150-24": ["原形無法與後面的 reading 平行。", "prefer to stay 單獨可以用，但這裡要配合 reading 和 to going out。", "staying 和 reading 同為動名詞，與 going out 比較。記成 prefer A to B。", "過去式無法接在 prefers 後面表示偏好的活動。"], "1150-25": ["Having 後接過去分詞。read 拼法不變，讀音同 red，表示簡報前已讀完。", "reading 是現在分詞，不能直接接在 Having 後構成完成式。", "reads 是第三人稱單數現在式，不能用在這個分詞片語。", "having to read 會變成「不得不讀」，無法表達已讀完的經驗。"]}
+function flag16(j){
+ const active=!!log(j).unsure
+ return '<button type="button" class="flag16" aria-pressed="'+active+'" onclick="toggle16(this,'+j+')">'+(active?'✓ 已加入「沒把握再練」':'猜對了，想再練')+'</button>'
+}
+function toggle16(b,j){
+ const v=D.log[j]
+ if(!v)return
+ v.unsure=!v.unsure
+ save()
+ b.setAttribute('aria-pressed',String(v.unsure))
+ b.textContent=v.unsure?'✓ 已加入「沒把握再練」':'猜對了，想再練'
+ const panel=b.closest('.feedback').querySelector('.compare16')
+ if(panel&&v.unsure)panel.open=true
+}
+function comparison16(q,v){
+ const [s,t,o,a,e,g,kind]=q
+ const rows=groups[g]
+ let notes=notes16[g],tip=g==='1051-3'?'產品看賣什麼，功能看做什麼，混合看分法，矩陣看向誰報告。':''
+ if(rows){
+  const correct=o[+a-1].split(' ／ ')
+  notes=o.map(x=>{
+   const parts=x.split(' ／ ')
+   if(parts.length===2){
+    return parts.map((p,i)=>{
+     const [w,d]=rows.find(r=>r.includes(p))
+     return (i?'②':'①')+(p===correct[i]?'符合':'不符')+'，'+(p===w?d:w)
+    }).join('。')+'。'
+   }
+   const [w,d,c]=rows.find(r=>r.includes(x))
+   return (x===w?d:w)+'。例子｜'+c.replace('___',w)
+  })
+ }
+ if(!notes)return ''
+ return '<details class="compare16" '+(g==='1051-3'||v&&!a.includes(v)?'open':'')+'><summary>四個選項一起學</summary>'+
+ (tip?'<p class="cue15">'+tip+'</p>':'')+notes.map((note,i)=>{
+  const ok=a.includes(i+1)
+  const label=o[i].length>32?o[i].slice(0,26)+'…':o[i]
+  return '<div class="option16"><strong>'+abc[i]+'　'+esc(label)+'</strong>'+(ok?'<small>本題答案</small>':v==i+1?'<small>妳選的</small>':'')+'<p>'+esc(note)+'</p></div>'
+ }).join('')+'</details>'
+}
+
 const themes14=[
  [['損益兩平',/損益兩平|損益平衡|邊際貢獻|固定成本/],['存貨管理',/存貨|安全庫存|訂購量|訂購點/],['產品生命週期',/產品生命|導入期|衰退期|成熟期/],['激勵理論',/激勵|需求層|馬斯洛|期望理論|雙因子|赫茲|增強理論|公平理論/],['管理功能',/規劃|控制|管理功能|管理程序|管理職能/],['策略分析',/SWOT|BCG|波特|競爭策略|五力|市場滲透|金牛/],['生產與品質',/生產|品質|品管|製程|作業管理|排程|PERT/],['財務分析',/財務|報酬率|毛利|折現|資產|現值|負債|股東權益/],['行銷與消費者',/行銷|市場|定價|品牌|顧客|通路|銷售/],['人力資源',/訓練|績效評估|徵選|甄選|人力資源|招募|薪酬|薪資|輪調/],['組織與領導',/組織|領導|授權|溝通|部門|團隊/]],
  [['持續審查',/持續審查|定期審查/],['確認客戶身分',/確認客戶|實質受益|客戶身分|匿名|代理人/],['紀錄與申報',/紀錄|申報|通報|保存/],['風險與內控',/內控|風險|稽核|內部控制/]],
@@ -899,7 +941,7 @@ function home(){
 }
 function smartLinks14(){return '<div class="bar links14">'+btn('我的弱點','insights14()','outline')+btn('歷屆高頻','insights14(true)','outline')+'</div>'}
 function review(){
- let {missed,queue,weak}=recommendations(),unsure=queue.filter(i=>log(i).unsure),later=queue.filter(i=>!log(i).wrong&&!log(i).unsure)
+ let {missed,queue,weak}=recommendations(),unsure=Object.keys(D.log).map(Number).filter(i=>Q[i]&&log(i).unsure),later=queue.filter(i=>!log(i).wrong&&!log(i).unsure)
  let row=(ic,name,arr,i)=>item(ic,name,arr.length?arr.length+' 題 · 每輪最多 20 題':'尚無題目',arr.length?'start(['+arr.slice(0,20)+'],'+Math.min(arr.length,20)+',0,\''+name+'\',true)':'void 0',i).replace('<button ',arr.length?'<button ':'<button disabled ')
  show('<h1>考前總複習</h1>'+smartLinks14()+btn('開始總複習 · 15 題','recap()')+'<p class="muted examHint">錯題、沒把握和到期題優先，再配合收藏與個人弱項。</p>'+(unsure.length?row('lamp','沒把握再練',unsure,1):'')+row('redo','錯題重練',missed,3)+row('time','間隔複習',later,2)+item('star','我的收藏',starredIds().length+' 題 · 查看清單','collection()',1)+(weak&&weak.score<1?'<h2>可以再看看的科目</h2>'+item('target',weak.s+' · 練 5 題','已答 '+weak.n+' 次，正確率 '+Math.round(weak.score*100)+'%','trainWeak()'):weak?'<p class="muted">目前已練滿 5 次的科目都全對，可以挑戰歷屆題。</p>':'<p class="muted">同一科累計作答 5 次後，這裡會推薦加強科目。</p>')+'<details class="card"><summary>怎麼安排複習？</summary>答錯的題目會先放進錯題，累計錯得越多越優先。答對後，依連續答對次數，間隔 1、3、7、14、30 天再複習。</details>',3)
 }
@@ -1012,7 +1054,7 @@ function seriesReview(i,hist){
  show(btn('‹ 模考報告','report13('+hist+')','minor')+'<h1>'+tracks[r.part].t+'</h1>'+answerReview(r),4)
 }
 function answerReview(r){
- return r.l.map((j,i)=>{const q=Q[j],v=r.a[i];return '<details class="card"><summary>'+(i+1)+'. '+(q[3].includes(v)?'✓ ':'✗ ')+esc(q[1])+'</summary>'+contextHtml(q)+q[2].map((o,n)=>'<p>'+abc[n]+'　'+esc(o)+(v===n+1?'（妳的答案）':'')+'</p>').join('')+teach(j,v).replace('id="why"','')+'</details>'}).join('')
+ return r.l.map((j,i)=>{const q=Q[j],v=r.a[i];return '<details class="card"><summary>'+(i+1)+'. '+(q[3].includes(v)?'✓ ':'✗ ')+esc(q[1])+'</summary>'+contextHtml(q)+q[2].map((o,n)=>'<p>'+abc[n]+'　'+esc(o)+(v===n+1?'（妳的答案）':'')+'</p>').join('')+teach(j,v).replace('id="why"','').replace('</section>',(q[3].includes(v)&&D.log[j]?flag16(j):'')+'</section>')+'</details>'}).join('')
 }
 function sectionResult(k){
  const r=D.runs[k]
@@ -1087,12 +1129,16 @@ function drawQuestion({j,i,n,label,v,end,back,onPick,after,sheet='',sample=false
  let order=order14(j,i,onPick)
  let choices=order.map((k,pos)=>'<button class="choice '+(done?a.includes(k+1)?'good':v==k+1?'bad':'':v==k+1?'pick':'')+'" onclick="'+onPick+'('+(k+1)+')" '+(done?'disabled':'')+(end?' aria-pressed="'+(v==k+1)+'"':'')+'><b>'+abc[pos]+'</b><span>'+esc(o[k])+'</span></button>').join('')
  let lesson=done?teach(j,v,order):''
+ if(done&&!sample&&a.includes(v)&&D.log[j]){
+  lesson=lesson.replace('<details class="compare16"',flag16(j)+'<details class="compare16"');if(!lesson.includes('flag16'))lesson=lesson.replace('</section>',flag16(j)+'</section>')
+  if(log(j).unsure)lesson=lesson.replace('class="compare16" >','class="compare16" open>')
+ }
  let action=done&&!sample?conceptTask(j)+btn(icon('redo')+' 遮住答案再試','openPreview('+j+')','retryBtn'):''
  show(`<div class="row qtop">${btn('‹ '+(sample?'返回':back==='historyPage()'?'歷屆':'暫離'),back,'minor')}<b id="time">${esc(label)}</b><button class="minor" aria-pressed="${starred}" onclick="remember(${j},this)">${starred?'★ 已收藏':'☆ 收藏'}</button></div>
  <div class="row qmeta"><small>${src}</small><b>${i+1} / ${n}</b></div>${meter(i+1,n)}
  ${directions}${contextHtml(q)}<p class="stem">${end?esc(t):esc(t).replace(warning,'<mark>$&</mark>')}</p>
  ${!end&&!done?'<div class="row help14">'+guide(j,demo)+(!sample?'<button class="minor" id="unsure14" aria-pressed="false" onclick="confidence14(this)">沒把握</button>':'')+'</div>':''}<div class="answers">${choices}</div>
- ${lesson}${done&&!sample&&log(j).unsure?'<p class="tip">已放入「總複習 → 沒把握再練」。</p>':''}${action}${sheet}
+ ${lesson}${done&&!sample&&!a.includes(v)&&log(j).unsure?'<p class="tip">已放入「總複習 → 沒把握再練」。</p>':''}${action}${sheet}
  <div class="bar dock">${after}</div>`)
  if(end)clock(end,()=>finish(false))
 }
@@ -1128,7 +1174,7 @@ function nextConcept(j){
  }
 }
 function conceptTask(j){
- let k=nextConcept(j)
+ let k=Q[j][5]==='1051-3'?quizIds.find(i=>Q[i][5]==='企業管理矩陣式組織'&&Q[i][6]===0):nextConcept(j)
  if(k==null)return ''
  let q=Q[k]
  return '<details class="card checkup" ontoggle="if(this.open)this.scrollIntoView({block:\'nearest\'})"><summary>'+icon('target')+' 換一題試試</summary><small>相關練習 · 不計分</small><p>'+esc(q[1])+'</p><div class="miniopts">'+q[2].map((t,i)=>btn(abc[i]+'　'+esc(t),'respondMini(this,'+k+','+(i+1)+')','outline')).join('')+'</div><div aria-live="polite"></div></details>'
@@ -1165,7 +1211,7 @@ function result(k){
  return show('<h1>'+esc(r.title)+'</h1>'+stats([[r.l.length,'題數'],[r.good,'答對'],[r.l.length-Object.keys(r.a).length,'未答']])+coldScore14()+(r.good<r.l.length?btn('訂正錯題與漏答','retry('+k+')'):'')+btn('回模擬考','exam()','minor')+'<h2>逐題解析</h2>'+answerReview(r),4)
  }
  let r=D.runs[k],l=r.l,bad=l.filter((j,i)=>!Q[j][3].includes(r.a[i]))
- show('<h1>'+esc(r.title)+' · 結果</h1>'+stats([[l.length,'總題數'],[r.good,'答對'],[Math.round(r.good*100/l.length)+'%','正確率']])+signoff(l.length,r.good)+(bad.length?btn('重練錯題 '+bad.length+' 題','retry('+k+')'):'')+'<div class="row"><h2>逐題回顧</h2>'+btn('下一組建議','home()','minor')+'</div>'+l.map((j,i)=>{let [s,t,o,a,e]=Q[j],v=r.a[i],ord=order14(j,i,'answer',r);return `<details class="card" ${!a.includes(v)?'open':''}><summary>${i+1}. ${a.includes(v)?'✓':'✗'}　${s}　${esc(t)}</summary><p>你的答案　${v?abc[ord.indexOf(v-1)]+' '+esc(o[v-1]):'未作答'}</p>${teach(j,v,ord).replace('id="why"','')}</details>`}).join(''),4)
+ show('<h1>'+esc(r.title)+' · 結果</h1>'+stats([[l.length,'總題數'],[r.good,'答對'],[Math.round(r.good*100/l.length)+'%','正確率']])+signoff(l.length,r.good)+(bad.length?btn('重練錯題 '+bad.length+' 題','retry('+k+')'):'')+'<div class="row"><h2>逐題回顧</h2>'+btn('下一組建議','home()','minor')+'</div>'+l.map((j,i)=>{let [s,t,o,a,e]=Q[j],v=r.a[i],ord=order14(j,i,'answer',r);return `<details class="card" ${!a.includes(v)?'open':''}><summary>${i+1}. ${a.includes(v)?'✓':'✗'}　${s}　${esc(t)}</summary><p>你的答案　${v?abc[ord.indexOf(v-1)]+' '+esc(o[v-1]):'未作答'}</p>${teach(j,v,ord).replace('id="why"','').replace('</section>',(a.includes(v)&&D.log[j]?flag16(j):'')+'</section>')}</details>`}).join(''),4)
 }
 function retry(k){let r=D.runs[k];start(r.l.filter((j,i)=>!Q[j][3].includes(r.a[i])),999,0,'訂正練習')}
 
@@ -1341,10 +1387,6 @@ function feedback(q,v,points,extra){
  let correct=[...a].map(d=>'<div class="rightAnswer"><b>'+abc[d-1]+'</b><span>'+esc(o[d-1])+'</span></div>').join('')
  let why=points.filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('')
  let compare=''
- if(wrongPick&&groups[g]&&kind!==2){
- let row=groups[g].find(x=>x.includes(o[v-1]))
- if(row)compare='<div class="contrast"><b>你選的 '+abc[v-1]+' · '+esc(row[0])+'</b><p>'+esc(row[1])+'。例如'+esc(row[2].replace('___',row[0]))+'。</p></div>'
- }
  if(wrongPick&&/不正確|錯誤|不符合|何者非|不屬|不是|\bNOT\b|\bEXCEPT\b/.test(t))compare='<p class="caution">留意否定詞，題目要找的是例外。</p>'+compare
  let cue=kind===6&&supplement15[q[8][0]]?decks[q[8][0]][q[8][1]-1][6].split('|')[0]:''
  if(!cue&&(!plain15[ref]||!why)){
@@ -1380,7 +1422,7 @@ function feedback(q,v,points,extra){
   }
  }
  const takeaway=cue?'<p class="cue15"><b>'+(why?'這樣記':'解題提示')+'</b>　'+esc(cue)+'</p>':''
- return '<section id="why" class="card feedback '+(ok?'good':'bad')+'" role="status"><div class="row"><b>'+title+'</b><small>'+(kind===6?'當年答案':'正解')+' '+keys.join('、')+'</small></div>'+correct+takeaway+(why?'<h3>怎麼判斷</h3>'+why:'')+compare+extra+'</section>'
+ return '<section id="why" class="card feedback '+(ok?'good':'bad')+'" role="status"><div class="row"><b>'+title+'</b><small>'+(kind===6?'當年答案':'正解')+' '+keys.join('、')+'</small></div>'+correct+takeaway+(why?'<h3>怎麼判斷</h3>'+why:'')+compare+comparison16(q,v)+extra+'</section>'
 }
 
 function teach(j,v,order=[0,1,2,3]){
@@ -1400,14 +1442,12 @@ function teach(j,v,order=[0,1,2,3]){
  if(['控制','規劃','組織','領導'].includes(k))why='先看主管正在做哪一步。設定「平均等候不超過 5 分鐘」是規劃。量到 8 分鐘，發現超標 3 分鐘，調整尖峰人力後再量一次，這一連串比對與修正才是控制。\n只看到「目標」還不能作答，要確認有沒有實績和落差。'
  if(['導入期','成長期','成熟期','衰退期'].includes(k))why='分清「銷量」和「成長率」。銷量從 100 → 130 → 135，增幅由 30% 降至約 3.8%，但仍多賣了 5 件。搭配市場飽和，較符合成熟期。\n若替代品普及，銷量從 135 → 108 → 82，總量連續下滑才指向衰退。單月淡季不足以下結論。'
  ref=({持續審查:'4:5',辨識實質受益人:'4:3'})[k]||related[k]
- let ordered=type==2?rows:o.map(x=>rows.find(y=>y.includes(x)))
- if(ordered.every(Boolean))more='<h3>'+(type===2?'四個考點一起記':'逐項辨析')+'</h3>'+ordered.map(([w,d,c],i)=>'<p><b>'+(type===2?'':abc[i]+(a==i+1?' ✓ ':v==i+1?'（你選的）':'　'))+esc(w)+'</b>　'+esc(d)+'<br>'+esc(c.replace('___',w))+'</p>').join('')
  }else if(j>=232&&j<249){why+='\n'+special[j-232];ref=basics[j-232]}
  if(type===5&&!why)why=notesFor(q)
  if(type>=4){let [url,key]=sources[extra[0]];more='<p>'+source(q)+'<br>'+ext(url,'原始試卷')+(key?'　'+ext(key,'官方答案'):'')+'</p>'}
  if(type==3)why=plain15[ref]||why.split('原文重點')[0].trim()
  if(type==3)more='<p>考點　'+esc(extra)+'。選項須逐字符合指定條文，其他選項可能適用於不同條件。</p>'
- if(more.startsWith('<h3>'))more=more.replace('<h3>','<details><summary>').replace('</h3>','</summary>')+'</details>'
+ 
  return feedback(q,v,[why],lawCard(ref,false)+more)
 }
 
