@@ -122,7 +122,7 @@ async function boot(){
  let qs,old,map,add
  ;[[qs,groups,refs,laws,old,sources,shortNames],[decks,map,add,handbook]]=await Promise.all([unpack(packed),unpack(pastData)])
  Object.assign(papers,old);Q.push(...qs);Object.assign(refs,map);laws.push(...add);shortNames.push("郵件處理規則","郵務營業規章")
- let s=document.createElement('script');s.src="learn.js?v=16";s.onerror=retryLoad;document.body.appendChild(s)
+ let s=document.createElement('script');s.src="learn.js?v=17";s.onerror=retryLoad;document.body.appendChild(s)
 }
 function retryLoad(){document.querySelector('main').innerHTML='<h2>尚未載入題庫</h2><p>請使用新版 Safari 或 Chrome，確認連線後再試。</p><button onclick="location.reload()">重新載入</button>'}
 boot().catch(retryLoad)
