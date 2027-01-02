@@ -81,7 +81,7 @@ function phase(date=day()){
 }
 function planHome(){
  const n=D.days[day()]||0
- return '<div class="row"><h2>今日練習</h2><small>今天已練 '+n+' 題</small></div><div class="sizes">'+[5,10,20].map(x=>btn(x+' 題','quickRound('+x+')',x===10?'primary':'outline')).join('')+'</div><small>選題數就開始，三科自動搭配。</small>'
+ return '<div class="row"><h2>三科混合刷題</h2><small>今天已練 '+n+' 題</small></div><div class="sizes">'+[5,10,20,50].map(x=>btn(x+' 題','quickRound('+x+')',x===10?'primary':'outline')).join('')+'</div><small>選題數直接開始，三科自動搭配，答完即看解析。</small>'
 }
 function planPage(){
  const p=phase()[2]
@@ -1649,6 +1649,17 @@ for(const [k,book] of Object.entries(supplement25)){
  })
 }
 
+const rows26=[["企業管理","組織經創業及快速擴張，已建立穩定制度與市場地位，依四階段組織生命週期，接下來尚未衰退時最接近哪一階段？",["設立期","成長期","衰退期","成熟期"],"4","成熟期的重點是制度化、穩定營運；雖可能增長放慢，仍未進入衰退。","台112-1","台112",1,["剛創立並建立基本生存能力。","快速擴張人力與市場。","營運或需求持續收縮。","制度與市場已趨穩定，符合題意。"],"從快速擴張到營運穩定，想想還沒有衰退的階段。"],["企業管理","某主管調任後，不再能以原本主管身分核准該組公文。消失的是哪種權力？",["專家權","參考權","職權（法定權）","資訊權"],"3","職權由職位授予，離開職位即失去原職權；專業或人際影響力卻可能仍在。","台112-2","台112",2,["源於知識與技能，調職不一定消失。","源於他人認同或敬佩。","正式職位授與的核准指揮權。","源於掌握重要資訊。"],"想一想，若卸下職務，知識、人格魅力與核准權哪一項會消失？"],["企業管理","依 ERG 需求理論，員工希望薪水足以支付家用，主要屬何種需求？",["關係需求","生存需求","成長需求","自我實現需求（馬斯洛五層）"],"2","ERG 把需要分為生存（E）、關係（R）、成長（G）。基本生活與物質安全屬 E。","台112-3","台112",3,["與他人建立交往與認同。","生理、安全及物質生活所需。","學習、發揮潛力及個人成長。","這是馬斯洛理論用語，ERG 將相關需求整合為成長。"],"把 ERG 三個字母與基本生活、人際、能力發展連在一起。"],["企業管理","櫃員先把想傳達的服務流程寫成易懂文字與圖示，依溝通模型，這個步驟為何？",["編碼","解碼","回饋","雜訊"],"1","編碼是發訊者把想法轉成可傳輸的符號。解碼則是接收者理解符號。","台112-4","台112",4,["把想法轉成文字、聲音或圖示。","接收者將符號轉成意思。","接收者回傳是否理解。","妨礙訊息傳遞的干擾。"],"先辨認是誰把意思變成符號，還是誰理解符號。"],["企業管理","要看未來一週各包裹分揀機每天的使用時間，負荷圖除了橫軸的時間，縱軸通常表示什麼？",["資源（設備或人力）","產品售價","庫存金額","顧客滿意度"],"1","負荷圖呈現資源的排程與使用情況，讓主管分配機器或人力，發現重疊與空閒。","台112-5","台112",5,["每一列代表要安排的機台或人員。","屬定價資料，不能顯示機台負荷。","是存貨價值而非排程對象。","是服務結果指標，非負荷圖的資源列。"],"橫軸是日期，想想每一列是要排誰的工作。"],["企業管理","局長代表單位對媒體說明新服務政策，依明茲伯格分類，最符合哪個角色？",["聯絡人","資源分配者","監督者","發言人"],"4","發言人屬資訊角色，負責把單位資訊向外傳達；聯絡是維繫網絡，監督者收集資訊，資源分配屬決策角色。","台112-6","台112",6,["連結人脈與不同單位。","決定資源投入與分配。","主動蒐集、監測資訊。","面向外界發布政策與成果。"],"對外公布消息與對內蒐集資訊不同。"],["企業管理","完成市場區隔後，主管評估各客群的規模及需求，決定服務其中兩群。在 STP 中進行哪一步？",["市場區隔","市場定位","目標市場選擇","市場滲透"],"3","STP 先分群，再選群，最後建立相對競爭者的定位。此處已完成分群，正在選客群。","台112-7","台112",7,["把需求相似的消費者歸類。","建立顧客心中的產品形象。","選定要服務的群體。","既有產品向既有市場增加銷售。"],"分群、選群、建立形象是三個不同動作。"],["企業管理","若設計研發、品牌行銷兩端創造的附加價值高於標準化組裝階段，這最接近哪個概念？",["學習曲線","微笑曲線","需求曲線","BCG 矩陣"],"2","微笑曲線以價值鏈不同階段的附加價值呈現兩端較高、中間較低的典型示意；它是策略概念，不代表所有產業皆如此。","台112-8","台112",8,["累積經驗與效率或成本的關係。","描述價值鏈兩端較高的典型形狀。","價格與需求量之間的關係。","用市場成長率、相對市占率比較事業。"],"觀察研發、組裝、品牌三段的價值高低，而非成本隨時間變化。"],["企業管理","主管先邀集組員討論排班方案，再與大家共同決定。依專制、民主、放任三種領導風格，何者最接近？",["民主式","專制式","放任式","交易式"],"1","民主式強調成員參與決定；專制由主管單方面決定，放任讓成員自行處理且少干預。","台112-9","台112",9,["讓團隊參與討論與決策。","主管主導命令，成員參與少。","領導者極少干預與指導。","以績效交換報酬，是另一分類。"],"注意主管是否讓成員參與，而非只用獎懲。"],["企業管理","投資人以每股 20 元買 1,000 股，期間收到每股現金股利 2 元及 100 股股票股利，年底以每股 30 元賣出全部股份；不計稅費，總報酬率多少？",["75%","50%","60%","65%"],"1","本金 20,000 元；出售 1,100 股得 33,000 元，現金股利 2,000 元；總收益 35,000 元減本金 20,000 元後，15,000÷20,000＝75%。","台112-10","台112",10,["包含原股、股票股利及現金股利。","只算原股價差 10÷20。","計入現金股利，漏計配發股份。","計入股票股利，漏計現金股利。"],"先算實際出售股數，再把現金股利加入，最後除以本金。"],["企業管理","某經理直接督導 8 位組長，每位組長另有 5 位員工。經理的直接管理人數所代表的概念是？",["指揮鏈","組織層級","正式化","控制幅度"],"4","控制幅度衡量一位主管能直接有效管理多少人；此例直接部屬是 8 位，而非所有下屬總數。","台112-11","台112",11,["自上而下的權責關係。","組織垂直分為多少階層。","工作由規則與程序規範的程度。","主管的直接督導人數。"],"只算直接報告的人，不是全公司所有人。"],["企業管理","理性決策流程中，主管已比較所有可行方案並選定最佳方案，接著要做什麼才有結果可供評估？",["重新界定問題","決定評估權重","執行選定方案","直接評估結果"],"3","選擇只是作出決定，還需安排資源、執行方案，才能評估成果與目標差距。","台112-12","台112",12,["屬決策流程較早階段。","比較方案之前應先設定權重。","把選定方案落實成行動。","沒有執行就缺少實際成果。"],"選定方法與確認結果中間少了哪個實際動作？"],["企業管理","公司向投資人借款，約定定期付息並於到期還本，發行的長期債務證券為何？",["普通股","公司債","保留盈餘","特別股"],"2","公司債是債權，發行公司依條款付息還本；股票代表權益，保留盈餘是內部資金。","台112-13","台112",13,["股東權益，非固定還本債權。","借款憑證，通常有到期日及利息條款。","保留於企業的累積利潤。","通常有優先股利或清算權，仍屬權益性工具。"],"辨別投資者是債權人還是股東。"],["企業管理","改善流程已經試行一週，主管蒐集實際候時並比較原先設定的目標。這是 PDCA 哪一步？",["Check（檢核）","Plan（規劃）","Do（執行）","Act（處置改善）"],"1","Plan 設計目標，Do 試行，Check 比較實績與標準，Act 將結果用於修正或標準化。","台112-14","台112",14,["檢查試行結果是否達標。","事前訂定目標與方法。","實際執行計畫。","依檢查結果修正或制度化。"],"題目在問量結果，還是依結果再修正？"],["企業管理","新辦公室改善照明、通風與薪資制度後，抱怨減少。依赫茲伯格雙因子理論，這些改善屬哪一類？",["保健因素","激勵因素","成就需求","自我實現需求"],"1","工作環境、薪資、政策等保健因素可減少不滿；成就、認可及工作責任屬激勵因素，能促進滿足。","台112-15","台112",15,["外在條件改善，使不滿減少。","工作本身的成就與責任使滿足增加。","麥克利蘭的需求分類。","馬斯洛需求層級的概念。"],"減少不滿與增加內在滿足不完全相同。"],["企業管理","工廠評估多生產一份產品時，總成本會增加多少，再以此為定價參考。此成本為何？",["平均成本","固定成本","沉沒成本","邊際成本"],"4","邊際成本是增加一單位產量引致的總成本變動，例如總成本由 1,000 變 1,018 元，邊際成本為 18 元。","台112-16","台112",16,["總成本除以總產量。","短期不隨產量改變的成本。","已支出且無法收回的成本。","多生產一單位所增加的成本。"],"只比較多一單位前後的總成本。"],["企業管理","依費德勒權變領導模型，極有利或極不利的領導情境通常較適合哪種導向？",["關係導向","放任型領導","任務導向","轉換型領導"],"3","費德勒模型中，任務導向在情境極有利與極不利時較有效，關係導向通常在中度有利時較適合。","台112-17","台112",17,["著重人際關係，通常適配中間情境。","低干預風格，非該模型的兩分法。","聚焦任務完成，符合模型兩端情境。","著重願景與改變，非該模型分類。"],"將情境畫成兩端與中間，辨別兩種導向。"],["企業管理","企業公布董事會監督、風險管理及利益衝突制度，屬 ESG 哪個面向？",["環境（E）","公司治理（G）","社會（S）","市場行銷（M）"],"2","ESG 的 G 是治理，包括透明、內控及董事會監督；E 是環境，S 是對員工、顧客與社會的責任。","台112-18","台112",18,["節能、減碳、污染控制。","監督、透明與風險管理。","勞動權益、社區及顧客。","行銷不是 ESG 三個字母之一。"],"想想董事會的監督與公司如何被管理有關。"],["企業管理","BCG 矩陣以相對市場占有率為一軸，另一軸用什麼衡量市場吸引力？",["市場成長率","總資產報酬率","產品毛利率","員工流動率"],"1","BCG 以市場成長率及相對市占率分成明星、金牛、問題與瘦狗；企業自身的利潤不是這兩條坐標。","台112-19","台112",19,["衡量市場需求成長快慢。","衡量資產創造收益的能力。","衡量銷售扣除直接成本後的比率。","衡量人力流失情形。"],"一軸看公司相對競爭力，一軸看市場未來成長。"],["企業管理","某公司流動資產 50 萬元、非流動資產 80 萬元、流動負債 25 萬元及長期負債 30 萬元，其淨營運資金為何？",["25 萬元","55 萬元","80 萬元","20 萬元"],"1","淨營運資金＝流動資產−流動負債＝50−25＝25 萬元。非流動資產與長期負債不直接列入。","台112-20","台112",20,["依短期資產減短期負債公式。","並非流動資產減流動負債。","是題目非流動資產，不能代替淨額。","錯把長期負債 30 萬元扣自流動資產。"],"公式只需要兩筆「流動」項目。"],["英文","The little boy asked an ______ question because he had no idea what the joke meant.",["temporary","gradual","previous","innocent"],"4","小男孩不知道笑話的意思，問了一個天真的問題。形容詞 innocent 指天真、無辜。","聯英113-1","聯英113",1,["暫時的，指時間長短。","漸進的，指變化速度。","先前的，指時間順序。","天真的、無辜的，符合不明白笑話的情境。"],"空格形容 question；思考小孩不知情時的特質。"],["英文","There is a clear ______ between the code on each parcel and its record in the tracking system.",["reminder","permission","correspondence","competition"],"3","每件包裹的代碼與系統紀錄有明確的對應關係。Correspondence between A and B 表兩者之間的對應。","聯英113-4","聯英113",4,["提醒物或提醒訊息。","許可。","對應、相符；也可表示通信。","競爭。"],"代碼與紀錄是一對一關係，找表示「相符」的名詞。"],["英文","Could you ______ why the delivery was delayed?",["prefer","explain","cancel","travel"],"2","請解釋為何配送延遲。Could you 後接原形動詞；explain why 引導原因。","聯英113-6","聯英113",6,["偏好，表示較喜歡某物。","解釋，可接 why 子句。","取消，不表示說明原因。","旅行，與原因子句不相配。"],"後面是 why，句子要請對方說明原因。"],["英文","The town is ______ for its traditional crafts and attracts many visitors.",["renowned","edible","captive","mournful"],"1","這個城鎮以傳統工藝聞名，因此吸引許多訪客。Be renowned for = be famous for。","聯英113-9","聯英113",9,["著名的。","可食用的。","被囚禁的、受控制的。","悲傷的。"],"for 後面是吸引訪客的特色，找表示「聞名」的形容詞。"],["英文","Please keep the counter ______ so the next customer can use it.",["clean","cleanly","cleanliness","to clean"],"1","請保持櫃台乾淨。keep + 受詞 + 形容詞（受詞補語），表示維持某種狀態。","聯英113-11","聯英113",11,["形容詞「乾淨的」，描述 counter 的狀態。","副詞，修飾動作而非櫃台狀態。","名詞「清潔」，不能直接當此補語。","不定詞，與 keep 受詞加狀態結構不合。"],"空格描述 counter 是什麼狀態，不是描述如何執行動作。"],["英文","Before opening an account, please ______ this application form.",["find out","fit in","feel like","fill out"],"4","開戶前請填寫申請表。fill out a form 是常用搭配。","聯英113-12","聯英113",12,["查明、發現資訊。","適應、融入。","想要做某事，常接名詞或 V-ing。","填寫表格。"],"看到 application form，想想櫃台請顧客做的事。"],["英文","Three clerks are on duty. One is serving a customer, and ______ are checking parcels.",["the other","other","the others","another"],"3","三位櫃員，一位服務顧客，其餘兩位檢查包裹。總數已知且剩下多人，使用 the others。","聯英113-13","聯英113",13,["其餘的一個，通常搭配單數。","形容詞，須修飾名詞，不能單獨作這裡的主詞。","已知集合內剩餘的兩人或多人。","另一個，不是全部剩餘兩位。"],"一共有三位，已提一位，剩下幾位？是否指確定的剩餘成員？"],["英文","He promised an unbelievable discount, so I took his claim ______.",["with flying colors","with a grain of salt","with open arms","with one stone"],"2","他承諾難以置信的優惠，所以我對其說法抱持保留。take something with a grain of salt 表不完全相信。","聯英113-14","聯英113",14,["以優異成績或大獲成功。","有所保留，別全盤接受。","熱情歡迎。","單獨使用並非此句慣用語；one stone 常見於一石二鳥的片語。"],"unbelievable 是關鍵，說話者是在接受還是懷疑？"],["英文","By the end of next week, all trainees ______ to the new procedures in the practice sessions.",["will have been exposed","will expose","will have exposed","will be exposing"],"1","到下週末，所有受訓者將已接觸新流程。By + 未來截止時間，強調屆時已完成，用未來完成式；受訓者是被安排接觸，使用被動。","聯英113-15","聯英113",15,["will have been + 過去分詞，未來完成被動。","未來主動，expose 須有受詞。","未來完成主動，語意錯置且缺受詞。","未來進行主動，同樣缺受詞。"],"先找未來截止時間，再判斷 trainees 是主動暴露他物還是被安排接觸新流程。"],["英文","The quiet village is ______, far from the usual tourist routes.",["off the beaten track","in the spotlight","on the right track","under the weather"],"1","這個安靜鄉村遠離常見旅遊路線。Off the beaten track 意指偏離熱門路線、地點偏遠。","聯英113-16","聯英113",16,["遠離人潮或常走的路。","受到公眾注意。","方向正確。","身體不適。"],"far from the usual tourist routes 直接提供同義線索。"],["英文","It is important ______ the address before sending a package.",["to us check","check us","for us checking","for us to check"],"4","寄包裹前，對我們而言核對地址很重要。It is + 形容詞 + for 人 + to V。","聯英113-17","聯英113",17,["字序及結構錯誤。","不是完整的不定詞結構。","此句的真正主詞需要 to check，不是 for us checking。","符合 for + 人 + to 不定詞。"],"It 是形式主詞，真正要做的動作放在後方的不定詞。"],["英文","The trainer recommends that every clerk ______ the customer's identity before accepting the request.",["checks","checking","check","to check"],"3","訓練員建議員工核對顧客身分。recommend that + 主詞 + 原形動詞，是表示建議的假設語氣（美式常用）；亦可用 should check。","聯英113-18","聯英113",18,["一般現在式第三人稱，不是本題要求的建議式。","缺少可構成完整子句的動詞。","原形動詞，符合建議用法。","that 後已有主詞，不能直接改接不定詞。"],"recommend 表建議，that 子句的動詞不隨 every clerk 加 s。"],["英文","After the long walk, she was ______ on the sofa, resting quietly.",["laying","lying","lie","to lay"],"2","長途步行後她躺在沙發上休息。lie（躺）為不及物，現在分詞 lying；lay（放置）通常要有受詞。","聯英113-19","聯英113",19,["lay 的現在分詞，表示放置某物；沒有受詞。","lie 的現在分詞，表示人躺著。","原形，不能接 was 構成過去進行式。","to lay 不表示當時正在躺著。"],"先決定她是躺下，還是把某個東西放下。"],["英文","By the time the manager arrived yesterday, the team ______ the report.",["had completed","has completed","had been completed","has been completed"],"1","昨天主管到達時，團隊已完成報告。兩個過去事件，先發生的用過去完成式；team 是執行者，主動。","聯英113-20","聯英113",20,["had + 過去分詞，過去完成主動。","現在完成式不與昨天的過去基準配合。","過去完成被動，會把 team 當被完成的事物。","現在完成被動，時態及語態皆不合。"],"兩件事都在過去：先完成報告，後到達。先發生的事件用什麼時態？"],["英文","If the system ______ to fail during business hours, we would follow the backup procedure.",["were","is","be","has"],"1","若系統在營業時間故障，我們會採用備援流程。If + 主詞 + were to V, 主詞 + would V，表示假設未來情況。","聯英113-23","聯英113",23,["were to fail 配合 would 的假設語氣。","一般現在式，更常配合 will 的可能條件。","缺少變化的限定動詞。","has to fail 意為不得不故障，語意不合。"],"後半句 would 是線索，前半句要表假設而非已發生。"],["英文","After years of daily use, the service desk showed signs of ______.",["ups and downs","ins and outs","here and there","wear and tear"],"4","每日使用多年後，服務櫃台有自然磨損的跡象。wear and tear 指日常使用造成的耗損。","聯英113-24","聯英113",24,["起伏、順境逆境。","細節、來龍去脈。","到處、各處。","正常磨損、耗損。"],"years of daily use 暗示物品因長期使用而出現什麼變化？"]]
+sources['台112']=['https://hc1.taipower.com.tw/media/14ik433p/2023062917283097165.pdf?mediaDL=true','https://hc1.taipower.com.tw/media/qmlc2cdr/2023052511484632100.pdf?mediaDL=true']
+sources['聯英113']=['https://www.taipower.com.tw/media/ajjlepfx/113%E5%B9%B4%E5%BA%A6%E6%96%B0%E9%80%B2%E8%81%B7%E5%93%A1%E7%94%84%E8%A9%A6%E8%A9%A6%E9%A1%8C%E8%A7%A3%E7%AD%94_%E5%85%B1%E590%8C%E7%A7%91%E7%9B%AE.pdf?mediaDL=true',null]
+const selected26=new Set([1703,1704,1705,1706,1707,1708,1709,1710,1711,1712,1713,1714,1715,1716,1717,1718,1719,1720,1721,1722,1723,1724,1725,1726,1727,1728,1729,1730,1732,1733,1735,1736,1737,1738,1739,1740,1741,1742,1743,1744,1745,1746,1747,1748,1749,1750,1751,1752,1753,1754,1755,1756,1758,1759,1760,1761,1762,1763,1764,1765,1766,1767,1768,1769,1770,1771,1772,1773,1775,1776,1777,1780,1781,1782,1783,1784,1785,1786,1787,1788,1789,1790,1791,1792,1793,1794,1795,1796,1797,1798,1799,1800,1801,1803,1804,1805,1806,1807,1808,1809,1810,1811,1812,1814,1815,1816,1817,1819,1820,1822,1823,1824,1825,1826,1827,1828,1829,1830,1831,1832,1833,1834,1835,1836,1837,1838,1839,1840,1841,1842,1843,1844,1845,1846,1847,1848,1849,1850,1851,1852,1855,1856,1857,1858,1859,1861]),hints26={}
+for(const [sub,t,o,a,e,id,src,n,notes,hint] of rows26){
+ const j=Q.push([sub,t,o,a,e,id,4,'',[src,n]])-1
+ quizIds.push(j);selected26.add(j);notes16[id]=notes;hints26[id]=[hint,'仍沒把握？可打開下方觀念教學，再回來選答案。']
+}
+const cross26=j=>[4,5].includes(Q[j][6])
+const hold26=new Set(quizIds.filter(j=>cross26(j)&&!selected26.has(j)))
+
 const themes14=[
  [['損益兩平',/損益兩平|損益平衡|邊際貢獻|固定成本/],['存貨管理',/存貨|安全庫存|訂購量|訂購點/],['產品生命週期',/產品生命|導入期|衰退期|成熟期/],['激勵理論',/激勵|需求層|馬斯洛|期望理論|雙因子|赫茲|增強理論|公平理論/],['管理功能',/規劃|控制|管理功能|管理程序|管理職能/],['策略分析',/SWOT|BCG|波特|競爭策略|五力|市場滲透|金牛/],['生產與品質',/生產|品質|品管|製程|作業管理|排程|PERT/],['財務分析',/財務|報酬率|毛利|折現|資產|現值|負債|股東權益/],['行銷與消費者',/行銷|市場|定價|品牌|顧客|通路|銷售/],['人力資源',/訓練|績效評估|徵選|甄選|人力資源|招募|薪酬|薪資|輪調/],['組織與領導',/組織|領導|授權|溝通|部門|團隊/]],
  [['持續審查',/持續審查|定期審查/],['確認客戶身分',/確認客戶|實質受益|客戶身分|匿名|代理人/],['紀錄與申報',/紀錄|申報|通報|保存/],['風險與內控',/內控|風險|稽核|內部控制/]],
@@ -1790,8 +1801,9 @@ const all24=[...bank24,...reserved14]
 const topic24=j=>tag14[j]?.name||focus14(j)
 const titles24=['國文及英文','企業管理及洗錢防制','郵政三法及金融科技']
 function pending24(j){const v=log(j);return !!(v.wrong||v.unsure||v.n&&v.due<=Date.now())}
-function queue24(list=all24){return list.filter(pending24).sort((a,b)=>Number(!!log(b).wrong)-Number(!!log(a).wrong)||Number(!!log(b).unsure)-Number(!!log(a).unsure)||log(a).due-log(b).due)}
+function queue24(list=all24){return list.filter(j=>!hold26.has(j)&&pending24(j)).sort((a,b)=>Number(!!log(b).wrong)-Number(!!log(a).wrong)||Number(!!log(b).unsure)-Number(!!log(a).unsure)||log(a).due-log(b).due)}
 function choose24(l,n){
+ l=l.filter(j=>!hold26.has(j))
  const weak=new Map(),used=new Set(),out=[],now=Date.now(),today=day()
  for(const j of l)if(log(j).wrong||log(j).unsure){const k=Q[j][0]+'|'+topic24(j);weak.set(k,(weak.get(k)||0)+1)}
  const score=j=>{const v=log(j),q=Q[j],k=q[0]+'|'+topic24(j)
@@ -1801,7 +1813,10 @@ function choose24(l,n){
  // Let related questions enter ordinary practice, while keeping current-scope questions dominant.
  const pending=ranked.filter(j=>pending24(j)&&log(j).last14!==today)
  for(const j of pending.slice(0,Math.ceil(n*.35)))add(j)
- const extra=ranked.filter(j=>!coreSet.has(j)&&![1,2,3,4].includes(subs.indexOf(Q[j][0]))&&!log(j).n)
+ const eligible=ranked.filter(j=>selected26.has(j)&&!log(j).n&&!out.includes(j))
+ const relatedGoal=Math.min(n,Math.max(n>=3?1:0,Math.floor(n*.2)))
+ for(const j of eligible){if(out.length>=n||out.filter(x=>selected26.has(x)).length>=relatedGoal)break;add(j)}
+ const extra=ranked.filter(j=>!coreSet.has(j)&&!selected26.has(j)&&![1,2,3,4].includes(subs.indexOf(Q[j][0]))&&!log(j).n)
  const extraCount=Math.floor(n*.2+Math.random())
  for(const j of extra){if(out.length>=n||out.filter(x=>!coreSet.has(x)).length>=extraCount)break;if(!used.has(Q[j][5]))add(j)}
  for(const j of ranked){if(out.length>=n)break;if(!used.has(Q[j][5]))add(j)}
@@ -1818,11 +1833,19 @@ function select24(n,i=null){
  const a=Math.round(n*.30),b=Math.floor((n-a)/2),c=n-a-b,counts=(D.days[day()]||0)%2?[a,c,b]:[a,b,c]
  return shuffle(counts.flatMap((x,k)=>select24(x,k)))
 }
-function practice24(n,i=null){const l=select24(n,i);start(l,l.length,0,i===null?'今日練習':titles24[i],true)}
-function recap24(n=15){const q=queue24(),l=q.slice(0,n);for(const j of select24(n))if(l.length<n&&!l.includes(j))l.push(j);start(l,l.length,0,'總複習',true)}
+function practice24(n,i=null){const l=select24(n,i);start(l,l.length,0,i===null?'三科混合刷題':titles24[i]+' · 單科刷題',true)}
+function recap24(n=15){const l=queue24().slice(0,n);if(l.length)start(l,l.length,0,'弱點複習',true);else review()}
+function inventory26(i){
+ const l=pools24[i],hist=l.filter(j=>Q[j][6]===6).length,own=l.filter(j=>Q[j][6]<4).length,all=l.filter(cross26),ok=all.filter(j=>selected26.has(j))
+ const groups26=[['112–100 年鐵路佐級','rail'],['114 年台電','台'],['112 年台電','台112'],['113 年國營聯招企管','聯'],['113 年國營聯招英文','聯英113']]
+ const li=groups26.map(([t,k])=>{const q=all.filter(j=>k==='rail'?Q[j][6]===5:Q[j][8][0]===k);return q.length?'<div class="sourceRow26"><span>'+t+'</span><b>'+q.filter(j=>selected26.has(j)).length+' / '+q.length+' 題</b></div>':''}).join('')
+ const sourcesHtml=groups26.map(([t,k])=>all.some(j=>k==='rail'?Q[j][6]===5:Q[j][8][0]===k)?'<p>'+ext(k==='rail'?'https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx':sources[k][0],t+' 原始試題')+'</p>':'').join('')
+ return '<details class="card source26"><summary>題庫來源與收錄範圍</summary><div class="sourceRow26"><span>郵局歷屆選擇題</span><b>'+hist+' 題</b></div><div class="sourceRow26"><span>自編練習與變式</span><b>'+own+' 題</b></div><div class="sourceRow26"><span>相關考試（已選入／收錄）</span><b>'+ok.length+' / '+all.length+' 題</b></div>'+li+(ok.length?btn('只練相關考題 · '+Math.min(ok.length,10)+' 題','crossPractice26('+i+')','outline'):'')+(all.length>ok.length?'<p class="muted">其餘 '+(all.length-ok.length)+' 題尚待逐題複核，暫不自動抽題。既有作答與收藏保留，可搜尋查看。</p>':'')+(i===0?'<p>國營聯招英文已有考點改編；其他國文真題仍待收錄。</p>':i===1?'<p>目前跨考試題集中在企管；洗錢防制的獨立跨考試題仍待收錄。</p>':'<p>目前此科尚無獨立跨考試真題，先以郵局歷屆與自編題為主。</p>')+ (sourcesHtml?'<details><summary>原始試題來源</summary>'+sourcesHtml+'</details>':'')+'<p class="muted">原題按當年答案；改編題不是原卷。正式模考不混入其他考試。</p></details>'
+}
+function crossPractice26(i){const l=pools24[i].filter(j=>selected26.has(j)),n=Math.min(l.length,10);start(pick(l,n),n,0,'相關考題 · '+titles24[i],true)}
 function group24(i){
- const l=pools24[i],n=l.filter(j=>log(j).n).length
- show(btn('‹ 題庫','bank()','minor')+'<h1>'+titles24[i]+'</h1><p class="muted">'+tracks[i].desc+'</p><div class="card"><div class="row"><b>開始練習</b><small>已練 '+n+' / '+l.length+' 題</small></div><div class="sizes sizes24">'+[5,10,20,50].map(x=>btn(x+' 題','practice24('+x+','+i+')',x===10?'primary':'outline')).join('')+'</div><small>自動混合歷屆、自編與相關考題，優先練習還不熟悉的題目。</small></div>'+(i===0?item('pen','短文寫作','構思、練筆與自評','essay(0)'):i===2?item('book','法條速查','需要時再查閱','lawPage()'):'')+'<details class="card"><summary>題庫來源與範圍</summary><p>歷屆題保留當年答案，相關考試及舊制題屬延伸練習；法規與當期簡章可能有異。模考另依現行考科安排。</p></details>',1)
+ const l=pools24[i].filter(j=>!hold26.has(j)),n=l.filter(j=>log(j).n).length
+ show(btn('‹ 單科刷題','bank()','minor')+'<h1>'+titles24[i]+'</h1><p class="muted">'+tracks[i].desc+'</p><div class="card"><div class="row"><b>只練這一科</b><small>已練 '+n+' / '+l.length+' 題</small></div><div class="sizes sizes24">'+[5,10,20,50].map(x=>btn(x+' 題','practice24('+x+','+i+')',x===10?'primary':'outline')).join('')+'</div><small>混合本考科的郵局歷屆、自編及已篩選相關考題。答完即看解析。</small></div>'+(i===0?item('pen','短文寫作','構思、練筆與自評','essay(0)'):i===2?item('book','法條速查','需要時再查閱','lawPage()'):'')+inventory26(i),1)
 }
 
 function bankTracks(){
@@ -1832,13 +1855,13 @@ function bankTracks(){
  ${i===1?'<small>洗錢防制含母法、金融機構防制洗錢辦法，以及銀行與保險郵政機構的內控稽核規定。</small>':''}</details>`).join('')
 }
 function trackStats(){
- return '<h2>三大考科進度</h2><div class="card">'+pools24.map((l,i)=>{
+ return '<h2>三大考科進度</h2><div class="card">'+pools24.map((pool,i)=>{const l=pool.filter(j=>!hold26.has(j))
  const done=l.filter(j=>log(j).n).length
  return '<strong>'+titles24[i]+'</strong><br><small>已練 '+done+' / '+l.length+' 題 · 正確率 '+rate(l)+'</small>'+meter(done,l.length)
  }).join('')+'</div>'+seriesCard()
 }
 let page=0,T,mode=0
-const tabs=['首頁','題庫','歷屆','總複習','紀錄'],paperNames=['國文與英文','企管與洗錢防制','郵政三法與金融科技']
+const tabs=['首頁','單科','歷屆','複習','紀錄'],paperNames=['國文與英文','企管與洗錢防制','郵政三法與金融科技']
 function show(h,p=-1,top=true){
  clearInterval(T);page=p;main.innerHTML=h;document.body.classList.toggle('taking',!!main.querySelector('.choice'))
  $('header').innerHTML=btn(icon('journal')+' 瑜瑜的練習簿','go(0)','brand')+btn(icon('palette')+'風格','stylePicker()','lookBtn')
@@ -2476,19 +2499,30 @@ function home(){
  ${title?'<div class="resume">'+title+'<small>第 '+at+' / '+total+' 題'+(r?.end?' · 計時中':'')+'</small></div>'+mainAction:''}
  </section>${other}${D.series&&!D.r?.end&&D.series.done.length<3?seriesCard():''}
  <div class="quick">${planHome()}</div>
- <div class="grid shortcuts">${[['star','我的收藏',starredIds().length+' 題','collection()'],['redo','總複習',queue24().length+' 題待回顧','review()'],['time','模擬考試','依正式考科','exam()']].map(([ic,t,u,f],i)=>btn('<span class="tile c'+[1,3,0,2,2,0][i]+'">'+icon(ic)+'</span><span>'+t+'<small>'+u+'</small></span>',f,'shortcut')).join('')}</div>
- <div class="row footlinks">${btn('讀書安排','planPage()','minor')}${btn('操作教學','tutorial()','minor')}</div><footer class="made">憲憲為瑜瑜做的練習平台 <span>♡</span><small>2027 郵局內勤 · 照片與進度保存在此瀏覽器</small></footer>`,0)
+ <div class="grid shortcuts">${[['book','單科刷題','選一科集中練習','bank()'],['paper','郵局歷屆','選年度、科目','historyPage()'],['time','正式模擬考','單科／三科計時','exam()'],['redo','弱點複習',queue24().length+' 題待複習','review()'],['star','我的收藏',starredIds().length+' 題重要考題','collection()']].map(([ic,t,u,f],i)=>btn('<span class="tile c'+[0,1,2,3,1][i]+'">'+icon(ic)+'</span><span>'+t+'<small>'+u+'</small></span>',f,'shortcut')).join('')}</div>
+ <div class="row footlinks">${btn('讀書安排','planPage()','minor')}${btn('使用說明','help26()','minor')}</div><footer class="made">憲憲為瑜瑜做的練習平台 <span>♡</span><small>2027 郵局內勤 · 照片與進度保存在此瀏覽器</small></footer>`,0)
 }
 function smartLinks14(){return '<div class="bar links14">'+btn('我的弱點','insights14()','outline')+btn('歷屆高頻','insights14(true)','outline')+'</div>'}
 function review(){
  const q=queue24(),miss=q.filter(j=>log(j).wrong),unsure=q.filter(j=>log(j).unsure)
- const row=(ic,name,list,i)=>item(ic,name,list.length+' 題',list.length?'start(['+list.slice(0,20)+'],'+Math.min(list.length,20)+',0,\''+name+'\',true)':'void 0',i).replace('<button ',list.length?'<button ':'<button disabled ')
- show('<h1>總複習</h1>'+btn('開始總複習 · 15 題','recap24()')+'<p class="muted">優先回顧錯題、沒把握與到期題目。</p>'+row('redo','錯題重練',miss,3)+row('lamp','沒把握再練',unsure,1)+item('star','我的收藏',starredIds().length+' 題','collection()',1)+'<h2>依考科複習</h2>'+titles24.map((t,i)=>row('book',t,q.filter(j=>trackOf(j)===i),i)).join('')+'<details class="card"><summary>學習分析</summary>'+smartLinks14()+'<small>詳細考點分析以近年考科為主。</small></details>',3)
+ const row=(ic,name,list,i)=>item(ic,name,list.length+' 題',list.length?'start(['+list.slice(0,20)+'],'+Math.min(list.length,20)+',0,'+JSON.stringify(name).replaceAll('"','&quot;')+',true)':'void 0',i).replace('<button ',list.length?'<button ':'<button disabled ')
+ show('<h1>弱點複習</h1><p class="muted">只練曾答錯、沒把握或到期的題目，不混入新題。</p>'+(q.length?btn('開始複習 · '+Math.min(q.length,15)+' 題','recap24()'):'<div class="card"><b>目前沒有待複習題目</b><p>今天可以放心練新題，也可以休息。</p>'+btn('回首頁','home()','outline')+'</div>')+'<details class="card"><summary>想分開複習？</summary>'+row('redo','錯題重練',miss,3)+row('lamp','沒把握再練',unsure,1)+titles24.map((t,i)=>row('book',t,q.filter(j=>trackOf(j)===i),i)).join('')+'</details>'+item('star','我的收藏',starredIds().length+' 題','collection()',1)+'<details class="card"><summary>學習分析</summary>'+smartLinks14()+'<small>詳細考點分析以近年考科為主。</small></details>',3)
 }
 function bank(){
- show('<h1>三大考科</h1><p class="muted">選一科開始練習，相關考題已整合進各科。</p>'+pools24.map((l,i)=>item(['book','chart','paper'][i],titles24[i],l.length+' 題 · '+tracks[i].w+'%','group24('+i+')',i)).join('')+'<details class="card"><summary>搜尋題目</summary><input type="search" placeholder="輸入題目或關鍵字" oninput="findQ(this.value)" aria-label="搜尋題目"><div id="hits"></div></details>',1)
+ show('<h1>單科刷題</h1><p class="muted">選一科集中練習，相關考題已融入各科。答完即看解析。</p>'+pools24.map((l,i)=>item(['book','chart','paper'][i],titles24[i],l.filter(j=>!hold26.has(j)).length+' 題 · 考試占 '+tracks[i].w+'%','group24('+i+')',i)).join('')+'<details class="card"><summary>搜尋題目</summary><input type="search" placeholder="輸入題目、考試來源或關鍵字" oninput="findQ(this.value)" aria-label="搜尋題目"><div id="hits"></div></details>',1)
 }
-function findQ(t){$('#hits').innerHTML=t.trim()?bank24.filter(i=>Q[i].slice(0,3).join().toLowerCase().includes(t.trim().toLowerCase())).slice(0,50).map(i=>item('book',esc(Q[i][1]),source(Q[i]),'start(['+i+'],1,0)')).join('')||'找不到符合的題目。':''}
+function help26(){
+ show(btn('‹ 首頁','home()','minor')+'<h1>怎麼練習？</h1>'+[
+ ['三科混合刷題','每天有空做幾題；三科自動分配，立即看解析。'],
+ ['單科刷題','只想加強一科時使用，包含同考點的國營與公職題。'],
+ ['郵局歷屆真題','指定年度及考科，練當年的原卷。'],
+ ['正式模擬考','單科 60 分鐘，或依正式順序考完三科，交卷後看解析。'],
+ ['弱點複習','只練做錯、沒把握或到期的題目。'],
+ ['我的收藏','自己標記的重要題目，隨時重練。'],
+ ['紀錄','看練習成果，也可備份。']
+ ].map(([t,d])=>'<section class="card"><b>'+t+'</b><p>'+d+'</p></section>').join('')+btn('試做一道題','tutorial()'),0)
+}
+function findQ(t){$('#hits').innerHTML=t.trim()?bank24.filter(i=>(Q[i].slice(0,3).join()+' '+source(Q[i])).toLowerCase().includes(t.trim().toLowerCase())).slice(0,50).map(i=>item('book',esc(Q[i][1]),source(Q[i]),'start(['+i+'],1,0)')).join('')||'找不到符合的題目。':''}
 const scope=i=>core.filter(j=>Q[j][0]===subs[i]&&(!mode||(mode==1?Q[j][6]===6:Q[j][6]<=3)))
 function subject(i){let l=scope(i);show(btn('‹ 題庫','bank()','minor')+'<h1>'+subs[i]+'</h1>'+[...new Set([5,10,20,l.length].filter(n=>n<=l.length))].map(n=>item('bolt',n+' 題練習',n==l.length?'全科練習':'未練過的優先','start(scope('+i+'),'+n+',0)')).join('')+'<details class="card"><summary>重點整理</summary>'+ids(subs[i]).filter(j=>Q[j][6]==0).map(j=>'<p class="card">'+esc(Q[j][4])+'</p>').join('')+'</details>',1)}
 function shuffle(l){l=[...l];for(let j=l.length-1;j;j--){let k=Math.floor(Math.random()*(j+1));[l[j],l[k]]=[l[k],l[j]]}return l}
@@ -2523,8 +2557,8 @@ function examList(i){
 function exam(){
  if(D.r?.end&&Date.now()>=D.r.end)return finish(false)
  const active=D.r?.end
- show('<h1>模擬考試</h1>'+seriesCard()+(active?btn('繼續計時作答','play()'):(!D.series||D.series.done.length===3?btn('開始三節模考','beginExam(2,true)'):''))+
- '<p class="muted">每科 60 分鐘。交卷後可休息，再開始下一科。</p><h2>單科模考</h2>'+[0,1,2].map(i=>item(['pen','chart','book'][i],titles24[i],['35 題＋短文 1 篇 · 30%','50 題 · 35%','60 題 · 35%'][i],'beginExam('+i+',false)',i)).join('')+
+ show('<h1>正式模擬考</h1>'+seriesCard()+(active?btn('繼續計時作答','play()'):(!D.series||D.series.done.length===3?btn('開始完整三科模考','beginExam(2,true)'):''))+
+ '<p class="muted">完整三科依正式順序，共三節、每節 60 分鐘；可分段完成。計時中不顯示答案，交卷後看解析。</p><h2>單科模考</h2>'+[0,1,2].map(i=>item(['pen','chart','book'][i],titles24[i],['35 題＋短文 1 篇 · 30%','50 題 · 35%','60 題 · 35%'][i],'beginExam('+i+',false)',i)).join('')+
  '<details class="card"><summary>其他測驗</summary>'+freshCard14()+item('time','20 分鐘小考','三科混合 20 題 · 每題等分',"start(select24(20),20,20,'綜合小考',true)")+'</details>'+examInfo(),1)
 }
 function beginExam(i,full){
@@ -2615,6 +2649,8 @@ function groupGuide23(q){
  return [rows.map(row=>row[0]+'＝'+row[1]).join('。')+'。',rows.map(row=>row[0]+'的例子：'+row[2].replace('___',row[0])).join('。')+'。']
 }
 function prompts(j){
+ if(hold26.has(j))return ['這題還在核對，建議先練近期已篩選的考題。']
+ if(hints26[Q[j][5]])return hints26[Q[j][5]]
  if(guides23[Q[j][5]])return guides23[Q[j][5]]
  const groupHint=groupGuide23(Q[j])
  if(groupHint)return groupHint
@@ -2877,7 +2913,7 @@ function historyPage(){
  const label=(pname(k)!==titles24[i]?'原卷：'+pname(k)+' · ':'')+(c===0?n+' 題':c===n?'已完成 · 查看成績':'已答 '+c+' / '+n+' 題')
  return item(['book','chart','paper'][i],titles24[i],label,c===n?'paperReport('+k+')':'openDeck('+k+')',i)+(i===0&&essayByYear25[year]!=null?'<div class="writing24">'+btn(year+' 年短文寫作 ›','essay('+essayByYear25[year]+')','minor')+'</div>':'')
  }).join('')
- show('<h1>歷屆試題</h1><div class="pickYear"><label for="year">選擇年度</label><select id="year" onchange="year=D.year=+this.value;save();historyPage()">'+opts+'</select></div>'+(year===115?'':btn('切到 115 年','year=D.year=115;save();historyPage()','minor'))+cards+(year===109?'<p class="muted">109 年身心障礙人士專案櫃台甄試，供同考點練習；不是一般櫃台甄試。</p>':'')+'<small>'+([114,115].includes(year)?'依當年答案計分，法規請對照現行條文。':'原卷依當年考科出題，內容可能與現行考科不同。')+'</small><p class="muted"><small>113 年未查到一般櫃台業務原卷；當年有其他類別甄試。</small></p><details class="card"><summary>收錄範圍與來源</summary><p>45 份試卷，共 2,340 題選擇題。113 年查有資訊類科及身障半日制約僱甄試（郵務營業規章單選 50 題），未查到一般櫃台業務統一招考原卷。109 年收錄身障櫃台專案。107、108 年另有身障專案卷待補；99 年及以前、其他舊年度仍待核對完整來源。部分閱讀材料改寫，尚非全部歷屆試題。</p>'+[0,1,2].map(i=>'<p>'+ext(papers[year*10+i][0],pname(year*10+i)+' 原始資料')+'</p>').join('')+'<p>'+ext('https://svc.tabf.org.tw/116post02/Paper/History?EPID=10349','台灣金融研訓院 · 歷屆試題')+'</p><p>'+ext('https://www.post.gov.tw/post/internet/Message/index.jsp?ID=150101&control_type=page&news_no=68393','113 年資訊類科公告')+'</p><p>'+ext('https://www.post.gov.tw/post/internet/Message/index.jsp?ID=150101&control_type=page&news_no=68891','113 年身障半日制公告')+'</p><p>'+ext('https://csr.post.gov.tw/post/index.jsp?ID=101&news_no=32','109 年身障櫃台公告')+'</p></details>',2)
+ show('<h1>郵局歷屆真題</h1><div class="pickYear"><label for="year">選擇年度</label><select id="year" onchange="year=D.year=+this.value;save();historyPage()">'+opts+'</select></div>'+(year===115?'':btn('切到 115 年','year=D.year=115;save();historyPage()','minor'))+cards+(year===109?'<p class="muted">109 年身心障礙人士專案櫃台甄試，供同考點練習；不是一般櫃台甄試。</p>':'')+'<small>'+([114,115].includes(year)?'依當年答案計分，法規請對照現行條文。':'原卷依當年考科出題，內容可能與現行考科不同。')+'</small><p class="muted"><small>113 年未查到一般櫃台業務原卷；當年有其他類別甄試。</small></p><details class="card"><summary>收錄範圍與來源</summary><p>45 份試卷，共 2,340 題選擇題。113 年查有資訊類科及身障半日制約僱甄試（郵務營業規章單選 50 題），未查到一般櫃台業務統一招考原卷。109 年收錄身障櫃台專案。107、108 年另有身障專案卷待補；99 年及以前、其他舊年度仍待核對完整來源。部分閱讀材料改寫，尚非全部歷屆試題。</p>'+[0,1,2].map(i=>'<p>'+ext(papers[year*10+i][0],pname(year*10+i)+' 原始資料')+'</p>').join('')+'<p>'+ext('https://svc.tabf.org.tw/116post02/Paper/History?EPID=10349','台灣金融研訓院 · 歷屆試題')+'</p><p>'+ext('https://www.post.gov.tw/post/internet/Message/index.jsp?ID=150101&control_type=page&news_no=68393','113 年資訊類科公告')+'</p><p>'+ext('https://www.post.gov.tw/post/internet/Message/index.jsp?ID=150101&control_type=page&news_no=68891','113 年身障半日制公告')+'</p><p>'+ext('https://csr.post.gov.tw/post/index.jsp?ID=101&news_no=32','109 年身障櫃台公告')+'</p></details>',2)
 }
 function openDeck(k,n){
  year=D.year=Math.floor(k/10);pk=k;P=D['p'+k]??={};save()
@@ -2914,7 +2950,8 @@ function source(q){
  if(q[6]===6)return (inCounter(Q.indexOf(q))?'':'補充 · ')+yearName(Math.floor(q[8][0]/10))+' · '+q[0]+' 第 '+q[8][1]+' 題'
 
  if(q[8]==='calc')return '企業管理 · 計算變式'
- if(q[6]===5)return '鐵路佐級 '+q[8][0]+' 年 · 原題 '+q[8][1]
+ if(q[6]===5)return '鐵路佐級 '+q[8][0]+' 年 · 原題 '+q[8][1]+(hold26.has(Q.indexOf(q))?' · 待複核':'')
+ if(q[6]===4&&['台112','聯英113'].includes(q[8][0]))return (q[8][0]==='台112'?'台電 112 年':'國營聯招 113 年英文')+' · 考點改編自第 '+q[8][1]+' 題'
  if(q[6]===4)return names[q[8][0]]+' · 改編自第 '+q[8].slice(1)+' 題'
  return q[0]+' · '+['情境','觀念','應用','條文填空'][q[6]]
 }
@@ -2924,9 +2961,9 @@ function crossPage(){
  let l=quizIds.filter(i=>(Q[i][6]===4||Q[i][6]===5)&&Q[i][8][0]==k), paper=sources[k]
  return '<section class="card"><b>'+(names[k]||k+' 年 · 鐵路佐級')+'</b><p>'+l.length+' 題 · '+(k=='台'?'填充題改編為單選':k=='聯'?'企業概論考點改編':k==112?'原題附詳解':'原題附考點')+'<br>已練 '+l.filter(i=>log(i).n).length+' 題　正確率 '+rate(l)+'</p><div class="wrap">'+btn('依序練習','crossStart(\''+k+'\',false)','pill active')+btn('隨機 5 題','crossStart(\''+k+'\',true)','pill')+'</div><p>'+ext(paper[0],'看原卷')+(paper[1]?'　'+ext(paper[1],'考選部答案'):'')+'</p></section>'
  }
- show(btn('‹ 歷屆','historyPage()','minor')+'<h1>跨考試企管（補充）</h1><p>國營與鐵路考題，練同一個企管考點。</p>'+btn('混合練習 10 題',"start(quizIds.filter(i=>(Q[i][6]===4||Q[i][6]===5)&&(Q[i][4]||notesFor(Q[i]))),10,0,\'企管詳解\')")+'<h2>國營事業 · 改編</h2>'+section('台')+section('聯')+'<details class="card"><summary>鐵路佐級 · 依年度練習</summary><p>鐵路人員佐級運輸營業類科。排除部分圖表、答案更正及辨識不全題，文字或排版疑義以考選部試卷為準。</p>'+Array.from({length:13},(_,i)=>section(112-i)).join('')+'</details>',2)
+ show(btn('‹ 歷屆','historyPage()','minor')+'<h1>跨考試企管（補充）</h1><p>國營與鐵路考題，練同一個企管考點。</p>'+btn('混合練習 10 題',"start(quizIds.filter(i=>selected26.has(i)),10,0,\'企管詳解\')")+'<h2>國營事業 · 改編</h2>'+section('台')+section('聯')+'<details class="card"><summary>鐵路佐級 · 依年度練習</summary><p>鐵路人員佐級運輸營業類科。排除部分圖表、答案更正及辨識不全題，文字或排版疑義以考選部試卷為準。</p>'+Array.from({length:13},(_,i)=>section(112-i)).join('')+'</details>',2)
 }
-function crossStart(k,r){const l=quizIds.filter(i=>(Q[i][6]===4||Q[i][6]===5)&&Q[i][8][0]==k).sort((a,b)=>Q[a][8][1]-Q[b][8][1]);start(l,r?5:l.length,0,'同科練習',!r)}
+function crossStart(k,r){const l=quizIds.filter(i=>selected26.has(i)&&Q[i][8][0]==k).sort((a,b)=>Q[a][8][1]-Q[b][8][1]);start(l,r?5:l.length,0,'同科練習',!r)}
 function lawCard(ref,open=false){
  if(!ref)return ''
  let [i,n]=ref.split(':'),[code,name,date,art]=laws[i],u='https://law.moj.gov.tw/LawClass/'
@@ -3063,6 +3100,7 @@ function teach(j,v,order=[0,1,2,3]){
  }else if(j>=232&&j<249){why+='\n'+special[j-232];ref=basics[j-232]}
  if(type===5&&!why)why=notesFor(q)
  if(type>=4){let [url,key]=sources[extra[0]];more='<p>'+source(q)+'<br>'+ext(url,'原始試卷')+(key?'　'+ext(key,'官方答案'):'')+'</p>'}
+ if(hold26.has(j))return '<section id="why" class="card feedback" role="status"><h3>本題待複核</h3><p>依原卷答案計分：'+abc[+Q[j][3]-1]+'。保留既有作答與原卷，尚待核對解析，不作為現階段自動出題。</p>'+more+'</section>'
  if(type==3)why=gap19(q)
 
  
