@@ -100,6 +100,7 @@ nav .on,.tag,.tile,.choice:not(.bad,.good,.pick) b,.taking .meter,.shortcuts .sh
 [data-look=night] .tip small,[data-look=night] .note small{color:#674c1b}
 .quick .row{margin-bottom:0}.quick .sizes{margin-top:10px}.quick{margin:8px 0 16px}.group13 summary{font-size:17px;font-weight:700}.group13 summary small{display:block;margin-top:4px}.examHint{margin:10px 0 16px}.draft13{white-space:pre-wrap;overflow-wrap:anywhere}#score13{margin:10px 0}#draft13{min-height:38vh}.sheet{margin:12px 0}.taking .dock button{white-space:nowrap}#why p,.card summary{overflow-wrap:anywhere}nav button{white-space:nowrap}
 .links14{margin:8px 0 14px}.links14 button{padding:9px 4px}.help14{align-items:start;flex-wrap:wrap;gap:0}.help14 .guide[open]{width:100%}#unsure14{padding:0 9px;border-radius:16px}#unsure14[aria-pressed=true]{background:var(--soft)}.taking .help14 button{font-size:14px}.group13 .outline{margin:8px 0}
+ .feedback .cue15{padding:12px 14px;background:var(--soft);border-radius:14px;line-height:1.65;overflow-wrap:anywhere}.feedback .cue15 b{color:var(--tone)}.feedback .law summary{padding-block:10px}.feedback small{white-space:normal}
 </style>
 <header></header><main>正在打開瑜瑜的郵局練習簿…</main><nav></nav>
 <script src="data.js"></script><script src="lessons.js"></script><script src="study.js"></script><script src="past.js?v=7"></script>
@@ -113,7 +114,7 @@ async function boot(){
  let qs,old,map,add
  ;[[qs,groups,refs,laws,old,sources,shortNames],[decks,map,add,handbook]]=await Promise.all([unpack(packed),unpack(pastData)])
  Object.assign(papers,old);Q.push(...qs);Object.assign(refs,map);laws.push(...add);shortNames.push("郵件處理規則","郵務營業規章")
- let s=document.createElement('script');s.src="learn.js?v=14";s.onerror=retryLoad;document.body.appendChild(s)
+ let s=document.createElement('script');s.src="learn.js?v=15";s.onerror=retryLoad;document.body.appendChild(s)
 }
 function retryLoad(){document.querySelector('main').innerHTML='<h2>尚未載入題庫</h2><p>請使用新版 Safari 或 Chrome，確認連線後再試。</p><button onclick="location.reload()">重新載入</button>'}
 boot().catch(retryLoad)
