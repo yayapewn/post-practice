@@ -86,38 +86,140 @@ function planHome(){
 }
 function planPage(){
  const p=phase()[2]
- show(btn('‹ 首頁','home()','minor')+'<h1>櫃台業務 · 讀書安排</h1><p>每次練一小組，今天有空再繼續。'+(p===4?'今天安心應考，憲憲替妳加油。':'')+'</p>'+[
+ show(btn('‹ 首頁','home()','minor')+'<h1>櫃台業務 · 讀書安排</h1><p>優先安排待複習、沒把握和常考弱項，也會挑同考點的新題。每次練一小組就好。'+(p===4?'今天安心應考，憲憲替妳加油。':'')+'</p>'+[
  ['1/2–1/31','打好基礎 · 每天 30 題','先看觀念和法條，再用題目確認自己懂了什麼。','quickRound(10)'],
  ['2/1–2/28','熟悉歷屆 · 每天 50 題','選近年題練手感，留意題幹裡的例外。','historyPage()'],
  ['3/1–3/14','考前總複習 · 每天 20 題','先訂正弱項。有整段時間時，試著完成三節模考。','exam()'],
  ['3/15–3/20','輕鬆回顧 · 每天 10 題','看看收藏和曾經卡住的題目，早點休息。','review()']
  ].map(([date,t,h,f],i)=>item(i===2?'time':'book',(p===i?'目前 · ':'')+date+'<br>'+t,h,f,i)).join('')+btn('調整每日題數','record()','minor')+item('pen','短文練筆','每週挑一題，練習寫出觀點、例子與結尾。','essay(0)')+examInfo(),0)
 }
-function selectRound(n,stage=phase()[2]){
- const count=[Math.round(n*.3),0,0]
- count[1]=Math.floor((n-count[0])/2)+(n-count[0])%2*((D.days[day()]||0)%2)
- count[2]=n-count[0]-count[1]
- const stars=new Set(D.stars)
- const score=j=>{
- const a=log(j),kind=Q[j][6]
- if(a.wrong)return -10
- if(stage>=2&&stage<=4&&stars.has(j)&&!a.n)return -9
- if(a.due<=Date.now())return -8
- if(stage>=2&&stage<=4&&stars.has(j))return -6+Math.min(a.n||0,4)
- return (a.n?6:0)+(stage===1?(kind===6?0:2):stage===0?(kind===6?1:0):0)
+const reserved14=[["6", "閱讀推論", "「她把常見問題印在號碼牌背面。月底統計，詢問次數減少，平均候時卻沒縮短。」依文意，何者有直接證據支持？", "來客人數下滑", "詢問減少未伴隨候時縮短", "承辦人數不足", "印刷費高於效益", "2", "兩項觀察可以並列，不能據此判定原因。人數、成本與人力配置都未提供，不能自行補成結論。"], ["7", "英文文法", "By the time the branch opened yesterday, the courier ___ the documents at the front desk.", "leaves", "has left", "had left", "will leave", "3", "opened 是過去的時間點，文件在開門前就已放好。兩個過去動作中較早完成的動作用 had 加過去分詞，leave 的過去分詞為 left。"], ["7", "英文詞彙", "Please ___ your receipt until the refund appears on your statement.", "retain", "resign", "recruit", "reduce", "1", "until 表示保留到退款入帳為止。retain 是保留，resign 是辭職，recruit 是招募，reduce 是減少，後三者都不符合收據的用途。"], ["0", "管理功能", "主管先訂下等候八分鐘的標準。月底發現實際平均為十一分鐘，便查找瓶頸並調整流程。最後比對與修正屬於哪項管理功能？", "規劃", "組織", "領導", "控制", "4", "標準在事前就訂好了。最後一步把實績與標準比較，找出三分鐘差距再修正，屬控制。若問最初設定目標，才是規劃。"], ["0", "損益兩平", "某服務每筆收 85 元，每筆變動成本 55 元，每月固定成本 54,000 元。收支恰好相抵時，每月應完成幾筆？", "900", "1800", "1200", "2700", "2", "每筆能分攤固定成本的金額是 85 減 55，等於 30 元。54,000 除以 30 得 1,800 筆，驗算總收入和總成本皆為 153,000 元。"], ["1", "確認客戶身分", "有人希望用別名建立金融業務關係，主張只辦小額業務。依金融機構防制洗錢辦法，何者正確？", "主管核准即可", "限額後可匿名", "不得以假名建立關係", "首次交易可用假名", "3", "第 3 條把匿名或假名往來列為禁止事項。交易門檻另有用途，不能拿來免除建立業務關係時的身分確認。", "4:3"], ["2", "郵件分類", "同事整理「函件」清單，列出郵簡、包裹、明信片及小包。依郵政法第 4 條，哪一項應移出清單？", "郵簡", "包裹", "明信片", "小包", "2", "小包雖能裝物品，法定分類仍歸入函件。包裹另列，判題時要按法定名稱區分，不能只看內容物。", "0:4"], ["4", "保險費", "簡易人壽保險的保險人想向要保人追討保險費。依簡易人壽保險法第 12 條，哪種方式受明文禁止？", "提起訴訟請求交付保費", "提供繳費通知", "說明繳費管道", "提醒繳費期限", "1", "第 12 條限制的是以訴訟請求保險費。不要把這項限制擴大為不能通知或催告，保費未繳對契約效力的影響還要另查相關條文。", "2:12"], ["5", "雲端運算", "金融機構租用虛擬主機，自行安裝作業系統、資料庫與應用程式。供應商主要提供哪一層服務？", "SaaS", "PaaS", "BaaS（銀行即服務）", "IaaS", "4", "判斷誰管理作業系統。客戶自己維護系統，只向外租基礎運算資源，符合 IaaS。PaaS 連平台環境也代管，SaaS 則直接使用軟體。"], ["5", "生物辨識", "本人使用人臉驗證，因光線不足而被系統判為他人。此例最直接影響哪一指標？", "錯誤接受率", "交易周轉率", "錯誤拒絕率", "資本適足率", "3", "本人遭拒是錯誤拒絕。冒名者通過才是錯誤接受。先分清受測者身分，再核對系統結果。"], ["6", "閱讀推論", "「好的指引像扶手，需要時伸手就能碰到，卻不替人走路。」這句話最強調何者？", "協助應保留自主性", "標準化可取代判斷", "凡事都應代辦", "熟練後不得求助", "1", "扶手提供支持，走路的仍是使用者。後半句排除全程代辦，前半句也沒有禁止熟練的人求助。"], ["7", "英文文法", "Neither the manager nor the two assistants ___ available at the moment.", "is", "was", "has been", "are", "4", "neither A nor B 連接主詞時，動詞通常與較近的 B 一致。此處是複數 assistants，且 at the moment 表示現在，所以選 are。"], ["7", "英文閱讀", "Notice: Parcels collected after 4 p.m. on Friday will be dispatched on Monday. A parcel is collected at 4:20 p.m. on Friday. What does the notice establish?", "It will arrive on Friday.", "It will be sent on Monday.", "It will arrive on Monday.", "It must be collected again.", "2", "4:20 晚於四點，符合公告條件。dispatch 指寄發，並未保證送達日期，也沒有要求重新收件。"], ["0", "產品生命週期", "某服務連三年使用量為 80、110、112 萬次，市場已趨飽和，企業主要靠差異化維持市占。最符合哪個階段？", "導入期", "成長期", "成熟期", "衰退期", "3", "使用量仍上升，但增量由 30 萬縮至 2 萬。市場飽和與成長放緩共同支持成熟期，不能把成長變慢誤認為銷量下降。"], ["0", "存貨管理", "某據點每個工作日平均使用 42 個紙箱，補貨需 6 個工作日，另留安全存量 36 個。連續盤存下，存貨位置降至多少個應下單？", "216", "252", "288", "324", "3", "前置期間需求為 42 × 6 ＝ 252 個，還要加 36 個安全存量。252 只夠平均需求，216 則誤把安全存量扣掉。"], ["1", "持續審查", "已往來多年的客戶，其身分與背景資訊發生重大變動。依金融機構防制洗錢辦法，應採取何種作法？", "等客戶結清後再審查", "僅新客戶需審查", "一定等到年度定期審查", "將重大變動視為審查時機", "4", "第 5 條的持續審查兼有定期與事件觸發兩種時機。已知重大變動時要檢視既有資料是否足夠，不能一律等到下個固定日期。", "4:5"], ["2", "郵件補償", "快捷郵件遞送延誤，寄件人僅就延誤請求補償。依郵政法第 29 條第 1 項第 3 款，須查明何事？", "內裝物價值超過郵資", "延誤係中華郵政公司過失所致", "收件人已支付郵資", "寄件人已另辦保價", "2", "該款處理限時及快捷郵件的延誤，要查明延誤原因。保價與物品價值涉及別的問題，不能代替過失要件。", "0:29"], ["3", "立法目的", "某份簡報要在「郵政儲金匯兌法第 1 條」下列出一項明文立法目的。哪句最合適？", "鼓勵國民儲蓄並促進資本形成", "制定印花稅率", "統一各銀行的存款利率", "規範快遞車輛路線", "1", "先看規範對象是儲金與匯兌。第 1 條兼顧儲蓄、資本形成、便利與安全，並未授權統一銀行利率，也不處理稅率或運輸路線。", "1:1"], ["5", "開放銀行", "顧客授權記帳服務透過銀行指定介面讀取交易明細，不授權轉帳。此模式最符合何者？", "工作量證明", "現金代收", "封閉式電子票證", "開放銀行 API", "4", "重點在授權範圍與標準介面。讀取資料不代表取得付款權限，區塊鏈共識和票證都無法解釋這種分項授權。"], ["5", "人工智慧", "研究人員用已標記「詐騙」與「正常」的歷史交易訓練模型，預測新交易的類別。屬何種方法？", "非監督式分群", "監督式分類", "資料壓縮", "隨機抽樣", "2", "訓練資料已有正確類別，模型從標記學習。若只有交易特徵，要自行找相似群體，才更接近非監督式分群。"], ["6", "閱讀推論", "「公告寫得愈短，來電卻愈多。原來刪去的那行，正是大家想知道的例外。」作者最可能同意何者？", "例外應一律另行收費", "來電多表示服務更好", "文字精簡仍須保留關鍵條件", "公告應盡量增加字數", "3", "來電增加的原因是漏掉必要條件，不能推出文字愈多愈好。重點是資訊是否完整，以及讀者能否據以判斷。"], ["7", "英文文法", "The clerk suggested ___ a copy of the receipt for future reference.", "keeping", "to keep", "keep", "kept", "1", "suggest 後面直接接動作時可用動名詞 keeping。也能用完整的 that 子句，但此處沒有子句主詞，不能直接接 to keep。"], ["7", "英文詞彙", "The second notice replaces the first one. Which word is closest in meaning to replaces here?", "confirms", "delays", "supersedes", "copies", "3", "supersede 表示新文件取代舊文件。confirm 是確認，delay 是延後，copy 是複製，都沒有舊版被取代的意思。"], ["0", "激勵理論", "主管承諾達成目標就能獲獎。員工相信自己能達標，也渴望獎品，卻不相信主管會兌現。按期望理論，哪項最弱？", "努力帶來績效的期望", "績效帶來報酬的工具性", "報酬對自己的價值", "完成工作所需的技能", "2", "員工相信努力能有成果，且重視獎品。斷在績效與獎勵之間，代表工具性低。把努力、績效、報酬依序連起來即可判斷。"], ["0", "管理功能", "主管把窗口工作分成諮詢、收件與覆核，並明訂各職位可以核准的事項。最直接屬於哪項管理功能？", "控制", "領導", "規劃", "組織", "4", "題幹的動作是分工與授權，兩者都在建立工作結構。規劃著重目標與方案，領導著重激勵，控制則需比較實績與標準。"], ["1", "確認客戶身分", "客戶辦理數筆顯有關聯的臨時性交易，單筆均低於身分確認門檻，合計已達法定門檻。依金融機構防制洗錢辦法第 3 條，如何判斷？", "合計已達門檻，應確認身分", "僅看最大一筆", "必須每筆都達門檻", "等年度結算才合計", "1", "關鍵是交易顯有關聯，這時須考慮合計金額。若只看單筆，會漏掉條文明定的合併判斷條件。", "4:3"], ["2", "郵費與郵票", "中華郵政公司已擬訂新郵票的式樣、圖案及價格。依郵政法第 16 條，報請主管機關層轉後，由何機關核定？", "立法院", "行政院", "考試院", "地方政府", "2", "把擬訂、層轉、核定分開。公司負責擬訂，主管機關負責層轉，最後由行政院核定；題目只問最後一站。", "0:16"], ["2", "郵件補償", "某保價郵件一部毀損，收件人收下剩餘部分並聲明保留求償權。依郵政法第 29 條，何者正確？", "收下即一律放棄權利", "須等全部遺失才可請求", "僅主管機關能請求", "收件人得依該情形行使求償權", "4", "第 2 項另列收件人能行使權利的情形。本例同時具備一部毀損、收受其餘部分及聲明保留，無須把另一款的授權證據也當成必要條件。", "0:29"], ["5", "支付科技", "手機付款時，商店收到替代卡號的代碼，原始卡號未直接交給商店。此設計最符合何種技術？", "代碼化（Tokenization）", "光學辨識", "資料分群", "語音辨識", "1", "代碼化用替代值降低原始卡號在交易環境中的暴露。辨識技術負責讀取或判別資料，分群則找相似樣本，目的都不同。"], ["5", "資訊安全", "某系統原本只用密碼登入。再增加下列哪一項，最明確構成兩種不同類別的驗證因素？", "再輸入一組固定密碼", "回答兒時住址", "以指紋辨識本人", "再輸入自訂提示答案", "3", "密碼、住址與提示答案都屬知識因素。指紋屬生物特徵，和密碼分屬兩類。要看因素種類，不能只數輸入次數。"]].map(([u,name,t,a,b,c,d,key,e,ref],i)=>Q.push([subs[+u],t,[a,b,c,d],key,e,'cold14-'+i,7,ref,name])-1)
+const themes14=[
+ [['損益兩平',/損益兩平|損益平衡|邊際貢獻|固定成本/],['存貨管理',/存貨|安全庫存|訂購量|訂購點/],['產品生命週期',/產品生命|導入期|衰退期|成熟期/],['激勵理論',/激勵|需求層|馬斯洛|期望理論|雙因子|赫茲|增強理論|公平理論/],['管理功能',/規劃|控制|管理功能|管理程序|管理職能/],['策略分析',/SWOT|BCG|波特|競爭策略|五力|市場滲透|金牛/],['生產與品質',/生產|品質|品管|製程|作業管理|排程|PERT/],['財務分析',/財務|報酬率|毛利|折現|資產|現值|負債|股東權益/],['行銷與消費者',/行銷|市場|定價|品牌|顧客|通路|銷售/],['人力資源',/訓練|績效評估|徵選|甄選|人力資源|招募|薪酬|薪資|輪調/],['組織與領導',/組織|領導|授權|溝通|部門|團隊/]],
+ [['持續審查',/持續審查|定期審查/],['確認客戶身分',/確認客戶|實質受益|客戶身分|匿名|代理人/],['紀錄與申報',/紀錄|申報|通報|保存/],['風險與內控',/內控|風險|稽核|內部控制/]],
+ [['郵件補償',/求償|補償/],['郵費與郵票',/郵票|郵費|郵資|資費/],['郵件分類',/函件|郵簡|小包|印刷物|用詞/]],
+ [['立法目的',/立法目的|促進資本形成/],['資金運用',/投資|運用/],['匯兌業務',/匯款|匯票|國內匯兌/]],
+ [['保險費',/保險費|催告|寬限/],['保險給付',/保險金|受益人|理賠/],['契約效力',/契約|停效|復效/]],
+ [['開放銀行',/開放銀行|Open Banking|\bAPI\b/i],['雲端運算',/雲端|IaaS|PaaS|SaaS/i],['生物辨識',/生物辨識|生物特徵|臉部辨識/],['人工智慧',/人工智慧|深度學習|機器學習|神經網路|監督式/],['區塊鏈',/區塊鏈|分散式帳本|比特幣|虛擬通貨/],['資訊安全',/資安|資訊安全|網路安全|驗證|攻擊|惡意/],['支付科技',/支付|行動付款|電子錢包|信用卡/],['投資與借貸',/理財|借貸|募資|投資管理/],['監理科技',/監理|沙盒/],['資料分析',/大數據|資料探勘|巨量資料/]],
+ [['字詞辨析',/字形|成語|字義|讀音|注音|詞義|詞語|錯別字/],['閱讀推論',/文章|作者|主旨|文中|文意|上文|文旨/]],[]]
+function focus14(j){
+ const q=Q[j],[s,t,o,a,e,id,k,ref,p]=q,u=subs.indexOf(s)
+ if(k===7)return p
+ if(u===7){
+ if(k===6)return p[1]<=18?'英文詞彙':p[1]<=25?'英文文法':p[1]<=30?'克漏字':'英文閱讀'
+ return /時態|分詞|動詞|主詞|文法|介系詞|不定詞|關係代名/.test(e+id)?'英文文法':'英文詞彙'
  }
+ if(u===1&&ref==='4:3')return '確認客戶身分'
+ if(u===1&&ref==='4:5')return '持續審查'
+ if(u===2&&ref==='0:29')return '郵件補償'
+ if(u===2&&ref==='0:4')return '郵件分類'
+ if(u===2&&ref==='0:16')return '郵費與郵票'
+ if(u===4&&ref==='2:12')return '保險費'
+ if(u===3&&ref==='1:1')return '立法目的'
+ const rules=themes14[u]
+ const term=rules.find(x=>x[1].test(t+' '+id))||rules.find(x=>x[1].test(o[+a[0]-1]))
+ if(term)return term[0]
+ if(ref&&u>=1&&u<=4)return shortNames[+ref.split(':')[0]]+' §'+ref.split(':')[1]
+ return ['企管綜合','洗防綜合','郵政法綜合','儲匯綜合','簡壽綜合','金融科技綜合','國文綜合'][u]
+}
+const topics14=new Map(),tag14=[]
+for(const j of [...core,...reserved14,...[110,111,112,114].flatMap(y=>[0,1,2].flatMap(i=>sets[y*10+i]))]){
+ if(tag14[j])continue
+ const q=Q[j],name=focus14(j),key=q[0]+' · '+name
+ if(!topics14.has(key))topics14.set(key,{name,s:q[0],list:[],past:[],years:new Set(),id:topics14.size})
+ const a=tag14[j]=topics14.get(key)
+ if(coreSet.has(j))a.list.push(j)
+ if(q[6]===6){a.past.push(j);a.years.add(Math.floor(q[8][0]/10))}
+}
+const allTags14=[...topics14.values()]
+function reportData14(){
+ return allTags14.map(a=>{
+ const list=a.list.concat(reserved14.filter(j=>tag14[j]===a&&D.log[j]))
+ const done=list.filter(j=>log(j).n),miss=list.filter(j=>log(j).wrong||log(j).unsure)
+ return {...a,done,miss,ratio:miss.length/Math.max(1,done.length)}
+ })
+}
+function seenStats14(){
+ let first=0,right=0,repeat=0,again=0
+ for(const j of [...core,...reserved14]){
+ const v=log(j)
+ if(typeof v.first14==='boolean'){first++;if(v.first14)right++}
+ repeat+=v.again14||0;again+=v.againOK14||0
+ }
+ const fmt=(n,k)=>n?Math.round(100*k/n)+'% · '+k+'/'+n:'尚無紀錄'
+ return '<div class="card"><div class="row"><b>首次作答</b><span>'+fmt(first,right)+'</span></div><div class="row"><b>重練</b><span>'+fmt(repeat,again)+'</span></div><small>僅統計改版後的櫃台練習與專屬題。舊題已有紀錄時，新作答歸入重練。未答與不計分試答不計入。</small></div>'
+}
+function insights14(hot=false){
+ const rows=reportData14().filter(t=>hot?t.list.length&&t.past.length&&!t.name.endsWith('綜合'):t.miss.length)
+ rows.sort((a,b)=>hot?b.years.size-a.years.size||b.past.length-a.past.length:b.miss.length-a.miss.length||b.ratio-a.ratio)
+ show(btn('‹ 總複習','review()','minor')+'<h1>考點分析</h1><div class="wrap">'+btn('需要加強','insights14()','pill '+(!hot?'active':''))+btn('歷屆高頻','insights14(true)','pill '+(hot?'active':''))+'</div>'+
+ (hot?'<p class="muted examHint">統計已收錄的 110、111、112、114 年 12 份卷。每題依題幹、法條或題型推定一個考點，依出現年數、題數排序，可展開核對。僅列有對應練習的細項，分類可能有誤。</p>':seenStats14()+'<p class="muted">優先列出答錯、漏答或標記沒把握的題目。再練時答對且沒有標記，就會移出清單。</p>')+
+ (rows.map(t=>'<details class="card group13"><summary>'+esc(t.name)+'<small>'+t.s+' · '+(hot?[...t.years].sort().join('、')+' 年 · '+t.past.length+' 題':'需回顧 '+t.miss.length+' 題 · 作答正確率 '+rate(t.done))+'</small></summary>'+btn('練這個考點','topicRound14('+t.id+','+hot+')','outline')+(hot?'<small>'+t.past.map(j=>Math.floor(Q[j][8][0]/10)+' 年第 '+Q[j][8][1]+' 題').join('、')+'</small>':'')+'</details>').join('')||'<p class="card">目前沒有待加強題目。練習時碰到猶豫的選項，可以先點「沒把握」。</p>'),3)
+}
+function topicRound14(i,hot){
+ const t=reportData14()[i]
+ const l=[...new Set([...(hot?[]:t.miss),...pick(t.list,5)])].slice(0,5)
+ start(l,l.length,0,t.name,true)
+}
+function adaptive14(n,stage){
+ const today=day(),data=reportData14(),stars=new Set(D.stars),now=Date.now()
+ const count=[Math.round(n*.3),Math.floor((n-Math.round(n*.3))/2),0]
+ count[2]=n-count[0]-count[1]
+ if((D.days[day()]||0)%2)[count[1],count[2]]=[count[2],count[1]]
  return shuffle(pools.flatMap((l,i)=>{
- const rank=new Map(l.map(j=>[j,score(j)]))
- const ranked=shuffle(l).sort((a,b)=>rank.get(a)-rank.get(b))
- const chosen=[],seen=new Set()
- for(const j of ranked){
- if(chosen.length===count[i])break
- if(seen.has(Q[j][5]))continue
- chosen.push(j);seen.add(Q[j][5])
+ const chosen=[],groupsUsed=new Set(),tags=new Set()
+ const rank=j=>{
+ const v=log(j),t=data[tag14[j].id]
+ return (v.wrong?75:v.unsure?65:v.due<=now?50:!v.n?21:0)+(t.miss.length?Math.min(20,6+t.miss.length*3):0)+
+ (t.name.endsWith('綜合')?0:t.years.size*2)+((stage===1&&Q[j][6]===6)||(stage===0&&Q[j][6]<3)?6:0)+(stage>=2&&stars.has(j)?12:0)-(v.last14===today?45:0)
+ }
+ const scores=new Map(l.map(j=>[j,rank(j)]))
+ const ranked=shuffle(l).sort((a,b)=>scores.get(b)-scores.get(a))
+ function add(j){if(j==null)return;chosen.push(j);tags.add(tag14[j]);groupsUsed.add(Q[j][5])}
+ if(count[i]>1)add(ranked.find(j=>!D.log[j]&&data[tag14[j].id].miss.length)??ranked.find(j=>!D.log[j]))
+ for(const unique of [true,false])for(const j of ranked){
+ if(chosen.length>=count[i])break
+ if(groupsUsed.has(Q[j][5])||unique&&tags.has(tag14[j]))continue
+ add(j)
  }
  return chosen
  }))
 }
+function confidence14(b){
+ b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))
+ b.textContent=b.getAttribute('aria-pressed')==='true'?'✓ 沒把握，排入複習':'沒把握'
+}
+function capture14(j){
+ const flag=$('#unsure14')
+ if(flag)D.pending14={j,value:flag.getAttribute('aria-pressed')==='true'}
+}
+function freshSets14(){
+ return [0,1,2].map(i=>reserved14.slice(i*10,i*10+10)).filter(l=>l.every(j=>!D.log[j]&&!D.stars.includes(j)))
+}
+function fresh14(){
+ if(D.r?.end)return play()
+ const l=freshSets14()[0]
+ if(l)start(l,10,12,'陌生題小考',true)
+ else exam()
+}
+function coldScore14(){
+ const used=reserved14.filter(j=>D.log[j]),right=used.filter(j=>log(j).first14===true)
+ if(!used.length)return ''
+ return '<div class="card"><b>陌生題 · 首次交卷</b><p>'+right.length+' / '+used.length+' 題答對</p><small>含漏答，重練不改變這個成績。專屬小考不併入三節模考。</small></div>'
+}
+function freshCard14(){
+ const left=freshSets14().length
+ return D.r?.end?'':left?item('target','陌生題小考','10 題 · 12 分鐘 · 尚有 '+left+' 回','fresh14()',2):'<p class="card">三回陌生題都練過了。可以到紀錄看解析，或從總複習訂正。</p>'
+}
+function order14(j,i,onPick,r=D.r){
+ if(onPick!=='answer'||r?.end||Q[j][6]>2||![1,2,3].includes(r?.rotate14))return [0,1,2,3]
+ const q=Q[j]
+ if(/以上|上述|下列皆|前兩者|皆是|皆非|[①②③④]|選項\s*[ABCD甲乙丙丁]|\b[A-D][、.．)]/.test([q[1],...q[2],q[4]].join(' ')))return [0,1,2,3]
+ const shift=(r.rotate14+i)%3+1
+ return [0,1,2,3].map(k=>(k+shift)%4)
+}
+
+function selectRound(n,stage=phase()[2]){return adaptive14(n,stage)}
 function quickRound(n){start(selectRound(n),n,0,'今日練習',true)}
 function recap(n=15){
  const weak=recommendations().weak
@@ -146,11 +248,11 @@ function show(h,p=-1,top=true){
  if(top)scrollTo(0,0)
 }
 function go(i){[home,bank,historyPage,review,record][i]()}
-const ids=s=>practice.filter(i=>Q[i][0]==s),log=i=>D.log[i]||{},wrong=()=>Object.keys(D.log).filter(i=>coreSet.has(+i)&&log(i).wrong).map(Number),due=()=>core.filter(i=>log(i).due<=Date.now()),rate=l=>{let n=l.reduce((a,i)=>a+(log(i).n||0),0);return n?Math.round(l.reduce((a,i)=>a+(log(i).ok||0),0)*100/n)+'%':'—'}
+const ids=s=>practice.filter(i=>Q[i][0]==s),log=i=>D.log[i]||{},wrong=()=>Object.keys(D.log).filter(i=>(coreSet.has(+i)||reserved14.includes(+i))&&log(i).wrong).map(Number),due=()=>[...core,...reserved14].filter(i=>log(i).due<=Date.now()),rate=l=>{let n=l.reduce((a,i)=>a+(log(i).n||0),0);return n?Math.round(l.reduce((a,i)=>a+(log(i).ok||0),0)*100/n)+'%':'—'}
 Object.assign(paths,{lamp:'M9 18h6m-5 3h4M8 15c0-3-3-3-3-7a7 7 0 1 1 14 0c0 4-3 4-3 7',target:'M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 9-9m-1 5h-4V4',check:'M5 12l4 4L20 5',next:'M4 12h16m-6-6 6 6-6 6',close:'M6 6l12 12M6 18 18 6'})
 function recommendations(){
  let missed=wrong().sort((a,b)=>((log(b).n-log(b).ok)-(log(a).n-log(a).ok))||log(b).due-log(a).due)
- let queue=[...new Set([...missed,...due().sort((a,b)=>log(a).due-log(b).due)])]
+ let queue=[...new Set([...missed,...[...core,...reserved14].filter(j=>log(j).unsure),...due().sort((a,b)=>log(a).due-log(b).due)])]
  let weak=subs.map((s,i)=>{let l=core.filter(j=>Q[j][0]===s&&log(j).n),n=l.reduce((u,j)=>u+log(j).n,0),ok=l.reduce((u,j)=>u+log(j).ok,0);return {s,i,n,score:ok/n}}).filter(x=>x.n>=5).sort((a,b)=>a.score-b.score)
  return {missed,queue,weak:weak[0]}
 }
@@ -779,10 +881,11 @@ function home(){
  <div class="grid shortcuts">${[['star','我的收藏',starredIds().length+' 題','collection()'],['redo','總複習',wrong().length+' 題錯題','review()'],['paper','歷屆試題','依年份選題','historyPage()'],['book','分科練習','三大考科','bank()'],['time','模擬考試','三節加權','exam()'],['pen','短文練習','動筆寫一篇','essay(0)']].map(([ic,t,u,f],i)=>btn('<span class="tile c'+[1,3,0,2,2,0][i]+'">'+icon(ic)+'</span><span>'+t+'<small>'+u+'</small></span>',f,'shortcut')).join('')}</div>
  <div class="row footlinks">${btn('法條速查','lawPage()','minor')}${btn('操作教學','tutorial()','minor')}</div><footer class="made">憲憲為瑜瑜做的練習平台 <span>♡</span><small>2027 郵局內勤 · 照片與進度保存在此瀏覽器</small></footer>`,0)
 }
+function smartLinks14(){return '<div class="bar links14">'+btn('我的弱點','insights14()','outline')+btn('歷屆高頻','insights14(true)','outline')+'</div>'}
 function review(){
- let {missed,queue,weak}=recommendations(),later=queue.filter(i=>!log(i).wrong)
+ let {missed,queue,weak}=recommendations(),unsure=queue.filter(i=>log(i).unsure),later=queue.filter(i=>!log(i).wrong&&!log(i).unsure)
  let row=(ic,name,arr,i)=>item(ic,name,arr.length?arr.length+' 題 · 每輪最多 20 題':'尚無題目',arr.length?'start(['+arr.slice(0,20)+'],'+Math.min(arr.length,20)+',0,\''+name+'\',true)':'void 0',i).replace('<button ',arr.length?'<button ':'<button disabled ')
- show('<h1>考前總複習</h1>'+btn('開始總複習 · 15 題','recap()')+'<p class="muted examHint">依序挑選錯題、到期題、收藏與弱項，不足時搭配三科練習。舊制與跨考題可到歷屆或收藏查看。</p>'+row('redo','錯題重練',missed,3)+row('time','間隔複習',later,2)+item('star','我的收藏',starredIds().length+' 題 · 查看清單','collection()',1)+(weak&&weak.score<1?'<h2>可以再看看的科目</h2>'+item('target',weak.s+' · 練 5 題','已答 '+weak.n+' 次，正確率 '+Math.round(weak.score*100)+'%','trainWeak()'):weak?'<p class="muted">目前已練滿 5 次的科目都全對，可以挑戰歷屆題。</p>':'<p class="muted">同一科累計作答 5 次後，這裡會推薦加強科目。</p>')+'<details class="card"><summary>怎麼安排複習？</summary>答錯的題目會先放進錯題，累計錯得越多越優先。答對後，依連續答對次數，間隔 1、3、7、14、30 天再複習。</details>',3)
+ show('<h1>考前總複習</h1>'+smartLinks14()+btn('開始總複習 · 15 題','recap()')+'<p class="muted examHint">錯題、沒把握和到期題優先，再配合收藏與個人弱項。</p>'+(unsure.length?row('lamp','沒把握再練',unsure,1):'')+row('redo','錯題重練',missed,3)+row('time','間隔複習',later,2)+item('star','我的收藏',starredIds().length+' 題 · 查看清單','collection()',1)+(weak&&weak.score<1?'<h2>可以再看看的科目</h2>'+item('target',weak.s+' · 練 5 題','已答 '+weak.n+' 次，正確率 '+Math.round(weak.score*100)+'%','trainWeak()'):weak?'<p class="muted">目前已練滿 5 次的科目都全對，可以挑戰歷屆題。</p>':'<p class="muted">同一科累計作答 5 次後，這裡會推薦加強科目。</p>')+'<details class="card"><summary>怎麼安排複習？</summary>答錯的題目會先放進錯題，累計錯得越多越優先。答對後，依連續答對次數，間隔 1、3、7、14、30 天再複習。</details>',3)
 }
 
 function bank(){
@@ -799,9 +902,13 @@ function start(l,n,min=0,title='隨機練習',ordered=false){
  if(!l.length)return
  if(D.r?.end){alert('目前有計時中的考試，請先完成交卷。');return play()}
  if(D.r&&!confirm('另開練習會結束未完成的一輪。已計分的紀錄會保留，是否繼續？'))return
- D.r={l:ordered?[...l]:pick(l,n),title,i:0,a:{},end:min?Date.now()+min*60000:0};save();play()
+ D.r={rotate14:1+Math.floor(Math.random()*3),l:ordered?[...l]:pick(l,n),title,i:0,a:{},end:min?Date.now()+min*60000:0};save();play()
 }
-function mark(i,ok){let v=log(i);previousMiss=!!v.wrong;v.n=(v.n||0)+1;v.ok=(v.ok||0)+Number(ok);v.wrong=!ok;v.step=ok?Math.min(5,(v.step||0)+1):0;v.due=Date.now()+[0,1,3,7,14,30][v.step]*86400000;D.log[i]=v;D.days[day()]=(D.days[day()]||0)+1}
+function mark(i,ok){let v=log(i);
+ if(!D.log[i])v.first14=ok
+ else{v.again14=(v.again14||0)+1;v.againOK14=(v.againOK14||0)+Number(ok)}
+ v.last14=day();v.unsure=D.pending14?.j===i&&D.pending14.value===true;D.pending14=null
+ previousMiss=!!v.wrong;v.n=(v.n||0)+1;v.ok=(v.ok||0)+Number(ok);v.wrong=!ok;v.step=ok&&!v.unsure?Math.min(5,(v.step||0)+1):0;v.due=Date.now()+(ok&&v.unsure?1:[0,1,3,7,14,30][v.step])*86400000;D.log[i]=v;D.days[day()]=(D.days[day()]||0)+1}
 const order13=[2,0,1]
 function examInfo(){
  return '<details class="card"><summary>116 年櫃台業務 · 考試說明</summary>筆試日期 2027/3/21，每節 60 分鐘。'+order13.map(i=>'<p>'+tracks[i].slot+'　'+tracks[i].t+' '+tracks[i].w+'%</p>').join('')+'<p>依 116 年簡章第 11、18–19、24、29–30 頁。題量與單題配分參考 114 年試卷，實際依當天試卷為準。本站不含身分加分與口試。</p>'+ext('https://svc.tabf.org.tw/116post02','甄試專區')+'　'+ext('https://byone.tkb.com.tw/file/examList/20261231150020287155.pdf','簡章副本')+'</details>'
@@ -821,9 +928,9 @@ function exam(){
  const active=D.r?.end
  show('<h1>櫃台模擬考</h1>'+seriesCard()+(active?btn('繼續計時作答','play()'):(!D.series||D.series.done.length===3?btn('開始三節模考','beginExam(2,true)'):''))+
  '<p class="muted examHint">各節獨立計時 60 分鐘，交卷後可休息。離開頁面仍會倒數。點開始即計時。</p>'+
- '<h2>單科練習</h2>'+order13.map((i,k)=>item(['pen','chart','book'][i],tracks[i].t+' · '+tracks[i].w+'%',['35 題＋短文 1 篇','企管 30 題、洗防 20 題','郵政三法、金融科技各 30 題'][i],'beginExam('+i+',false)',k)).join('')+
+ freshCard14()+'<h2>單科練習</h2>'+order13.map((i,k)=>item(['pen','chart','book'][i],tracks[i].t+' · '+tracks[i].w+'%',['35 題＋短文 1 篇','企管 30 題、洗防 20 題','郵政三法、金融科技各 30 題'][i],'beginExam('+i+',false)',k)).join('')+
  item('time','20 分鐘小考','三科混合 20 題 · 每題等分',"start(selectRound(20),20,20,'綜合小考',true)")+
- '<p class="muted">選擇題取自近年歷屆，部分閱讀材料改寫。法規以 114 年試題為主，依原卷答案批改，可能重複出現。短文為自編題。</p>'+examInfo(),1)
+ '<p class="muted">陌生題為專屬自編題，平日不出題。三節模考選擇題取自近年歷屆，部分閱讀材料改寫。法規以 114 年試題為主，依原卷答案批改，可能重複出現。短文為自編題。</p>'+examInfo(),1)
 }
 function beginExam(i,full){
  if(D.r?.end)return play()
@@ -961,15 +1068,15 @@ function drawQuestion({j,i,n,label,v,end,back,onPick,after,sheet='',sample=false
  const q=Q[j],[s,t,o,a]=q,done=v&&!end,starred=D.stars.includes(j)
  let src=source(q),warning=/不正確|錯誤|不符合|何者非|何者為非|不包括|不包含|不屬|不是|有誤|\bNOT\b|\bEXCEPT\b/g
  const directions=label==='我的收藏'&&sample?'<p class="tip">自由試答 · 不計分</p>':sample?'<p class="tip">'+(demo?(done?'看完解析，試著說出判斷關鍵。':'先看提示，再選一個答案。答完可以收藏，方便日後複習。'):'遮住解析，憑記憶再選一次。')+' 這次不計分。</p>':''
- let order=[0,1,2,3]
- let choices=order.map(k=>'<button class="choice '+(done?a.includes(k+1)?'good':v==k+1?'bad':'':v==k+1?'pick':'')+'" onclick="'+onPick+'('+(k+1)+')" '+(done?'disabled':'')+(end?' aria-pressed="'+(v==k+1)+'"':'')+'><b>'+abc[k]+'</b><span>'+esc(o[k])+'</span></button>').join('')
- let lesson=done?teach(j,v):''
+ let order=order14(j,i,onPick)
+ let choices=order.map((k,pos)=>'<button class="choice '+(done?a.includes(k+1)?'good':v==k+1?'bad':'':v==k+1?'pick':'')+'" onclick="'+onPick+'('+(k+1)+')" '+(done?'disabled':'')+(end?' aria-pressed="'+(v==k+1)+'"':'')+'><b>'+abc[pos]+'</b><span>'+esc(o[k])+'</span></button>').join('')
+ let lesson=done?teach(j,v,order):''
  let action=done&&!sample?conceptTask(j)+btn(icon('redo')+' 遮住答案再試','openPreview('+j+')','retryBtn'):''
  show(`<div class="row qtop">${btn('‹ '+(sample?'返回':back==='historyPage()'?'歷屆':'暫離'),back,'minor')}<b id="time">${esc(label)}</b><button class="minor" aria-pressed="${starred}" onclick="remember(${j},this)">${starred?'★ 已收藏':'☆ 收藏'}</button></div>
  <div class="row qmeta"><small>${src}</small><b>${i+1} / ${n}</b></div>${meter(i+1,n)}
  ${directions}${contextHtml(q)}<p class="stem">${end?esc(t):esc(t).replace(warning,'<mark>$&</mark>')}</p>
- ${!end&&!done?guide(j,demo):''}<div class="answers">${choices}</div>
- ${lesson}${action}${sheet}
+ ${!end&&!done?'<div class="row help14">'+guide(j,demo)+(!sample?'<button class="minor" id="unsure14" aria-pressed="false" onclick="confidence14(this)">沒把握</button>':'')+'</div>':''}<div class="answers">${choices}</div>
+ ${lesson}${done&&!sample&&log(j).unsure?'<p class="tip">已放入「總複習 → 沒把握再練」。</p>':''}${action}${sheet}
  <div class="bar dock">${after}</div>`)
  if(end)clock(end,()=>finish(false))
 }
@@ -1022,7 +1129,7 @@ function jump(i){D.r.i=i;save();play()}
 function answer(v){
  let r=D.r;if(!r||r.end&&Date.now()>=r.end)return finish(false)
  if(!r.end&&r.a[r.i])return
- r.a[r.i]=v;let j=r.l[r.i];if(!r.end)mark(j,Q[j][3].includes(v));save();play();if(!r.end)showNote(j,v);readWhy()
+ r.a[r.i]=v;let j=r.l[r.i];if(!r.end){capture14(j);mark(j,Q[j][3].includes(v))}save();play();if(!r.end)showNote(j,v);readWhy()
 }
 function finish(ask){
  let r=D.r;if(!r)return
@@ -1037,13 +1144,17 @@ function finish(ask){
 }
 function result(k){
  if(D.runs[k].part!=null)return sectionResult(k)
+ if(D.runs[k].l.every(j=>Q[j][6]===7)){
+ const r=D.runs[k]
+ return show('<h1>'+esc(r.title)+'</h1>'+stats([[r.l.length,'題數'],[r.good,'答對'],[r.l.length-Object.keys(r.a).length,'未答']])+coldScore14()+(r.good<r.l.length?btn('訂正錯題與漏答','retry('+k+')'):'')+btn('回模擬考','exam()','minor')+'<h2>逐題解析</h2>'+answerReview(r),4)
+ }
  let r=D.runs[k],l=r.l,bad=l.filter((j,i)=>!Q[j][3].includes(r.a[i]))
- show('<h1>'+esc(r.title)+' · 結果</h1>'+stats([[l.length,'總題數'],[r.good,'答對'],[Math.round(r.good*100/l.length)+'%','正確率']])+signoff(l.length,r.good)+(bad.length?btn('重練錯題 '+bad.length+' 題','retry('+k+')'):'')+'<div class="row"><h2>逐題回顧</h2>'+btn('下一組建議','home()','minor')+'</div>'+l.map((j,i)=>{let [s,t,o,a,e]=Q[j],v=r.a[i];return `<details class="card" ${!a.includes(v)?'open':''}><summary>${i+1}. ${a.includes(v)?'✓':'✗'}　${s}　${esc(t)}</summary><p>你的答案　${v?abc[v-1]+' '+esc(o[v-1]):'未作答'}</p>${teach(j,v).replace('id="why"','')}</details>`}).join(''),4)
+ show('<h1>'+esc(r.title)+' · 結果</h1>'+stats([[l.length,'總題數'],[r.good,'答對'],[Math.round(r.good*100/l.length)+'%','正確率']])+signoff(l.length,r.good)+(bad.length?btn('重練錯題 '+bad.length+' 題','retry('+k+')'):'')+'<div class="row"><h2>逐題回顧</h2>'+btn('下一組建議','home()','minor')+'</div>'+l.map((j,i)=>{let [s,t,o,a,e]=Q[j],v=r.a[i],ord=order14(j,i,'answer',r);return `<details class="card" ${!a.includes(v)?'open':''}><summary>${i+1}. ${a.includes(v)?'✓':'✗'}　${s}　${esc(t)}</summary><p>你的答案　${v?abc[ord.indexOf(v-1)]+' '+esc(o[v-1]):'未作答'}</p>${teach(j,v,ord).replace('id="why"','')}</details>`}).join(''),4)
 }
 function retry(k){let r=D.runs[k];start(r.l.filter((j,i)=>!Q[j][3].includes(r.a[i])),999,0,'訂正練習')}
 
 function record(){
- show('<h1>練習紀錄</h1>'+stats([[Object.keys(D.days).length,'練習天數'],[Object.values(D.days).reduce((a,b)=>a+b,0),'累計作答'],[rate(core),'櫃台答對率']])+trackStats()+(D.priorSeries||[]).map((s,i)=>item('chart',esc(s.date)+' 模考',total13(s),'report13('+i+')')).join('')+'<details class="card"><summary>最近 30 輪</summary>'+D.runs.map((r,i)=>item('chart',esc(r.title),esc(r.day)+' · 答對 '+r.good+'/'+r.l.length,'result('+i+')')).join('')+'</details><h2>每日小心願</h2><p class="muted">今天已練 '+(D.days[day()]||0)+' 題。這裡可以調整自己喜歡的步調。</p><div class="wrap">'+btn('依階段','D.personalGoal=false;save();record()','pill '+(!D.personalGoal?'active':''))+[5,10,20,30,50].map(n=>btn(n+' 題','D.personalGoal=true;D.goal='+n+';save();record()','pill '+(D.personalGoal&&D.goal==n?'active':''))).join('')+'</div><details class="card"><summary>備份與還原</summary><p class="muted">使用同一瀏覽器會共用紀錄。清除資料前請備份。備份含作文和作答紀錄，不含試卷 PDF。</p>'+btn('匯出備份','backup()','outline')+'<p>還原本站備份</p><input type="file" accept=".json" onchange="restore(this.files[0])"></details><div class="note">自編題依一般考點設計，非命中保證。正式考科、配分與修法請以當期簡章和現行法規為準。</div>'+links,4)
+ show('<h1>練習紀錄</h1>'+stats([[Object.keys(D.days).length,'練習天數'],[Object.values(D.days).reduce((a,b)=>a+b,0),'累計作答'],[rate(core),'櫃台答對率']])+seenStats14()+coldScore14()+smartLinks14()+trackStats()+(D.priorSeries||[]).map((s,i)=>item('chart',esc(s.date)+' 模考',total13(s),'report13('+i+')')).join('')+'<details class="card"><summary>最近 30 輪</summary>'+D.runs.map((r,i)=>item('chart',esc(r.title),esc(r.day)+' · 答對 '+r.good+'/'+r.l.length,'result('+i+')')).join('')+'</details><h2>每日小心願</h2><p class="muted">今天已練 '+(D.days[day()]||0)+' 題。這裡可以調整自己喜歡的步調。</p><div class="wrap">'+btn('依階段','D.personalGoal=false;save();record()','pill '+(!D.personalGoal?'active':''))+[5,10,20,30,50].map(n=>btn(n+' 題','D.personalGoal=true;D.goal='+n+';save();record()','pill '+(D.personalGoal&&D.goal==n?'active':''))).join('')+'</div><details class="card"><summary>備份與還原</summary><p class="muted">使用同一瀏覽器會共用紀錄。清除資料前請備份。備份含作文和作答紀錄，不含試卷 PDF。</p>'+btn('匯出備份','backup()','outline')+'<p>還原本站備份</p><input type="file" accept=".json" onchange="restore(this.files[0])"></details><div class="note">自編題依一般考點設計，非命中保證。正式考科、配分與修法請以當期簡章和現行法規為準。</div>'+links,4)
 }
 const links='<p><a href="https://www.post.gov.tw/" target="_blank" rel="noopener">中華郵政</a>　<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a></p>'
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({postal:1,D})],{type:'application/json'}));a.download='postal-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
@@ -1096,7 +1207,7 @@ function contextHtml(q){
 }
 function choose(j){
  if(P[idx])return
- P[idx]=j;mark(sets[pk][idx-1],papers[pk][2][idx][0].includes(j));save();paper(idx);showNote(sets[pk][idx-1],j);readWhy()
+ capture14(sets[pk][idx-1]);P[idx]=j;mark(sets[pk][idx-1],papers[pk][2][idx][0].includes(j));save();paper(idx);showNote(sets[pk][idx-1],j);readWhy()
 }
 
 function readWhy(){let w=$('#why');if(w)w.scrollIntoView({block:'start'})}
@@ -1112,6 +1223,8 @@ function hint(k,i){
 const specialControl='題幹已經形成計畫，接著檢驗成果並修正，屬控制。例：目標 5 分鐘、實際 8 分鐘，超標 3 分鐘，調整排班再驗證。規劃是事前訂目標，組織是分配職責，領導則是激勵團隊。'
 const names={'台':'台電 114','聯':'國營聯招 113'}
 function source(q){
+ if(q[6]===7)return q[0]+' · 專屬模擬題'
+
  if(q[6]===6)return (inCounter(Q.indexOf(q))?'':'補充 · ')+yearName(Math.floor(q[8][0]/10))+' · '+q[0]+' 第 '+q[8][1]+' 題'
 
  if(q[8]==='calc')return '企業管理 · 計算變式'
@@ -1222,10 +1335,17 @@ function feedback(q,v,points,extra){
  return '<section id="why" class="card feedback '+(ok?'good':'bad')+'" role="status"><div class="row"><b>'+title+'</b><small>'+(kind===6?'當年答案':'正解')+' '+keys.join('、')+'</small></div>'+correct+(why?'<h3>怎麼判斷</h3>'+why:'')+compare+extra+'</section>'
 }
 
-function teach(j,v){
+function teach(j,v,order=[0,1,2,3]){
+ if(Q[j][6]===7)return feedback(Q[j],v,[Q[j][4]],lawCard(Q[j][7],false))
+
  if(Q[j][6]===6)return course(Q[j],v)
 
- let q=Q[j],[s,t,o,a,e,g,type,ref,extra]=q,rows=groups[g],yes=v==a,k=g.slice(s.length),why=e,more=''
+ let q=Q[j]
+ if(order[0]!==0){
+ const orig=q;q=[...orig];q[2]=order.map(k=>orig[2][k]);q[3]=String(order.indexOf(+orig[3]-1)+1)
+ if(v)v=order.indexOf(v-1)+1
+ }
+ let [s,t,o,a,e,g,type,ref,extra]=q,rows=groups[g],yes=v==a,k=g.slice(s.length),why=e,more=''
  if(rows){
  let r=rows.find(x=>x[0]===k)
  if(r&&type!==2)why=r[0]+'的判斷重點是「'+r[1]+'」。\n'+(s==='英文'?'完整例句':'實際例子')+'　'+r[2].replace('___',r[0])
