@@ -60,8 +60,8 @@ for(let [k,l] of Object.entries(decks)){
 quizIds.push(...Object.values(sets).flat())
 const tracks=[
  {t:'國文及英文',units:[6,7],w:30,desc:'閱讀、英文、短文寫作',slot:'14:35–15:35'},
- {t:'企管與洗錢防制',units:[0,1],w:35,desc:'企業管理大意、洗錢防制法大意',slot:'16:10–17:10'},
- {t:'郵政三法與金融科技',units:[2,3,4,5],w:35,desc:'郵政法、郵政儲金匯兌法、簡易人壽保險法、金融科技知識',slot:'13:00–14:00'}
+ {t:'企業管理及洗錢防制',units:[0,1],w:35,desc:'企業管理大意、洗錢防制法大意',slot:'16:10–17:10'},
+ {t:'郵政三法及金融科技',units:[2,3,4,5],w:35,desc:'郵政法、郵政儲金匯兌法、簡易人壽保險法、金融科技知識',slot:'13:00–14:00'}
 ]
 const trackOf=j=>tracks.findIndex(t=>t.units.includes(subs.indexOf(Q[j][0])))
 function inCounter(j){
@@ -80,9 +80,8 @@ function phase(date=day()){
  return date<'2027-02-01'?['打好基礎',30,0]:date<'2027-03-01'?['熟悉歷屆',50,1]:date<'2027-03-15'?['考前總複習',20,2]:date<'2027-03-21'?['輕鬆回顧',10,3]:date==='2027-03-21'?['瑜瑜，今天安心應考',0,4]:['自由練習',10,5]
 }
 function planHome(){
- const [label,count,p]=phase(),n=D.days[day()]||0,goal=D.personalGoal?D.goal:count
- const hint=p===4?'深呼吸，帶著平常的節奏出發。':n>=goal?'今天練了 '+n+' 題，辛苦了 ♡':label+' · 已練 '+n+' 題，建議 '+goal+' 題'
- return '<div class="row"><h2>'+ (p===4?label:'今日練習')+'</h2>'+btn('讀書安排 ›','planPage()','minor')+'</div><small>'+hint+'</small><div class="sizes">'+[5,10,20].map(x=>btn(x+' 題','quickRound('+x+')',x===10?'primary':'outline')).join('')+'</div>'
+ const n=D.days[day()]||0
+ return '<div class="row"><h2>今日練習</h2><small>今天已練 '+n+' 題</small></div><div class="sizes">'+[5,10,20].map(x=>btn(x+' 題','quickRound('+x+')',x===10?'primary':'outline')).join('')+'</div><small>選題數就開始，三科自動搭配。</small>'
 }
 function planPage(){
  const p=phase()[2]
@@ -1765,13 +1764,55 @@ function order14(j,i,onPick,r=D.r){
 }
 
 function selectRound(n,stage=phase()[2]){return adaptive14(n,stage)}
-function quickRound(n){start(selectRound(n),n,0,'今日練習',true)}
+function quickRound(n){practice24(n)}
 function recap(n=15){
  const weak=recommendations().weak
  const weakList=weak?pick(core.filter(j=>Q[j][0]===weak.s),4):[]
  const list=[...new Set([...recommendations().queue.slice(0,7),...starredIds().filter(j=>coreSet.has(j)).slice(0,4),...weakList,...selectRound(n,2)])].slice(0,n)
  start(list,n,0,'考前總複習',true)
 }
+
+const bank24=[...new Set(quizIds)].filter(j=>Q[j]&&trackOf(j)>=0&&Q[j][2].length===4&&/^[1-4]+$/.test(Q[j][3])&&!reserved14.includes(j))
+const pools24=tracks.map((_,i)=>bank24.filter(j=>trackOf(j)===i))
+const all24=[...bank24,...reserved14]
+const topic24=j=>tag14[j]?.name||focus14(j)
+const titles24=['國文及英文','企業管理及洗錢防制','郵政三法及金融科技']
+function pending24(j){const v=log(j);return !!(v.wrong||v.unsure||v.n&&v.due<=Date.now())}
+function queue24(list=all24){return list.filter(pending24).sort((a,b)=>Number(!!log(b).wrong)-Number(!!log(a).wrong)||Number(!!log(b).unsure)-Number(!!log(a).unsure)||log(a).due-log(b).due)}
+function choose24(l,n){
+ const weak=new Map(),used=new Set(),out=[],now=Date.now(),today=day()
+ for(const j of l)if(log(j).wrong||log(j).unsure){const k=Q[j][0]+'|'+topic24(j);weak.set(k,(weak.get(k)||0)+1)}
+ const score=j=>{const v=log(j),q=Q[j],k=q[0]+'|'+topic24(j)
+ return (v.wrong?100:v.unsure?85:v.n&&v.due<=now?65:!v.n?25:0)+(coreSet.has(j)?18:0)+(q[6]===6&&coreSet.has(j)?5:0)+(weak.has(k)?Math.min(18,weak.get(k)*4):0)-(v.last14===today?90:0)}
+ const scores=new Map(l.map(j=>[j,score(j)])),ranked=shuffle(l).sort((a,b)=>scores.get(b)-scores.get(a))
+ function add(j){if(j==null||out.includes(j))return;out.push(j);used.add(Q[j][5])}
+ // Let related questions enter ordinary practice, while keeping current-scope questions dominant.
+ const pending=ranked.filter(j=>pending24(j)&&log(j).last14!==today)
+ for(const j of pending.slice(0,Math.ceil(n*.35)))add(j)
+ const extra=ranked.filter(j=>!coreSet.has(j)&&![1,2,3,4].includes(subs.indexOf(Q[j][0]))&&!log(j).n)
+ const extraCount=Math.floor(n*.2+Math.random())
+ for(const j of extra){if(out.length>=n||out.filter(x=>!coreSet.has(x)).length>=extraCount)break;if(!used.has(Q[j][5]))add(j)}
+ for(const j of ranked){if(out.length>=n)break;if(!used.has(Q[j][5]))add(j)}
+ for(const j of ranked){if(out.length>=n)break;add(j)}
+ return out
+}
+function select24(n,i=null){
+ if(i!==null){
+ const units=tracks[i].units,weights=i===0?[.45,.55]:i===1?[.6,.4]:[.17,.17,.16,.5]
+ let cumulative=0,assigned=0,offset=Math.random()
+ const counts=weights.map((w,k)=>{cumulative+=w;const total=k===weights.length-1?n:Math.floor(n*cumulative+offset),count=total-assigned;assigned=total;return count})
+ return shuffle(units.flatMap((u,k)=>choose24(pools24[i].filter(j=>Q[j][0]===subs[u]),counts[k])))
+ }
+ const a=Math.round(n*.30),b=Math.floor((n-a)/2),c=n-a-b,counts=(D.days[day()]||0)%2?[a,c,b]:[a,b,c]
+ return shuffle(counts.flatMap((x,k)=>select24(x,k)))
+}
+function practice24(n,i=null){const l=select24(n,i);start(l,l.length,0,i===null?'今日練習':titles24[i],true)}
+function recap24(n=15){const q=queue24(),l=q.slice(0,n);for(const j of select24(n))if(l.length<n&&!l.includes(j))l.push(j);start(l,l.length,0,'總複習',true)}
+function group24(i){
+ const l=pools24[i],n=l.filter(j=>log(j).n).length
+ show(btn('‹ 題庫','bank()','minor')+'<h1>'+titles24[i]+'</h1><p class="muted">'+tracks[i].desc+'</p><div class="card"><div class="row"><b>開始練習</b><small>已練 '+n+' / '+l.length+' 題</small></div><div class="sizes sizes24">'+[5,10,20,50].map(x=>btn(x+' 題','practice24('+x+','+i+')',x===10?'primary':'outline')).join('')+'</div><small>自動混合歷屆、自編與相關考題，優先練習還不熟悉的題目。</small></div>'+(i===0?item('pen','短文寫作','構思、練筆與自評','essay(0)'):i===2?item('book','法條速查','需要時再查閱','lawPage()'):'')+'<details class="card"><summary>題庫來源與範圍</summary><p>歷屆題保留當年答案，相關考試及舊制題屬延伸練習；法規與當期簡章可能有異。模考另依現行考科安排。</p></details>',1)
+}
+
 function bankTracks(){
  return tracks.map(({t,w,units,desc},i)=>`<details class="card group13"><summary>${t} · ${w}%<small>${desc}</small></summary>
  ${units.map(u=>item('book',subs[u],scope(u).length+' 題 · 正確率 '+rate(scope(u)),'subject('+u+')',i)).join('')}
@@ -1779,10 +1820,10 @@ function bankTracks(){
  ${i===1?'<small>洗錢防制含母法、金融機構防制洗錢辦法，以及銀行與保險郵政機構的內控稽核規定。</small>':''}</details>`).join('')
 }
 function trackStats(){
- return '<h2>櫃台業務 · 三科進度</h2><div class="card">'+pools.map((list,i)=>{
- const done=list.filter(j=>log(j).n).length
- return '<strong>'+tracks[i].t+' · '+tracks[i].w+'%</strong><br><small>已練 '+done+' / '+list.length+'　正確率 '+rate(list)+'</small>'+meter(done,list.length)
- }).join('')+'<small>上方為練習覆蓋率與答對率。加權成績請看模考報告。</small></div>'+seriesCard()
+ return '<h2>三大考科進度</h2><div class="card">'+pools24.map((l,i)=>{
+ const done=l.filter(j=>log(j).n).length
+ return '<strong>'+titles24[i]+'</strong><br><small>已練 '+done+' / '+l.length+' 題 · 正確率 '+rate(l)+'</small>'+meter(done,l.length)
+ }).join('')+'</div>'+seriesCard()
 }
 let page=0,T,mode=0
 const tabs=['首頁','題庫','歷屆','總複習','紀錄'],paperNames=['國文與英文','企管與洗錢防制','郵政三法與金融科技']
@@ -2423,20 +2464,19 @@ function home(){
  ${title?'<div class="resume">'+title+'<small>第 '+at+' / '+total+' 題'+(r?.end?' · 計時中':'')+'</small></div>'+mainAction:''}
  </section>${other}${D.series&&!D.r?.end&&D.series.done.length<3?seriesCard():''}
  <div class="quick">${planHome()}</div>
- <div class="grid shortcuts">${[['star','我的收藏',starredIds().length+' 題','collection()'],['redo','總複習',wrong().length+' 題錯題','review()'],['paper','歷屆試題','依年份選題','historyPage()'],['book','分科練習','三大考科','bank()'],['time','模擬考試','三節加權','exam()'],['pen','短文練習','動筆寫一篇','essay(0)']].map(([ic,t,u,f],i)=>btn('<span class="tile c'+[1,3,0,2,2,0][i]+'">'+icon(ic)+'</span><span>'+t+'<small>'+u+'</small></span>',f,'shortcut')).join('')}</div>
- <div class="row footlinks">${btn('法條速查','lawPage()','minor')}${btn('操作教學','tutorial()','minor')}</div><footer class="made">憲憲為瑜瑜做的練習平台 <span>♡</span><small>2027 郵局內勤 · 照片與進度保存在此瀏覽器</small></footer>`,0)
+ <div class="grid shortcuts">${[['star','我的收藏',starredIds().length+' 題','collection()'],['redo','總複習',queue24().length+' 題待回顧','review()'],['time','模擬考試','依正式考科','exam()']].map(([ic,t,u,f],i)=>btn('<span class="tile c'+[1,3,0,2,2,0][i]+'">'+icon(ic)+'</span><span>'+t+'<small>'+u+'</small></span>',f,'shortcut')).join('')}</div>
+ <div class="row footlinks">${btn('讀書安排','planPage()','minor')}${btn('操作教學','tutorial()','minor')}</div><footer class="made">憲憲為瑜瑜做的練習平台 <span>♡</span><small>2027 郵局內勤 · 照片與進度保存在此瀏覽器</small></footer>`,0)
 }
 function smartLinks14(){return '<div class="bar links14">'+btn('我的弱點','insights14()','outline')+btn('歷屆高頻','insights14(true)','outline')+'</div>'}
 function review(){
- let {missed,queue,weak}=recommendations(),unsure=Object.keys(D.log).map(Number).filter(i=>Q[i]&&log(i).unsure),later=queue.filter(i=>!log(i).wrong&&!log(i).unsure)
- let row=(ic,name,arr,i)=>item(ic,name,arr.length?arr.length+' 題 · 每輪最多 20 題':'尚無題目',arr.length?'start(['+arr.slice(0,20)+'],'+Math.min(arr.length,20)+',0,\''+name+'\',true)':'void 0',i).replace('<button ',arr.length?'<button ':'<button disabled ')
- show('<h1>考前總複習</h1>'+smartLinks14()+btn('開始總複習 · 15 題','recap()')+'<p class="muted examHint">錯題、沒把握和到期題優先，再配合收藏與個人弱項。</p>'+(unsure.length?row('lamp','沒把握再練',unsure,1):'')+row('redo','錯題重練',missed,3)+row('time','間隔複習',later,2)+item('star','我的收藏',starredIds().length+' 題 · 查看清單','collection()',1)+(weak&&weak.score<1?'<h2>可以再看看的科目</h2>'+item('target',weak.s+' · 練 5 題','已答 '+weak.n+' 次，正確率 '+Math.round(weak.score*100)+'%','trainWeak()'):weak?'<p class="muted">目前已練滿 5 次的科目都全對，可以挑戰歷屆題。</p>':'<p class="muted">同一科累計作答 5 次後，這裡會推薦加強科目。</p>')+'<details class="card"><summary>怎麼安排複習？</summary>答錯的題目會先放進錯題，累計錯得越多越優先。答對後，依連續答對次數，間隔 1、3、7、14、30 天再複習。</details>',3)
+ const q=queue24(),miss=q.filter(j=>log(j).wrong),unsure=q.filter(j=>log(j).unsure)
+ const row=(ic,name,list,i)=>item(ic,name,list.length+' 題',list.length?'start(['+list.slice(0,20)+'],'+Math.min(list.length,20)+',0,\''+name+'\',true)':'void 0',i).replace('<button ',list.length?'<button ':'<button disabled ')
+ show('<h1>總複習</h1>'+btn('開始總複習 · 15 題','recap24()')+'<p class="muted">優先回顧錯題、沒把握與到期題目。</p>'+row('redo','錯題重練',miss,3)+row('lamp','沒把握再練',unsure,1)+item('star','我的收藏',starredIds().length+' 題','collection()',1)+'<h2>依考科複習</h2>'+titles24.map((t,i)=>row('book',t,q.filter(j=>trackOf(j)===i),i)).join('')+'<details class="card"><summary>學習分析</summary>'+smartLinks14()+'<small>詳細考點分析以近年考科為主。</small></details>',3)
 }
-
 function bank(){
- show(`<h1>櫃台業務 · 分科練習</h1><input type="search" placeholder="搜尋題目或關鍵字" oninput="findQ(this.value)" aria-label="搜尋題目"><div id="hits"></div><div class="wrap">${['全部','近年歷屆','自編題'].map((x,i)=>btn(x,'mode='+i+';bank()','pill '+(mode==i?'active':''))).join('')}</div>${bankTracks()}<h2>專項練習</h2>${item("book","法條速查與填空","關鍵字與條號查詢","lawPage()")}${item('chart','企管計算特訓','10 種公式 · 每次各練一題',"start(quizIds.filter(i=>Q[i][8]==='calc'),10)",2)}${crossLink()}`,1)
+ show('<h1>三大考科</h1><p class="muted">選一科開始練習，相關考題已整合進各科。</p>'+pools24.map((l,i)=>item(['book','chart','paper'][i],titles24[i],l.length+' 題 · '+tracks[i].w+'%','group24('+i+')',i)).join('')+'<details class="card"><summary>搜尋題目</summary><input type="search" placeholder="輸入題目或關鍵字" oninput="findQ(this.value)" aria-label="搜尋題目"><div id="hits"></div></details>',1)
 }
-function findQ(t){$('#hits').innerHTML=t.trim()?subs.flatMap((s,i)=>scope(i)).filter(i=>Q[i].slice(0,3).join().toLowerCase().includes(t.trim().toLowerCase())).slice(0,50).map(i=>item('book',esc(Q[i][1]),source(Q[i]),'start(['+i+'],1,0)')).join('')||'找不到符合的題目。':''}
+function findQ(t){$('#hits').innerHTML=t.trim()?bank24.filter(i=>Q[i].slice(0,3).join().toLowerCase().includes(t.trim().toLowerCase())).slice(0,50).map(i=>item('book',esc(Q[i][1]),source(Q[i]),'start(['+i+'],1,0)')).join('')||'找不到符合的題目。':''}
 const scope=i=>core.filter(j=>Q[j][0]===subs[i]&&(!mode||(mode==1?Q[j][6]===6:Q[j][6]<=3)))
 function subject(i){let l=scope(i);show(btn('‹ 題庫','bank()','minor')+'<h1>'+subs[i]+'</h1>'+[...new Set([5,10,20,l.length].filter(n=>n<=l.length))].map(n=>item('bolt',n+' 題練習',n==l.length?'全科練習':'未練過的優先','start(scope('+i+'),'+n+',0)')).join('')+'<details class="card"><summary>重點整理</summary>'+ids(subs[i]).filter(j=>Q[j][6]==0).map(j=>'<p class="card">'+esc(Q[j][4])+'</p>').join('')+'</details>',1)}
 function shuffle(l){l=[...l];for(let j=l.length-1;j;j--){let k=Math.floor(Math.random()*(j+1));[l[j],l[k]]=[l[k],l[j]]}return l}
@@ -2471,11 +2511,9 @@ function examList(i){
 function exam(){
  if(D.r?.end&&Date.now()>=D.r.end)return finish(false)
  const active=D.r?.end
- show('<h1>櫃台模擬考</h1>'+seriesCard()+(active?btn('繼續計時作答','play()'):(!D.series||D.series.done.length===3?btn('開始三節模考','beginExam(2,true)'):''))+
- '<p class="muted examHint">各節獨立計時 60 分鐘，交卷後可休息。離開頁面仍會倒數。點開始即計時。</p>'+
- freshCard14()+'<h2>單科練習</h2>'+order13.map((i,k)=>item(['pen','chart','book'][i],tracks[i].t+' · '+tracks[i].w+'%',['35 題＋短文 1 篇','企管 30 題、洗防 20 題','郵政三法、金融科技各 30 題'][i],'beginExam('+i+',false)',k)).join('')+
- item('time','20 分鐘小考','三科混合 20 題 · 每題等分',"start(selectRound(20),20,20,'綜合小考',true)")+
- '<p class="muted">陌生題為專屬自編題，平日不出題。三節模考選擇題取自近年歷屆，部分閱讀材料改寫。法規以 114、115 年試題為主，依原卷答案批改，可能重複出現。短文含歷屆與自編題。</p>'+examInfo(),1)
+ show('<h1>模擬考試</h1>'+seriesCard()+(active?btn('繼續計時作答','play()'):(!D.series||D.series.done.length===3?btn('開始三節模考','beginExam(2,true)'):''))+
+ '<p class="muted">每科 60 分鐘。交卷後可休息，再開始下一科。</p><h2>單科模考</h2>'+[0,1,2].map(i=>item(['pen','chart','book'][i],titles24[i],['35 題＋短文 1 篇 · 30%','50 題 · 35%','60 題 · 35%'][i],'beginExam('+i+',false)',i)).join('')+
+ '<details class="card"><summary>其他測驗</summary>'+freshCard14()+item('time','20 分鐘小考','三科混合 20 題 · 每題等分',"start(select24(20),20,20,'綜合小考',true)")+'</details>'+examInfo(),1)
 }
 function beginExam(i,full){
  if(D.r?.end)return play()
@@ -2784,7 +2822,7 @@ function result(k){
 function retry(k){let r=D.runs[k];start(r.l.filter((j,i)=>!Q[j][3].includes(r.a[i])),999,0,'訂正練習')}
 
 function record(){
- show('<h1>練習紀錄</h1>'+stats([[Object.keys(D.days).length,'練習天數'],[Object.values(D.days).reduce((a,b)=>a+b,0),'累計作答'],[rate(core),'櫃台答對率']])+seenStats14()+coldScore14()+smartLinks14()+trackStats()+(D.priorSeries||[]).map((s,i)=>item('chart',esc(s.date)+' 模考',total13(s),'report13('+i+')')).join('')+'<details class="card"><summary>最近 30 輪</summary>'+D.runs.map((r,i)=>item('chart',esc(r.title),esc(r.day)+' · 答對 '+r.good+'/'+r.l.length,'result('+i+')')).join('')+'</details><h2>每日小心願</h2><p class="muted">今天已練 '+(D.days[day()]||0)+' 題。這裡可以調整自己喜歡的步調。</p><div class="wrap">'+btn('依階段','D.personalGoal=false;save();record()','pill '+(!D.personalGoal?'active':''))+[5,10,20,30,50].map(n=>btn(n+' 題','D.personalGoal=true;D.goal='+n+';save();record()','pill '+(D.personalGoal&&D.goal==n?'active':''))).join('')+'</div><details class="card"><summary>備份與還原</summary><p class="muted">使用同一瀏覽器會共用紀錄。清除資料前請備份。備份含作文和作答紀錄，不含試卷 PDF。</p>'+btn('匯出備份','backup()','outline')+'<p>還原本站備份</p><input type="file" accept=".json" onchange="restore(this.files[0])"></details><div class="note">自編題依一般考點設計，非命中保證。正式考科、配分與修法請以當期簡章和現行法規為準。</div>'+links,4)
+ show('<h1>練習紀錄</h1>'+stats([[Object.keys(D.days).length,'練習天數'],[Object.values(D.days).reduce((a,b)=>a+b,0),'累計作答'],[rate(all24),'作答正確率']])+trackStats()+'<details class="card"><summary>詳細學習分析</summary>'+seenStats14()+coldScore14()+smartLinks14()+'</details>'+(D.priorSeries||[]).map((s,i)=>item('chart',esc(s.date)+' 模考',total13(s),'report13('+i+')')).join('')+'<details class="card"><summary>最近 30 輪</summary>'+D.runs.map((r,i)=>item('chart',esc(r.title),esc(r.day)+' · 答對 '+r.good+'/'+r.l.length,'result('+i+')')).join('')+'</details><h2>每日小心願</h2><p class="muted">今天已練 '+(D.days[day()]||0)+' 題。這裡可以調整自己喜歡的步調。</p><div class="wrap">'+btn('依階段','D.personalGoal=false;save();record()','pill '+(!D.personalGoal?'active':''))+[5,10,20,30,50].map(n=>btn(n+' 題','D.personalGoal=true;D.goal='+n+';save();record()','pill '+(D.personalGoal&&D.goal==n?'active':''))).join('')+'</div><details class="card"><summary>備份與還原</summary><p class="muted">使用同一瀏覽器會共用紀錄。清除資料前請備份。備份含作文和作答紀錄，不含試卷 PDF。</p>'+btn('匯出備份','backup()','outline')+'<p>還原本站備份</p><input type="file" accept=".json" onchange="restore(this.files[0])"></details><div class="note">自編題依一般考點設計，非命中保證。正式考科、配分與修法請以當期簡章和現行法規為準。</div>'+links,4)
 }
 const links='<p><a href="https://www.post.gov.tw/" target="_blank" rel="noopener">中華郵政</a>　<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a></p>'
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({postal:1,D})],{type:'application/json'}));a.download='postal-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
@@ -2819,11 +2857,12 @@ const crossLink=()=>item('paper','跨考試企管（補充）','台電、國營�
 const yearName=y=>y>999?Math.floor(y/10)+' 年第二次':y+' 年',pname=k=>k%10==0?paperNames[0]:+String(k).slice(0,3)>=110?paperNames[k%10]:k%10==1?'企業管理大意':'郵政法規'
 function historyPage(){
  const opts=years.map(y=>'<option value="'+y+'" '+(year==y?'selected':'')+'>'+yearName(y)+(y===100||y===104?'第一次':'')+'</option>').join('')
- let cards=[0,1,2].map(i=>{
- let k=year*10+i,n=sets[k].length,p=D['p'+k]||{},c=Object.keys(p).length
- return item(['book','chart','mail'][i],pname(k),(c==0?n+' 題':c==n?'已完成 · 查看成績':'繼續練習 · '+c+' / '+n+' 題'),c==n?'paperReport('+k+')':'openDeck('+k+')',i)
+ const cards=[0,1,2].map(i=>{
+ const k=year*10+i,n=sets[k].length,c=Object.keys(D['p'+k]||{}).length
+ const label=(pname(k)!==titles24[i]?'原卷：'+pname(k)+' · ':'')+(c===0?n+' 題':c===n?'已完成 · 查看成績':'已答 '+c+' / '+n+' 題')
+ return item(['book','chart','paper'][i],titles24[i],label,c===n?'paperReport('+k+')':'openDeck('+k+')',i)+(i===0&&year===115?'<div class="writing24">'+btn('115 年短文寫作 ›','essay(10)','minor')+'</div>':'')
  }).join('')
- show('<h1>歷屆試題</h1>'+([110,111,112,114,115].includes(year)?'<p class="muted">近年卷 · 依當年答案計分，法規請對照現行條文。</p>':'<p class="tip">舊制留存 · 題型或範圍有差異，僅供延伸練習。</p>')+'<div class="pickYear"><label for="year">中華郵政</label><select id="year" onchange="year=D.year=+this.value;save();historyPage()">'+opts+'</select></div>'+(year===115?'':btn('切到 115 年','year=D.year=115;save();historyPage()','minor'))+cards+(year===115?item('pen','115 年短文寫作','規劃得當，效率自來 · 350～400 字','essay(10)',2):'')+'<h2>補充練習</h2>'+crossLink()+item('pen','短文寫作','限時練筆與自評','essay(0)',2)+'<details class="law"><summary>收錄範圍與來源</summary><p>42 份試卷，共 2,195 題選擇題。選擇年度後直接點科目。閱讀材料有改寫，歷屆題依當年答案計分。尚未收齊所有年度。</p>'+[0,1,2].map(i=>'<p>'+ext(papers[year*10+i][0],pname(year*10+i)+' 原始資料')+'</p>').join('')+'<p>'+ext('https://svc.tabf.org.tw/116post02/Paper/History?EPID=10349','台灣金融研訓院 · 歷屆試題')+'</p></details>',2)
+ show('<h1>歷屆試題</h1><div class="pickYear"><label for="year">選擇年度</label><select id="year" onchange="year=D.year=+this.value;save();historyPage()">'+opts+'</select></div>'+(year===115?'':btn('切到 115 年','year=D.year=115;save();historyPage()','minor'))+cards+'<small>'+([114,115].includes(year)?'依當年答案計分，法規請對照現行條文。':'原卷依當年考科出題，內容可能與現行考科不同。')+'</small><details class="card"><summary>收錄範圍與來源</summary><p>42 份試卷，共 2,195 題選擇題。部分閱讀材料改寫，尚未收齊所有年度。</p>'+[0,1,2].map(i=>'<p>'+ext(papers[year*10+i][0],pname(year*10+i)+' 原始資料')+'</p>').join('')+'<p>'+ext('https://svc.tabf.org.tw/116post02/Paper/History?EPID=10349','台灣金融研訓院 · 歷屆試題')+'</p></details>',2)
 }
 function openDeck(k,n){
  year=D.year=Math.floor(k/10);pk=k;P=D['p'+k]??={};save()

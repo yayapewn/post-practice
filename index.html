@@ -112,6 +112,8 @@ nav .on,.tag,.tile,.choice:not(.bad,.good,.pick) b,.taking .meter,.shortcuts .sh
 
 .guide[open]>summary,.guide[open] details>summary{color:inherit;font-weight:700}.hintSmall23{font-size:14px;opacity:.9}.hintStrong23>summary{font-weight:700;line-height:1.4}.hintLesson23 p{white-space:pre-line;overflow-wrap:anywhere}.guide[open] p{overflow-wrap:anywhere}
 [data-look=night] .guide[open]{background:#3c301a;color:#ffe2aa;color-scheme:dark}[data-look=night] .guide[open] summary{color:#ffe2aa}[data-look=night] .guide details{border-color:#6c5532}
+
+.sizes24{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}.writing24{display:flex;justify-content:flex-end;margin:-5px 5px 10px}.writing24 button{min-height:44px}.quick>small{display:block;margin-top:8px}.shortcuts .shortcut{min-width:0}.shortcuts .shortcut:last-child:nth-child(3){grid-column:1/-1}.item span{min-width:0;overflow-wrap:anywhere}
 </style>
 <header></header><main>正在打開瑜瑜的郵局練習簿…</main><nav></nav>
 <script src="data.js"></script><script src="lessons.js"></script><script src="study.js"></script><script src="past.js?v=7"></script>
@@ -125,7 +127,7 @@ async function boot(){
  let qs,old,map,add
  ;[[qs,groups,refs,laws,old,sources,shortNames],[decks,map,add,handbook]]=await Promise.all([unpack(packed),unpack(pastData)])
  Object.assign(papers,old);Q.push(...qs);Object.assign(refs,map);laws.push(...add);shortNames.push("郵件處理規則","郵務營業規章")
- let s=document.createElement('script');s.src="learn.js?v=23";s.onerror=retryLoad;document.body.appendChild(s)
+ let s=document.createElement('script');s.src="learn.js?v=24";s.onerror=retryLoad;document.body.appendChild(s)
 }
 function retryLoad(){document.querySelector('main').innerHTML='<h2>尚未載入題庫</h2><p>請使用新版 Safari 或 Chrome，確認連線後再試。</p><button onclick="location.reload()">重新載入</button>'}
 boot().catch(retryLoad)
