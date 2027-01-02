@@ -115,6 +115,11 @@ nav .on,.tag,.tile,.choice:not(.bad,.good,.pick) b,.taking .meter,.shortcuts .sh
 
 .sizes24{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}.writing24{display:block;margin:18px 0 12px;padding-top:14px;border-top:1px solid var(--b)}.writing24 .item{width:100%}.writing24 button{min-height:44px}.quick>small{display:block;margin-top:8px}.shortcuts .shortcut{min-width:0}.shortcuts .shortcut:last-child:nth-child(3){grid-column:1/-1}.item span{min-width:0;overflow-wrap:anywhere}
 .quick .sizes{grid-template-columns:repeat(4,minmax(0,1fr))}.quick .sizes button{min-width:0;padding:12px 4px;font-size:16px}.shortcuts .shortcut:last-child:nth-child(5){grid-column:1/-1}.sourceRow26{display:flex;justify-content:space-between;gap:8px;font-size:15px;padding:9px 0;border-bottom:1px solid var(--b)}.sourceRow26 b{white-space:nowrap}.source26 .outline{margin-top:12px}.source26>summary{min-height:44px} @media(max-width:350px){.quick .sizes button{font-size:14px}.shortcuts .shortcut small{font-size:12px}}
+
+.start28{margin:16px 0}.start28 h2{margin:0}.start28 .primary{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px}.home28{margin:12px 0 20px}.home28 .shortcut:first-child{background:var(--card,var(--bg));border-color:var(--b)}
+.choose28 h2{font-size:16px;margin:0 0 10px}.choose28 h2:not(:first-child){margin-top:22px}.subject28,.source28{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.subject28 .filter28,.source28 .filter28{min-height:54px;padding:8px 10px;line-height:1.35}.subject28 .filter28[aria-pressed="true"]::after,.source28 .filter28[aria-pressed="true"]::after{content:none}.subject28 .filter28[aria-pressed="true"],.source28 .filter28[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--tone)}.filter28{background:transparent;border:1px solid var(--b);color:inherit;text-align:left;border-radius:12px;min-height:44px;font-weight:650;padding:10px 13px;width:100%;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:6px}.filter28[aria-pressed="true"]{background:var(--soft);color:var(--tone);border-color:var(--tone)}.filter28[aria-pressed="true"]::after{content:"✓";font-weight:750;flex:none}.filter28:disabled{opacity:.4;cursor:not-allowed}.seg28{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}.seg28 .filter28{justify-content:center;text-align:center;font-size:15px;padding:9px 4px;min-width:0}.count28{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}.count28 .filter28[aria-pressed="true"]::after,.seg28 .filter28[aria-pressed="true"]::after{content:none}.year28{margin-bottom:8px}.practice28 .primary{width:100%;min-height:50px;margin-top:8px}.mix28{margin:9px 0 4px}.qmeta small{min-width:0;overflow-wrap:anywhere}.qmeta b{flex-shrink:0}.papers28{margin-top:12px}
+@media(min-width:480px){.subject28,.source28{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:350px){.filter28{font-size:14px;padding:9px}.count28 .filter28{padding:9px 2px;font-size:13px}}
+
 </style>
 <header></header><main>正在打開瑜瑜的郵局練習簿…</main><nav></nav>
 <script src="data.js"></script><script src="lessons.js"></script><script src="study.js"></script><script src="past.js?v=7"></script>
@@ -128,7 +133,7 @@ async function boot(){
  let qs,old,map,add
  ;[[qs,groups,refs,laws,old,sources,shortNames],[decks,map,add,handbook]]=await Promise.all([unpack(packed),unpack(pastData)])
  Object.assign(papers,old);Q.push(...qs);Object.assign(refs,map);laws.push(...add);shortNames.push("郵件處理規則","郵務營業規章")
- let s=document.createElement('script');s.src="learn.js?v=27";s.onerror=retryLoad;document.body.appendChild(s)
+ let s=document.createElement('script');s.src="learn.js?v=28";s.onerror=retryLoad;document.body.appendChild(s)
 }
 function retryLoad(){document.querySelector('main').innerHTML='<h2>尚未載入題庫</h2><p>請使用新版 Safari 或 Chrome，確認連線後再試。</p><button onclick="location.reload()">重新載入</button>'}
 boot().catch(retryLoad)
